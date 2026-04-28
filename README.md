@@ -1,0 +1,208 @@
+# DevTools Pro
+
+A powerful, zero-dependency, browser-based developer toolkit featuring 11 specialized tools for JSON manipulation, text analysis, format conversion, and string generation. Every tool runs entirely client-side — no server, no npm, no build step required.
+
+---
+
+## ✨ Features
+
+| # | Tool | Description |
+|---|------|-------------|
+| 1 | **JSON Validator & Repair** | Validates JSON and auto-fixes common syntax errors (trailing commas, unquoted keys, single quotes) |
+| 2 | **JSON Formatter** | Pretty-prints or minifies JSON with configurable indentation (2 spaces, 4 spaces, tabs) and syntax highlighting |
+| 3 | **Text Analyzer** | Real-time character, word, sentence, and paragraph counting with live stat cards |
+| 4 | **JSON Compare** | Side-by-side visual diff of two JSON documents with color-coded additions/deletions and deep merge |
+| 5 | **String Generator** | Creates constrained random strings by exact character, word, and sentence counts with configurable character pools |
+| 6 | **JSON Builder** | Interactive visual form-based JSON builder with nested objects/arrays and live preview |
+| 7 | **JSON Flatten & Unflatten** | Converts deep nested JSON to flat dot-notation maps and vice-versa |
+| 8 | **JSON to Table** | Renders JSON arrays as clean, sortable HTML tables |
+| 9 | **JSON ⇄ YAML** | Bi-directional JSON/YAML converter with syntax highlighting |
+| 10 | **JSON ⇄ TOON** | Converts JSON to token-efficient TOON format with key folding, custom delimiters, and configurable flatten depth |
+| 11 | **JSON ⇄ XML** | Bi-directional JSON/XML converter with attribute support (`@` prefix), configurable root element, and auto-array detection |
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Any modern web browser (Chrome, Firefox, Edge, Safari)
+- No Node.js, npm, or build tools required
+
+### Running the App
+
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repo-url>
+   cd FPrj
+   ```
+
+2. **Open in browser:**
+   ```bash
+   # Option A: Simply double-click index.html in your file manager
+
+   # Option B: Use a local server (recommended for clipboard API)
+   npx serve .
+   # Then open http://localhost:3000
+
+   # Option C: Use Python's built-in server
+   python3 -m http.server 8000
+   # Then open http://localhost:8000
+
+   # Option D: Use VS Code's Live Server extension
+   ```
+
+That's it! No `npm install`, no build step.
+
+---
+
+## 📁 Project Structure
+
+```
+FPrj/
+├── index.html          # Main HTML — all tool layouts and sidebar navigation
+├── style.css           # Complete CSS design system with dark/light themes
+├── app.js              # Tab navigation, theme engine, and shared utilities (UIUtils)
+├── jsonRepair.js       # Tool 1: JSON Validator & auto-repair heuristics
+├── jsonFormatter.js    # Tool 2: JSON pretty-print and minify with syntax highlighting
+├── textAnalyzer.js     # Tool 3: Real-time text statistics
+├── jsonDiff.js         # Tool 4: Deep JSON comparison with visual diff rendering
+├── stringGenerator.js  # Tool 5: Constrained random string generation
+├── jsonBuilder.js      # Tool 6: Visual JSON form builder with live output
+├── jsonFlatten.js      # Tool 7: Flatten/unflatten JSON with dot-notation
+├── jsonToTable.js      # Tool 8: JSON array to HTML table renderer
+├── yamlConverter.js    # Tool 9: Native JSON ↔ YAML transpiler (no dependencies)
+├── toonConverter.js    # Tool 10: JSON ↔ TOON converter with advanced options
+├── xmlConverter.js     # Tool 11: JSON ↔ XML converter with attribute support
+└── README.md           # This file
+```
+
+---
+
+## 🏗️ Architecture
+
+### Design Principles
+
+- **Zero Dependencies**: Every tool is implemented using vanilla HTML, CSS, and JavaScript. No external libraries (jQuery, React, lodash, etc.) are used.
+- **Modular Scripts**: Each tool is a self-contained JavaScript module that initializes via `DOMContentLoaded`. Adding or removing a tool requires only editing `index.html` (sidebar + section + script tag).
+- **Shared Utilities**: Common operations (status updates, error display, clipboard copy, syntax highlighting) are centralized in `UIUtils` inside `app.js`.
+- **Client-Side Only**: All processing happens in the browser. No data is ever sent to a server.
+
+### App Lifecycle
+
+1. **`app.js`** loads first and sets up:
+   - Tab navigation (sidebar button → corresponding `<section>` toggle)
+   - Theme engine with `localStorage` persistence (dark/light)
+   - `UIUtils` global object with shared helpers
+
+2. **Each tool script** (e.g., `jsonRepair.js`) registers its own event listeners inside a `DOMContentLoaded` callback. It queries its own DOM elements by ID and binds button clicks, input events, etc.
+
+3. **CSS** uses CSS custom properties (variables) for theming. The `.light-theme` class on `<html>` swaps all color variables.
+
+### Adding a New Tool
+
+1. **`index.html`** — Add a sidebar `<button class="nav-btn" data-tab="my-tool">` and a `<section id="my-tool" class="tab-pane fade-in">` in main content area.
+2. **Create `myTool.js`** — Write your logic inside a `DOMContentLoaded` listener. Use `UIUtils.updateStatus()`, `UIUtils.copyToClipboard()`, `UIUtils.syntaxHighlight()` for consistent UI behavior.
+3. **`index.html`** — Add `<script src="myTool.js"></script>` before `</body>`.
+4. No other files need to change.
+
+---
+
+## 🎨 Theming
+
+The app supports **Dark Mode** (default) and **Light Mode**, toggled via the moon/sun icons at the bottom of the sidebar. The selected theme persists across sessions via `localStorage`.
+
+### CSS Variables
+
+All colors are defined as CSS custom properties in `:root` (dark) and `:root.light-theme` (light):
+
+| Variable | Purpose |
+|----------|---------|
+| `--bg-main` | Page background |
+| `--bg-sidebar` | Sidebar background |
+| `--bg-panel` | Card/panel background |
+| `--bg-btn-primary` | Primary button color |
+| `--text-main` | Primary text color |
+| `--text-muted` | Secondary text color |
+| `--text-accent` | Accent/link color |
+| `--border-color` | Border color |
+| `--accent-success` | Green indicators |
+| `--accent-error` | Red indicators |
+| `--accent-warning` | Yellow indicators |
+
+---
+
+## 🔧 Tool Details
+
+### JSON Validator & Repair
+- Attempts `JSON.parse()` first
+- On failure, applies heuristic fixes: single→double quotes, unquoted key detection, trailing comma removal
+- 50KB payload limit for auto-repair to prevent regex hangs
+
+### JSON Formatter
+- Indentation options: 2 spaces, 4 spaces, tabs
+- Syntax highlighting with color-coded keys, strings, numbers, booleans, nulls
+- Large payload bypass (>100KB) skips highlighting for performance
+
+### JSON Compare
+- Deep recursive diff algorithm with color-coded additions (green) and deletions (red)
+- Synchronized scrolling between left and right panels
+- Deep merge function to combine two JSON documents
+- 400ms debounce on input for performance
+
+### JSON ⇄ TOON Converter
+- **Indent Spaces**: Controls output indentation (0–8)
+- **Key Folding**: When enabled, flattens nested keys using the delimiter (e.g., `user.name` instead of nested structure)
+- **Delimiter**: Character(s) used to join folded keys (default: `.`)
+- **Flatten Depth**: How many nesting levels to fold (-1 = unlimited)
+
+### JSON ⇄ XML Converter
+- **Root Tag**: Configurable root element name for JSON→XML (default: `root`)
+- **Attribute Support**: Keys prefixed with `@` become XML attributes (`"@id": 1` → `<user id="1">`)
+- **Text Content**: `#text` key represents mixed-content text nodes
+- **Auto-Array Detection**: Repeated XML elements with the same name are automatically grouped into JSON arrays
+- Uses the browser's built-in `DOMParser` for reliable XML parsing
+
+---
+
+## 🧪 Testing
+
+Since this is a pure client-side app, testing is done manually in the browser:
+
+1. Open `index.html` in your browser
+2. Navigate to each tool via the sidebar
+3. Verify each tool with sample inputs:
+
+| Tool | Sample Input | Expected Result |
+|------|-------------|-----------------|
+| JSON Validator | `{name: "test",}` | Repaired JSON with status "JSON Repaired" |
+| JSON Formatter | `{"a":1,"b":[2,3]}` | Pretty-printed with syntax colors |
+| Text Analyzer | `Hello world. Test.` | Characters: 19, Words: 3, Sentences: 2 |
+| JSON Compare | `{"a":1}` vs `{"a":2}` | Red/green highlighting on different values |
+| String Generator | defaults (200 chars, 20 words, 2 sentences) | 200-character string output |
+| JSON Builder | Add fields visually | Live JSON preview on right panel |
+| JSON Flatten | `{"a":{"b":1}}` | `{"a.b": 1}` |
+| JSON to Table | `[{"name":"A"},{"name":"B"}]` | Rendered HTML table |
+| JSON ⇄ YAML | `{"key":"value"}` | `key: "value"` |
+| JSON ⇄ TOON | `{"user":{"name":"Alice"}}` | `user.name: Alice` |
+| JSON ⇄ XML | `{"name":"Alice","age":30}` | `<root><name>Alice</name><age>30</age></root>` |
+
+---
+
+## 📋 Browser Compatibility
+
+| Browser | Status |
+|---------|--------|
+| Chrome 80+ | ✅ Fully supported |
+| Firefox 78+ | ✅ Fully supported |
+| Edge 80+ | ✅ Fully supported |
+| Safari 14+ | ✅ Fully supported |
+| IE 11 | ❌ Not supported |
+
+> **Note**: The Clipboard API (`navigator.clipboard`) requires either HTTPS or `localhost`. If copying doesn't work with `file://` URLs, use a local server.
+
+---
+
+## 📄 License
+
+MIT License — free for personal and commercial use.

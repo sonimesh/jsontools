@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A powerful set of developer tools featuring JSON validation, JSON formatting, and Text analysis.">
+    <link rel="icon" href="data:,">
+    <title>DevTools Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>DevTools Pro</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav" role="tablist" aria-label="Tool navigation">
+                <button class="nav-btn active" data-tab="json-repair" role="tab" aria-selected="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+                    <span>JSON Validator</span>
+                </button>
+                <button class="nav-btn" data-tab="json-formatter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    <span>JSON Formatter</span>
+                </button>
+                <button class="nav-btn" data-tab="text-analyzer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="12" y2="18"></line></svg>
+                    <span>Text Analyzer</span>
+                </button>
+                <button class="nav-btn" data-tab="json-diff">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18l6-6-6-6"></path><path d="M4 18l6-6-6-6"></path></svg>
+                    <span>JSON Compare</span>
+                </button>
+                <button class="nav-btn" data-tab="string-generator">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    <span>String Generator</span>
+                </button>
+                <button class="nav-btn" data-tab="json-builder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><path d="M13 8l2 4 4-4"></path><path d="M13 16h6"></path></svg>
+                    <span>JSON Builder</span>
+                </button>
+                <button class="nav-btn" data-tab="json-flatten">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                    <span>JSON Flatten</span>
+                </button>
+                <button class="nav-btn" data-tab="json-table">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="9" x2="9" y2="21"></line><line x1="15" y1="9" x2="15" y2="21"></line></svg>
+                    <span>JSON to Table</span>
+                </button>
+                <button class="nav-btn" data-tab="yaml-converter">
+                    <svg viewBox="0 0 24 24" fill="none" class="text-green-500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14l6-6 2 2 8-8"></path><path d="M4 22l16-16"></path></svg>
+                    <span>JSON ⇄ YAML</span>
+                </button>
+                <button class="nav-btn" data-tab="toon-converter">
+                    <svg viewBox="0 0 24 24" fill="none" class="text-purple-500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 22 22 22"></polygon><circle cx="12" cy="14" r="3"></circle></svg>
+                    <span>JSON ⇄ TOON</span>
+                </button>
+                <button class="nav-btn" data-tab="xml-converter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                    <span>JSON ⇄ XML</span>
+                </button>
+            </nav>
+            <div class="sidebar-spacer"></div>
+            <div class="sidebar-footer">
+                <button id="btn-theme-dark" class="nav-btn theme-btn" title="Dark Mode" aria-label="Switch to dark mode">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button id="btn-theme-light" class="nav-btn theme-btn" title="Light Mode" aria-label="Switch to light mode">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- TOOL 1: JSON Repair & Validator -->
+            <section id="json-repair" class="tab-pane active fade-in" role="tabpanel">
+                <header class="tool-header">
+                    <h1>JSON Validator & Repair</h1>
+                    <p>Validate your JSON and automatically fix common syntax errors.</p>
+                </header>
+                
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Input</span>
+                            <div class="panel-actions">
+                                <button id="btn-repair" class="btn btn-primary">Validate & Fix</button>
+                                <button id="btn-repair-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="repair-input" class="code-editor" placeholder="Paste your potentially invalid JSON here...&#10;For example, trailing commas or missing quotes."></textarea>
+                    </div>
+                    
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Output</span>
+                            <div class="panel-actions">
+                                <span id="repair-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-repair-copy" class="btn btn-icon" title="Copy to clipboard" aria-label="Copy output to clipboard">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="repair-error-container" class="error-container hidden">
+                            <p class="error-title">Parse Error</p>
+                            <p id="repair-error-message" class="error-message"></p>
+                        </div>
+                        <textarea id="repair-output" class="code-editor readonly" readonly placeholder="Repaired JSON will appear here..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL 2: JSON Formatter -->
+            <section id="json-formatter" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Formatter</h1>
+                    <p>Format, minify, and prettify valid JSON documents.</p>
+                </header>
+                
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Input</span>
+                            <div class="panel-actions">
+                                <select id="format-indent" class="select-input">
+                                    <option value="2">2 Spaces</option>
+                                    <option value="4">4 Spaces</option>
+                                    <option value="tab">Tabs</option>
+                                </select>
+                                <button id="btn-format" class="btn btn-primary">Format</button>
+                                <button id="btn-minify" class="btn btn-secondary">Minify</button>
+                                <button id="btn-format-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="format-input" class="code-editor" placeholder="Paste your valid JSON here..."></textarea>
+                    </div>
+                    
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Output</span>
+                            <div class="panel-actions">
+                                <span id="format-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-format-copy" class="btn btn-icon" title="Copy to clipboard">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <pre id="format-output" class="code-viewer"><code><!-- Formatted JSON will appear here --></code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL 3: Text Analyzer -->
+            <section id="text-analyzer" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Text Analyzer</h1>
+                    <p>Real-time analytics for characters, words, sentences, and paragraphs.</p>
+                </header>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-chars">0</span>
+                        <span class="stat-label">Characters (w/ spaces)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-chars-no-space">0</span>
+                        <span class="stat-label">Characters (no spaces)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-words">0</span>
+                        <span class="stat-label">Words</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-sentences">0</span>
+                        <span class="stat-label">Sentences</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-paragraphs">0</span>
+                        <span class="stat-label">Paragraphs</span>
+                    </div>
+                </div>
+
+                <div class="tool-layout single-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Text Input</span>
+                            <div class="panel-actions">
+                                <button id="btn-text-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="text-input" class="code-editor text-editor" placeholder="Start typing or pasting your text here..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL 4: JSON Diff -->
+            <section id="json-diff" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Compare</h1>
+                    <p>Real-time visual comparison between two JSON documents.</p>
+                </header>
+                
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Original (JSON 1)</span>
+                            <div class="panel-actions">
+                                <button id="btn-diff-clear1" class="btn btn-secondary btn-icon" title="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
+                            </div>
+                        </div>
+                        <textarea id="diff-input1" class="code-editor" placeholder="Paste original JSON here..."></textarea>
+                    </div>
+                    
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Modified (JSON 2)</span>
+                            <div class="panel-actions">
+                                <button id="btn-diff-merge" class="btn btn-primary" title="Deep Merge JSON 1 & JSON 2">Merge ➔</button>
+                                <button id="btn-diff-clear2" class="btn btn-secondary btn-icon" title="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
+                            </div>
+                        </div>
+                        <textarea id="diff-input2" class="code-editor" placeholder="Paste modified JSON here..."></textarea>
+                    </div>
+                </div>
+
+                <div class="tool-layout" style="height: 400px; margin-top: 24px;">
+                    <div class="tool-panel output-panel" style="width: 100%;">
+                        <div class="panel-header">
+                            <span class="panel-title">Side-by-Side Comparison</span>
+                            <div class="panel-actions">
+                                <span id="diff-status" class="status-badge">Awaiting Input</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex: 1; overflow: hidden;">
+                            <pre id="diff-output-left" class="code-viewer" style="background-color: var(--bg-main); border-right: 1px solid var(--border-color);"><code><!-- Original JSON Tree --></code></pre>
+                            <pre id="diff-output-right" class="code-viewer" style="background-color: var(--bg-main);"><code><!-- Modified JSON Tree --></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL 5: String Generator -->
+            <section id="string-generator" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Advanced String Generator</h1>
+                    <p>Create constrained dummy text and random strings by exact character, word, and sentence counts.</p>
+                </header>
+                
+                <div class="tool-layout">
+                    <!-- Config Panel -->
+                    <div class="tool-panel config-panel-fixed">
+                        <div class="panel-header">
+                            <span class="panel-title">Configuration</span>
+                            <div class="panel-actions">
+                                <button id="btn-generate-string" class="btn btn-primary">Generate</button>
+                            </div>
+                        </div>
+                        <div class="config-body">
+                            
+                            <!-- Character Pool -->
+                            <div>
+                                <h3 class="config-heading">Character Pool</h3>
+                                <label class="config-label">
+                                    <input type="checkbox" id="chk-az" checked> Lowercase (a-z)
+                                </label>
+                                <label class="config-label">
+                                    <input type="checkbox" id="chk-AZ" checked> Uppercase (A-Z)
+                                </label>
+                                <label class="config-label">
+                                    <input type="checkbox" id="chk-num"> Numbers (0-9)
+                                </label>
+                                <label class="config-label">
+                                    <input type="checkbox" id="chk-sym"> Symbols (!@#$)
+                                </label>
+                                <label class="config-label">
+                                    <input type="checkbox" id="chk-emo"> Emojis (😃🚀)
+                                </label>
+                            </div>
+
+                            <hr class="config-divider">
+
+                            <!-- Constraints -->
+                            <div>
+                                <h3 class="config-heading">Constraints (Exact Values)</h3>
+                                
+                                <div class="config-constraints">
+                                    <div class="config-row">
+                                        <label for="num-chars">Characters</label>
+                                        <input type="number" id="num-chars" class="config-number-input" value="200" min="1" max="10000">
+                                    </div>
+                                    
+                                    <div class="config-row">
+                                        <label for="num-words">Words</label>
+                                        <input type="number" id="num-words" class="config-number-input" value="20" min="1" max="5000">
+                                    </div>
+                                    
+                                    <div class="config-row">
+                                        <label for="num-sentences">Sentences</label>
+                                        <input type="number" id="num-sentences" class="config-number-input" value="2" min="1" max="1000">
+                                    </div>
+                                    <small class="config-hint">Spaces and punctuation count towards the total character limit.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Output Panel -->
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Generated Output</span>
+                            <div class="panel-actions">
+                                <span id="str-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-str-copy" class="btn btn-icon" title="Copy to clipboard">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="str-error-container" class="error-container hidden">
+                            <p class="error-title">Constraint Error</p>
+                            <p id="str-error-message" class="error-message"></p>
+                        </div>
+                        <textarea id="str-output" class="code-editor text-editor readonly" readonly placeholder="Your constrained string will appear here..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL 6: JSON Builder -->
+            <section id="json-builder" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Dynamic JSON Builder</h1>
+                    <p>Build complex nested JSON visually using dynamic form fields. Auto-validates types and prevents duplicate keys.</p>
+                </header>
+                
+                <div class="tool-layout">
+                    <!-- Builder Panel -->
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Visual Builder</span>
+                            <div class="panel-actions">
+                                <button id="btn-builder-reset" class="btn btn-secondary">Reset</button>
+                            </div>
+                        </div>
+                        <div id="builder-root" style="padding: 24px; overflow-y: auto; height: 100%;">
+                            <!-- Dynamically generated nodes go here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Output Panel -->
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Generated JSON</span>
+                            <div class="panel-actions">
+                                <span id="builder-status" class="status-badge status-valid">Valid</span>
+                                <button id="btn-builder-copy" class="btn btn-icon" title="Copy to clipboard">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <pre id="builder-output" class="code-viewer"><code><!-- JSON output will render here --></code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL 7: JSON Flatten & Unflatten -->
+            <section id="json-flatten" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Flatten & Unflatten</h1>
+                    <p>Transform deep JSON trees into flat dot-notation maps, or reverse flat maps back into objects computationally.</p>
+                </header>
+                
+                <div class="tool-layout">
+                    <!-- Input Panel -->
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Input Data</span>
+                            <div class="panel-actions">
+                                <span id="flatten-status" class="status-badge status-valid">Awaiting Input</span>
+                                <button id="btn-flatten-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="flatten-input" class="code-editor" placeholder="Paste JSON here..."></textarea>
+                    </div>
+                    
+                    <!-- Output Panel -->
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Operations & Output</span>
+                            <div class="panel-actions">
+                                <button id="btn-do-flatten" class="btn btn-primary">Flatten</button>
+                                <button id="btn-do-unflatten" class="btn btn-secondary">Unflatten</button>
+                                <button id="btn-flatten-copy" class="btn btn-icon" title="Copy to clipboard">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <pre id="flatten-output" class="code-viewer"><code><!-- JSON output will render here --></code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL 8: JSON to Table -->
+            <section id="json-table" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON to Table</h1>
+                    <p>Convert raw JSON arrays and nested structures into clean HTML data tables instantly.</p>
+                </header>
+                
+                <div class="tool-layout single-layout" style="height: calc(100vh - 160px); flex-direction: column;">
+                    <!-- Input Panel -->
+                    <div class="tool-panel" style="flex: 0 0 300px;">
+                        <div class="panel-header">
+                            <span class="panel-title">JSON Source</span>
+                            <div class="panel-actions">
+                                <span id="table-status" class="status-badge status-valid">Awaiting Input</span>
+                                <button id="btn-table-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="table-input" class="code-editor" placeholder="Paste array of JSON objects here... e.g. [{&#34;name&#34;: &#34;Alice&#34;}, {&#34;name&#34;: &#34;Bob&#34;}]"></textarea>
+                    </div>
+                    
+                    <!-- Output Panel -->
+                    <div class="tool-panel output-panel" style="flex: 1;">
+                        <div class="panel-header">
+                            <span class="panel-title">Generated Table</span>
+                        </div>
+                        <div id="table-output" style="padding: 0; overflow: auto; background-color: var(--bg-main); width: 100%; height: 100%;">
+                            <!-- Table renders here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL 9: YAML Converter -->
+            <section id="yaml-converter" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON ⇄ YAML Converter</h1>
+                    <p>Bi-directional parser translating JSON blocks deeply into YAML configuration formats and vice-versa.</p>
+                </header>
+                
+                <div class="tool-layout">
+                    <!-- Left Panel -->
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Source Input</span>
+                            <div class="panel-actions">
+                                <button id="btn-yaml-to-json" class="btn btn-primary" title="Parse left as YAML, output JSON right">YAML ➔ JSON</button>
+                                <button id="btn-json-to-yaml" class="btn btn-secondary" title="Parse left as JSON, output YAML right">JSON ➔ YAML</button>
+                                <button id="btn-yaml-clear" class="btn btn-icon" title="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
+                            </div>
+                        </div>
+                        <textarea id="yaml-input" class="code-editor" placeholder="Paste your Source JSON or YAML here..."></textarea>
+                    </div>
+                    
+                    <!-- Right Panel -->
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Transpiled Output</span>
+                            <div class="panel-actions">
+                                <span id="yaml-status" class="status-badge status-valid">Awaiting Input</span>
+                                <button id="btn-yaml-copy" class="btn btn-icon" title="Copy to clipboard">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <pre id="yaml-output" class="code-viewer"><code><!-- Converted syntax will appear here --></code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL 10: TOON Converter -->
+            <section id="toon-converter" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON ⇄ TOON Converter</h1>
+                    <p>Convert data between JSON and highly token-efficient TOON (Token-Oriented Object Notation) formats.</p>
+                </header>
+                
+                <div class="tool-layout">
+                    <!-- Config Panel -->
+                    <div class="tool-panel" style="flex: 0 0 250px;">
+                        <div class="panel-header">
+                            <span class="panel-title">Options</span>
+                        </div>
+                        <div style="padding: 16px; display: flex; flex-direction: column; gap: 16px;">
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                <label for="toon-indent" style="font-size: 0.9rem; color: var(--text-accent);">Indent Spaces</label>
+                                <input type="number" id="toon-indent" value="2" min="0" max="8" style="padding: 8px; background: var(--bg-input, var(--bg-main)); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px;">
+                            </div>
+                            
+                            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; color: var(--text-accent);">
+                                <input type="checkbox" id="toon-fold" checked style="accent-color: var(--bg-btn-primary); width: 16px; height: 16px;">
+                                Enable Key Folding
+                            </label>
+                            
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                <label for="toon-delimiter" style="font-size: 0.9rem; color: var(--text-accent);">Delimiter</label>
+                                <input type="text" id="toon-delimiter" value="." maxlength="3" style="padding: 8px; background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px;">
+                            </div>
+                            
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                <label for="toon-flatten" style="font-size: 0.9rem; color: var(--text-accent);">Flatten Depth (-1 for none)</label>
+                                <input type="number" id="toon-flatten" value="-1" min="-1" max="20" style="padding: 8px; background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- I/O Panel -->
+                    <div style="display: flex; flex: 1; gap: 24px;">
+                        <!-- Left Panel -->
+                        <div class="tool-panel" style="flex: 1;">
+                            <div class="panel-header">
+                                <span class="panel-title">Source Input</span>
+                                <div class="panel-actions">
+                                    <button id="btn-json-to-toon" class="btn btn-primary" title="Parse left as JSON, output TOON right">JSON ➔ TOON</button>
+                                    <button id="btn-toon-to-json" class="btn btn-secondary" title="Parse left as TOON, output JSON right">TOON ➔ JSON</button>
+                                    <button id="btn-toon-clear" class="btn btn-icon" title="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
+                                </div>
+                            </div>
+                            <textarea id="toon-input" class="code-editor" placeholder="Paste your Source JSON or TOON here..."></textarea>
+                        </div>
+                        
+                        <!-- Right Panel -->
+                        <div class="tool-panel output-panel" style="flex: 1;">
+                            <div class="panel-header">
+                                <span class="panel-title">Output</span>
+                                <div class="panel-actions">
+                                    <span id="toon-status" class="status-badge status-valid">Awaiting Input</span>
+                                    <button id="btn-toon-copy" class="btn btn-icon" title="Copy to clipboard">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <pre id="toon-output" class="code-viewer"><code><!-- Converted syntax will appear here --></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL 11: XML Converter -->
+            <section id="xml-converter" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON ⇄ XML Converter</h1>
+                    <p>Convert structured data between JSON and XML formats with attribute support and configurable root elements.</p>
+                </header>
+                
+                <div class="tool-layout">
+                    <!-- Left Panel -->
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Source Input</span>
+                            <div class="panel-actions">
+                                <input type="text" id="xml-root-tag" value="root" placeholder="Root tag" title="Root element name for JSON→XML" style="width: 80px; padding: 6px 10px; background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px; font-size: 0.85rem;">
+                                <button id="btn-json-to-xml" class="btn btn-primary" title="Parse left as JSON, output XML right">JSON ➔ XML</button>
+                                <button id="btn-xml-to-json" class="btn btn-secondary" title="Parse left as XML, output JSON right">XML ➔ JSON</button>
+                                <button id="btn-xml-clear" class="btn btn-icon" title="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
+                            </div>
+                        </div>
+                        <textarea id="xml-input" class="code-editor" placeholder="Paste your Source JSON or XML here..."></textarea>
+                    </div>
+                    
+                    <!-- Right Panel -->
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Transpiled Output</span>
+                            <div class="panel-actions">
+                                <span id="xml-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-xml-copy" class="btn btn-icon" title="Copy to clipboard">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <pre id="xml-output" class="code-viewer"><code><!-- Converted syntax will appear here --></code></pre>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="jsonRepair.js"></script>
+    <script src="jsonFormatter.js"></script>
+    <script src="textAnalyzer.js"></script>
+    <script src="jsonDiff.js"></script>
+    <script src="stringGenerator.js"></script>
+    <script src="jsonBuilder.js"></script>
+    <script src="jsonFlatten.js"></script>
+    <script src="jsonToTable.js"></script>
+    <script src="yamlConverter.js"></script>
+    <script src="toonConverter.js"></script>
+    <script src="xmlConverter.js"></script>
+</body>
+</html>
