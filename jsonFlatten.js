@@ -18,6 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const propName = prefix ? `${prefix}.${key}` : key;
             if (typeof val === 'object' && val !== null && Object.keys(val).length > 0) {
                 doFlatten(val, propName, res, new Set(pathSet));
+            } else if (typeof val === 'object' && val !== null && Object.keys(val).length === 0) {
+                // Preserve empty objects and arrays explicitly
+                res[propName] = val;
             } else {
                 res[propName] = val;
             }

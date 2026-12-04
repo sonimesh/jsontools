@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         let valInput = document.createElement('input');
         valInput.type = 'text';
-        valInput.className = 'builder-input';
+        valInput.className = 'builder-input value-input';
         valInput.style.flex = '1';
         valInput.placeholder = 'value';
         valContainer.appendChild(valInput);
@@ -74,20 +74,22 @@ document.addEventListener('DOMContentLoaded', () => {
         // Event Listeners
         typeSelect.addEventListener('change', () => {
             const type = typeSelect.value;
-            valContainer.innerHTML = ''; // Clear inputs
-            
+            valContainer.innerHTML = ''; // Clear value inputs
+            // Clear stale nested children — type change resets the field's structure
+            nested.querySelectorAll(':scope > .builder-node').forEach(n => n.remove());
+
             if (type === 'String' || type === 'Number') {
                 nested.style.display = 'none';
                 valInput = document.createElement('input');
                 valInput.type = type === 'Number' ? 'number' : 'text';
-                valInput.className = 'builder-input';
+                valInput.className = 'builder-input value-input';
                 valInput.style.flex = '1';
                 valInput.value = type === 'Number' ? '0' : '';
                 valContainer.appendChild(valInput);
             } else if (type === 'Boolean') {
                 nested.style.display = 'none';
                 valInput = document.createElement('select');
-                valInput.className = 'builder-select';
+                valInput.className = 'builder-select value-select';
                 valInput.style.flex = '1';
                 valInput.innerHTML = '<option value="true">true</option><option value="false">false</option>';
                 valContainer.appendChild(valInput);
@@ -160,16 +162,16 @@ document.addEventListener('DOMContentLoaded', () => {
         let value = null;
 
         if (type === 'String') {
-            const valInput = row.querySelector('input[type="text"]');
+            const valInput = row.querySelector('.value-input');
             value = valInput ? valInput.value : '';
         } else if (type === 'Number') {
-            const valInput = row.querySelector('input[type="number"]');
+            const valInput = row.querySelector('.value-input');
             const raw = valInput ? valInput.value : '0';
             // Self-healing number parsing
             let parsedNum = Number(raw);
             value = isNaN(parsedNum) ? 0 : parsedNum;
         } else if (type === 'Boolean') {
-            const valInput = row.querySelector('select');
+            const valInput = row.querySelector('.value-select');
             value = valInput ? valInput.value === 'true' : false;
         } else if (type === 'Null') {
             value = null;

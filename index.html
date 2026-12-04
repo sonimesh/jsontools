@@ -10,8 +10,27 @@
 </head>
 <body>
     <div class="app-container">
+        <!-- Mobile Top Bar (visible only on small screens) -->
+        <header class="mobile-topbar">
+            <button id="btn-toggle-menu" class="topbar-btn" title="Open menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <div class="topbar-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <span>DevTools Pro</span>
+            </div>
+            <div class="topbar-spacer"></div>
+        </header>
+
+        <!-- Sidebar Overlay Backdrop (mobile only) -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
         <!-- Sidebar Navigation -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -21,53 +40,95 @@
                     </svg>
                     <span>DevTools Pro</span>
                 </div>
+                <button id="btn-collapse-rail" class="topbar-btn sidebar-collapse" title="Collapse sidebar" aria-label="Collapse sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="11" y1="17" x2="18" y2="12"></line><line x1="18" y1="12" x2="11" y2="7"></line><polyline points="15 19 8 12 15 5"></polyline></svg>
+                </button>
+                <button id="btn-close-menu" class="topbar-btn sidebar-close" title="Close menu" aria-label="Close navigation menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+                </button>
             </div>
             
-            <nav class="sidebar-nav" role="tablist" aria-label="Tool navigation">
-                <button class="nav-btn active" data-tab="json-repair" role="tab" aria-selected="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
-                    <span>JSON Validator</span>
-                </button>
-                <button class="nav-btn" data-tab="json-formatter">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                    <span>JSON Formatter</span>
-                </button>
-                <button class="nav-btn" data-tab="text-analyzer">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="12" y2="18"></line></svg>
-                    <span>Text Analyzer</span>
-                </button>
-                <button class="nav-btn" data-tab="json-diff">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18l6-6-6-6"></path><path d="M4 18l6-6-6-6"></path></svg>
-                    <span>JSON Compare</span>
-                </button>
-                <button class="nav-btn" data-tab="string-generator">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                    <span>String Generator</span>
-                </button>
-                <button class="nav-btn" data-tab="json-builder">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><path d="M13 8l2 4 4-4"></path><path d="M13 16h6"></path></svg>
-                    <span>JSON Builder</span>
-                </button>
-                <button class="nav-btn" data-tab="json-flatten">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                    <span>JSON Flatten</span>
-                </button>
-                <button class="nav-btn" data-tab="json-table">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="9" x2="9" y2="21"></line><line x1="15" y1="9" x2="15" y2="21"></line></svg>
-                    <span>JSON to Table</span>
-                </button>
-                <button class="nav-btn" data-tab="yaml-converter">
-                    <svg viewBox="0 0 24 24" fill="none" class="text-green-500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14l6-6 2 2 8-8"></path><path d="M4 22l16-16"></path></svg>
-                    <span>JSON ⇄ YAML</span>
-                </button>
-                <button class="nav-btn" data-tab="toon-converter">
-                    <svg viewBox="0 0 24 24" fill="none" class="text-purple-500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 22 22 22"></polygon><circle cx="12" cy="14" r="3"></circle></svg>
-                    <span>JSON ⇄ TOON</span>
-                </button>
-                <button class="nav-btn" data-tab="xml-converter">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
-                    <span>JSON ⇄ XML</span>
-                </button>
+            <nav class="sidebar-nav" aria-label="Tool navigation">
+                <!-- CATEGORY: JSON -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-json" data-category="json">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                        <span>JSON</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-json">
+                        <button class="nav-btn active" data-tab="json-repair" aria-current="page">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+                            <span>JSON Validator</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-formatter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            <span>JSON Formatter</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-diff">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18l6-6-6-6"></path><path d="M4 18l6-6-6-6"></path></svg>
+                            <span>JSON Compare</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-builder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><path d="M13 8l2 4 4-4"></path><path d="M13 16h6"></path></svg>
+                            <span>JSON Builder</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-flatten">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                            <span>JSON Flatten</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-table">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="9" x2="9" y2="21"></line><line x1="15" y1="9" x2="15" y2="21"></line></svg>
+                            <span>JSON to Table</span>
+                        </button>
+                        <button class="nav-btn" data-tab="yaml-converter">
+                            <svg viewBox="0 0 24 24" fill="none" class="text-green-500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14l6-6 2 2 8-8"></path><path d="M4 22l16-16"></path></svg>
+                            <span>JSON ⇄ YAML</span>
+                        </button>
+                        <button class="nav-btn" data-tab="toon-converter">
+                            <svg viewBox="0 0 24 24" fill="none" class="text-purple-500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 22 22 22"></polygon><circle cx="12" cy="14" r="3"></circle></svg>
+                            <span>JSON ⇄ TOON</span>
+                        </button>
+                        <button class="nav-btn" data-tab="xml-converter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                            <span>JSON ⇄ XML</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY: Text & Strings -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-text" data-category="text">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"></path><path d="M9 20h6"></path><path d="M12 4v16"></path></svg>
+                        <span>Text &amp; Strings</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-text">
+                        <button class="nav-btn" data-tab="text-analyzer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="12" y2="18"></line></svg>
+                            <span>Text Analyzer</span>
+                        </button>
+                        <button class="nav-btn" data-tab="string-generator">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            <span>String Generator</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY: Other Tools -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-other" data-category="other">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                        <span>Other Tools</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-other">
+                        <button class="nav-btn" data-tab="currency-converter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v12"></path><path d="M15 9.5a2.5 2.5 0 0 0-2.5-2.5h-1a2.5 2.5 0 0 0 0 5h1a2.5 2.5 0 0 1 0 5h-1A2.5 2.5 0 0 1 9 14.5"></path></svg>
+                            <span>Currency Converter</span>
+                        </button>
+                    </div>
+                </div>
             </nav>
             <div class="sidebar-spacer"></div>
             <div class="sidebar-footer">
@@ -418,7 +479,7 @@
                 
                 <div class="tool-layout single-layout" style="height: calc(100vh - 160px); flex-direction: column;">
                     <!-- Input Panel -->
-                    <div class="tool-panel" style="flex: 0 0 300px;">
+                    <div class="tool-panel mobile-full" style="flex: 0 0 300px;">
                         <div class="panel-header">
                             <span class="panel-title">JSON Source</span>
                             <div class="panel-actions">
@@ -433,6 +494,9 @@
                     <div class="tool-panel output-panel" style="flex: 1;">
                         <div class="panel-header">
                             <span class="panel-title">Generated Table</span>
+                            <div class="panel-actions">
+                                <button id="btn-table-export" class="btn btn-secondary" title="Export table as CSV">Export CSV</button>
+                            </div>
                         </div>
                         <div id="table-output" style="padding: 0; overflow: auto; background-color: var(--bg-main); width: 100%; height: 100%;">
                             <!-- Table renders here -->
@@ -487,7 +551,7 @@
                 
                 <div class="tool-layout">
                     <!-- Config Panel -->
-                    <div class="tool-panel" style="flex: 0 0 250px;">
+                    <div class="tool-panel mobile-full" style="flex: 0 0 250px;">
                         <div class="panel-header">
                             <span class="panel-title">Options</span>
                         </div>
@@ -515,7 +579,7 @@
                     </div>
 
                     <!-- I/O Panel -->
-                    <div style="display: flex; flex: 1; gap: 24px;">
+                    <div class="mobile-stack" style="display: flex; flex: 1; gap: 24px;">
                         <!-- Left Panel -->
                         <div class="tool-panel" style="flex: 1;">
                             <div class="panel-header">
@@ -559,7 +623,7 @@
                         <div class="panel-header">
                             <span class="panel-title">Source Input</span>
                             <div class="panel-actions">
-                                <input type="text" id="xml-root-tag" value="root" placeholder="Root tag" title="Root element name for JSON→XML" style="width: 80px; padding: 6px 10px; background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px; font-size: 0.85rem;">
+                                <input type="text" id="xml-root-tag" value="root" placeholder="Root tag" title="Root element name for JSON→XML" class="mobile-full" style="width: 80px; padding: 6px 10px; background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px; font-size: 0.85rem;">
                                 <button id="btn-json-to-xml" class="btn btn-primary" title="Parse left as JSON, output XML right">JSON ➔ XML</button>
                                 <button id="btn-xml-to-json" class="btn btn-secondary" title="Parse left as XML, output JSON right">XML ➔ JSON</button>
                                 <button id="btn-xml-clear" class="btn btn-icon" title="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
@@ -584,6 +648,67 @@
                 </div>
             </section>
 
+            <!-- TOOL 12: Currency Converter -->
+            <section id="currency-converter" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Currency Converter</h1>
+                    <p>Convert between 150+ world currencies using live exchange rates.</p>
+                </header>
+
+                <div class="tool-layout single-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Convert</span>
+                            <div class="panel-actions">
+                                <span id="currency-status" class="status-badge">Loading rates…</span>
+                            </div>
+                        </div>
+
+                        <div class="converter-body">
+                            <div class="converter-row">
+                                <div class="converter-field">
+                                    <label class="field-label" for="currency-amount">Amount</label>
+                                    <input id="currency-amount" class="converter-input" type="number" min="0" step="any" value="1" inputmode="decimal" placeholder="0.00">
+                                </div>
+                                <div class="converter-field">
+                                    <label class="field-label" for="currency-from-input">From</label>
+                                    <div class="combo">
+                                        <input id="currency-from-input" class="converter-input combo-input" type="text" role="combobox" aria-expanded="false" aria-controls="currency-from-menu" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search currency…">
+                                        <input type="hidden" id="currency-from" value="usd">
+                                        <ul id="currency-from-menu" class="combo-menu" role="listbox" hidden></ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="converter-swap-row">
+                                <button id="btn-currency-swap" class="btn converter-swap" title="Swap currencies" aria-label="Swap from and to currencies">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                                </button>
+                            </div>
+
+                            <div class="converter-row">
+                                <div class="converter-field">
+                                    <label class="field-label" for="currency-to-input">To</label>
+                                    <div class="combo">
+                                        <input id="currency-to-input" class="converter-input combo-input" type="text" role="combobox" aria-expanded="false" aria-controls="currency-to-menu" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search currency…">
+                                        <input type="hidden" id="currency-to" value="eur">
+                                        <ul id="currency-to-menu" class="combo-menu" role="listbox" hidden></ul>
+                                    </div>
+                                </div>
+                                <div class="converter-field">
+                                    <span class="field-label">Result</span>
+                                    <div class="converter-result">
+                                        <span id="currency-result" class="converter-result-value" aria-live="polite">—</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p id="currency-rate-note" class="converter-rate-note">Fetching exchange rates…</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -600,5 +725,6 @@
     <script src="yamlConverter.js"></script>
     <script src="toonConverter.js"></script>
     <script src="xmlConverter.js"></script>
+    <script src="currencyConverter.js"></script>
 </body>
 </html>

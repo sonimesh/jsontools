@@ -1,6 +1,6 @@
 # DevTools Pro
 
-A powerful, zero-dependency, browser-based developer toolkit featuring 11 specialized tools for JSON manipulation, text analysis, format conversion, and string generation. Every tool runs entirely client-side — no server, no npm, no build step required.
+A powerful, zero-dependency, browser-based developer toolkit featuring 12 specialized tools for JSON manipulation, text analysis, format conversion, string generation, and currency conversion. Every tool runs entirely client-side — no server, no npm, no build step required.
 
 ---
 
@@ -19,6 +19,7 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 11 specia
 | 9 | **JSON ⇄ YAML** | Bi-directional JSON/YAML converter with syntax highlighting |
 | 10 | **JSON ⇄ TOON** | Converts JSON to token-efficient TOON format with key folding, custom delimiters, and configurable flatten depth |
 | 11 | **JSON ⇄ XML** | Bi-directional JSON/XML converter with attribute support (`@` prefix), configurable root element, and auto-array detection |
+| 12 | **Currency Converter** | Converts between 150+ currencies using live rates from the free fawazahmed0 currency-api, with a built-in offline fallback |
 
 ---
 
@@ -74,6 +75,7 @@ FPrj/
 ├── yamlConverter.js    # Tool 9: Native JSON ↔ YAML transpiler (no dependencies)
 ├── toonConverter.js    # Tool 10: JSON ↔ TOON converter with advanced options
 ├── xmlConverter.js     # Tool 11: JSON ↔ XML converter with attribute support
+├── currencyConverter.js # Tool 12: Live currency conversion with offline fallback
 └── README.md           # This file
 ```
 
@@ -163,6 +165,14 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 - **Auto-Array Detection**: Repeated XML elements with the same name are automatically grouped into JSON arrays
 - Uses the browser's built-in `DOMParser` for reliable XML parsing
 
+### Currency Converter
+- Two **searchable dropdowns**: type a currency code (`JPY`) or country/currency name (`Yen`, `British`) to filter the list instantly
+- Options listed in `CODE — Name` format (e.g. `USD — United States Dollar`), with keyboard navigation (↑/↓, Enter, Esc)
+- Live rates fetched from the free [fawazahmed0 currency-api](https://github.com/fawazahmed0/exchange-api) (jsDelivr, with a Pages.dev mirror)
+- Swap button exchanges the from/to currencies and recalculates instantly
+- Rates are cached per base currency; the rate note shows the unit rate and last update date
+- **Offline fallback**: if the network is unavailable, ~95 built-in currencies with approximate rates keep the tool usable, clearly labelled "Offline estimate"
+
 ---
 
 ## 🧪 Testing
@@ -177,7 +187,7 @@ Since this is a pure client-side app, testing is done manually in the browser:
 |------|-------------|-----------------|
 | JSON Validator | `{name: "test",}` | Repaired JSON with status "JSON Repaired" |
 | JSON Formatter | `{"a":1,"b":[2,3]}` | Pretty-printed with syntax colors |
-| Text Analyzer | `Hello world. Test.` | Characters: 19, Words: 3, Sentences: 2 |
+| Text Analyzer | `Hello world. Test.` | Characters: 18, Words: 3, Sentences: 2 |
 | JSON Compare | `{"a":1}` vs `{"a":2}` | Red/green highlighting on different values |
 | String Generator | defaults (200 chars, 20 words, 2 sentences) | 200-character string output |
 | JSON Builder | Add fields visually | Live JSON preview on right panel |

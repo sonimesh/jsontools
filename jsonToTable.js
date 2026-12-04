@@ -3,8 +3,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const inputArea = document.getElementById('table-input');
     const outputArea = document.getElementById('table-output');
     const btnClear = document.getElementById('btn-table-clear');
+    const btnExport = document.getElementById('btn-table-export');
     
     let debounceTimer;
+    let lastTableData = null;
 
 
 
@@ -16,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         
         let targetArr = Array.isArray(data) ? data : [data];
+        lastTableData = targetArr;
         if (targetArr.length === 0) {
             outputArea.innerHTML = '<div class="table-empty">Array is empty.</div>';
             return;
@@ -74,6 +77,40 @@ document.addEventListener('DOMContentLoaded', () => {
         outputArea.innerHTML = html;
     }
 
+    function escapeCsvField(field) {
+        if (field === null || field === undefined) return '';
+        const s = String(field);
+        if (/[",\n\r]/.test(s)) {
+            return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+    }
+
+    function exportTableAsCSV() {
+        if (!lastTableData || lastTableData.length === 0) {
+            UIUtils.updateStatus('table-status', 'No data to export', 'invalid');
+            return;
+        }
+        const headers = Array.from(new Set(lastTableData.flatMap(row => row && typeof row === 'object' ? Object.keys(row) : [])));
+        const lines = [];
+        lines.push(headers.map(escapeCsvField).join(','));
+        for (const row of lastTableData) {
+            if (!row || typeof row !== 'object') continue;
+            lines.push(headers.map(h => escapeCsvField(row[h])).join(','));
+        }
+        const csv = lines.join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'table-export.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        UIUtils.updateStatus('table-status', 'Table exported as CSV', 'valid');
+    }
+
     inputArea.addEventListener('input', () => {
         clearTimeout(debounceTimer);
         const val = inputArea.value.trim();
@@ -98,5 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
         inputArea.value = '';
         outputArea.innerHTML = '<div class="table-empty">Awaiting Input...</div>';
         UIUtils.updateStatus('table-status', 'Awaiting Input', '');
+        lastTableData = null;
     });
+
+    btnExport.addEventListener('click', exportTableAsCSV);
 });
