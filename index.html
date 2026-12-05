@@ -116,6 +116,34 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                             <span>String Generator</span>
                         </button>
+                        <button class="nav-btn" data-tab="invisible-char-detector">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            <span>Invisible Character Detector</span>
+                        </button>
+                        <button class="nav-btn" data-tab="zero-width-remover">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"></path><path d="M10.5 10.5a3 3 0 0 0 4.24 4.24"></path><path d="M9.88 5.09A10.94 10.94 0 0 1 12 5c7 0 10 7 10 7a17.6 17.6 0 0 1-2.1 2.9"></path><path d="M6.61 6.61A17.6 17.6 0 0 0 2 12s3 7 10 7a10.9 10.9 0 0 0 4.39-.91"></path></svg>
+                            <span>Zero-Width Remover</span>
+                        </button>
+                        <button class="nav-btn" data-tab="confusable-detector">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><path d="M8 11h6"></path></svg>
+                            <span>Confusable Detector</span>
+                        </button>
+                        <button class="nav-btn" data-tab="bidi-detector">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9"></path><path d="M9 3v8"></path><path d="M15 7h5"></path><path d="M20 7l-3-3"></path><path d="M20 7l-3 3"></path><path d="M4 17h16"></path></svg>
+                            <span>Bidi Attack Detector</span>
+                        </button>
+                        <button class="nav-btn" data-tab="mojibake-repair">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.1-2.1 2.4-2.2z"></path></svg>
+                            <span>Mojibake Repair</span>
+                        </button>
+                        <button class="nav-btn" data-tab="encoding-forensics">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"></path><path d="M8 8h2v8H8z"></path><path d="M14 8h2v8h-2z"></path></svg>
+                            <span>Encoding Forensics</span>
+                        </button>
+                        <button class="nav-btn" data-tab="newline-detector">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"></polyline><path d="M20 4v7a4 4 0 0 1-4 4H4"></path></svg>
+                            <span>Newline Detector</span>
+                        </button>
                     </div>
                 </div>
 
@@ -164,6 +192,70 @@
                         <button class="nav-btn" data-tab="sitemap-generator">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
                             <span>Sitemap Generator</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- CATEGORY: Code & Dependencies -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-code" data-category="code">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        <span>Code &amp; Dependencies</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-code">
+                        <button class="nav-btn" data-tab="git-conflict-visualizer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="12" r="3"></circle><path d="M6 9v6"></path><path d="M9 6h3a3 3 0 0 1 3 3v1"></path><path d="M9 18h3a3 3 0 0 0 3-3v-1"></path></svg>
+                            <span>Git Conflict Visualizer</span>
+                        </button>
+                        <button class="nav-btn" data-tab="semver-checker">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"></path><path d="M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg>
+                            <span>SemVer Checker</span>
+                        </button>
+                        <button class="nav-btn" data-tab="license-compat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>
+                            <span>License Compatibility</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY: Time & Date -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-time" data-category="time">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <span>Time &amp; Date</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-time">
+                        <button class="nav-btn" data-tab="dst-inspector">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path><path d="M12 3v2"></path><path d="M12 19v2"></path></svg>
+                            <span>DST Transition Inspector</span>
+                        </button>
+                        <button class="nav-btn" data-tab="leap-second">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M9 2h6"></path></svg>
+                            <span>Leap Second Reference</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY: Binary & Numbers -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-binary" data-category="binary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6"></rect><rect x="14" y="4" width="6" height="6"></rect><rect x="4" y="14" width="6" height="6"></rect><rect x="14" y="14" width="6" height="6"></rect></svg>
+                        <span>Binary &amp; Numbers</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-binary">
+                        <button class="nav-btn" data-tab="float-inspector">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19L10 5l6 14"></path><path d="M6.5 13h7"></path><path d="M19 5v14"></path></svg>
+                            <span>Float Precision Inspector</span>
+                        </button>
+                        <button class="nav-btn" data-tab="ieee754-visualizer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M4 12h10"></path><path d="M4 18h16"></path><path d="M18 9v6"></path></svg>
+                            <span>IEEE 754 Visualizer</span>
+                        </button>
+                        <button class="nav-btn" data-tab="endianness-converter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v12"></path><path d="M4 13l3 3 3-3"></path><path d="M17 20V8"></path><path d="M14 11l3-3 3 3"></path></svg>
+                            <span>Endianness Converter</span>
                         </button>
                     </div>
                 </div>
@@ -1014,6 +1106,589 @@
                 </div>
             </section>
 
+            <!-- Unicode Invisible Character Detector -->
+            <section id="invisible-char-detector" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Unicode Invisible Character Detector</h1>
+                    <p>Find zero-width, format and other invisible code points hidden inside text.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Text</span>
+                            <div class="panel-actions">
+                                <button id="btn-invisible-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="invisible-input" class="code-editor" spellcheck="false" placeholder="Paste text to scan for invisible characters…"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Findings</span>
+                            <div class="panel-actions">
+                                <span id="invisible-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-invisible-scan" class="btn btn-primary">Scan</button>
+                            </div>
+                        </div>
+                        <div id="invisible-output" class="result-scroll">
+                            <p class="table-empty">Run a scan to list invisible characters.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Zero-Width Character Remover -->
+            <section id="zero-width-remover" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Zero-Width Character Remover</h1>
+                    <p>Strip zero-width spaces, joiners, BOMs, bidi controls and soft hyphens from text.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Text &amp; Options</span>
+                            <div class="panel-actions">
+                                <button id="btn-zw-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="zw-input" class="code-editor" spellcheck="false" placeholder="Paste text containing hidden characters…"></textarea>
+                        <div class="check-row">
+                            <label class="check-item"><input type="checkbox" id="zw-zero-width" checked> Zero-width characters</label>
+                            <label class="check-item"><input type="checkbox" id="zw-bidi" checked> Bidi controls</label>
+                            <label class="check-item"><input type="checkbox" id="zw-bom" checked> BOM / byte-order mark</label>
+                            <label class="check-item"><input type="checkbox" id="zw-soft-hyphen"> Soft hyphen</label>
+                        </div>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Cleaned Text</span>
+                            <div class="panel-actions">
+                                <span id="zw-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-zw-remove" class="btn btn-primary">Remove</button>
+                                <button id="btn-zw-copy" class="btn btn-secondary">Copy</button>
+                            </div>
+                        </div>
+                        <textarea id="zw-output" class="code-editor" readonly placeholder="Cleaned text appears here…"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Unicode Confusable Character Detector -->
+            <section id="confusable-detector" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Unicode Confusable Character Detector</h1>
+                    <p>Spot lookalike letters, compatibility characters and mixed-script words used in spoofing.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Text</span>
+                            <div class="panel-actions">
+                                <button id="btn-conf-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="conf-input" class="code-editor" spellcheck="false" placeholder="Paste text to check for lookalike characters…"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Findings</span>
+                            <div class="panel-actions">
+                                <span id="conf-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-conf-scan" class="btn btn-primary">Scan</button>
+                            </div>
+                        </div>
+                        <div id="conf-output" class="result-scroll">
+                            <p class="table-empty">Run a scan to detect confusable characters.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bidirectional Text Attack Detector -->
+            <section id="bidi-detector" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Bidirectional Text Attack Detector</h1>
+                    <p>Detect Trojan Source style bidi overrides, embeddings, isolates and unbalanced controls.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Text</span>
+                            <div class="panel-actions">
+                                <button id="btn-bidi-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="bidi-input" class="code-editor" spellcheck="false" placeholder="Paste source code or text to inspect bidi controls…"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Findings</span>
+                            <div class="panel-actions">
+                                <span id="bidi-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-bidi-scan" class="btn btn-primary">Scan</button>
+                            </div>
+                        </div>
+                        <div id="bidi-output" class="result-scroll">
+                            <p class="table-empty">Run a scan to inspect bidirectional controls.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mojibake Text Repair -->
+            <section id="mojibake-repair" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Mojibake Text Repair</h1>
+                    <p>Undo the classic UTF-8 read as Windows-1252 corruption (Ã©, â€™, Â …).</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Mojibake</span>
+                            <div class="panel-actions">
+                                <button id="btn-moji-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="moji-input" class="code-editor" spellcheck="false" placeholder="Paste garbled text, e.g. CafÃ© or Itâ€™s…"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Repaired</span>
+                            <div class="panel-actions">
+                                <span id="moji-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-moji-repair" class="btn btn-primary">Repair</button>
+                                <button id="btn-moji-copy" class="btn btn-icon" title="Copy repaired text" aria-label="Copy repaired text">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <pre id="moji-output" class="code-viewer"><code>—</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Text Encoding Forensics -->
+            <section id="encoding-forensics" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Text Encoding Forensics</h1>
+                    <p>Identify the likely encoding of a byte sequence and preview the decoded text.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Hex Bytes</span>
+                            <div class="panel-actions">
+                                <button id="btn-enc-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="enc-input" class="code-editor" spellcheck="false" placeholder="Hex bytes, e.g.&#10;48 65 6c 6c 6f&#10;or 48656c6c6f"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Analysis</span>
+                            <div class="panel-actions">
+                                <span id="enc-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-enc-analyze" class="btn btn-primary">Analyze</button>
+                            </div>
+                        </div>
+                        <div id="enc-findings" class="result-scroll">
+                            <p class="table-empty">Paste hex bytes to inspect the encoding.</p>
+                        </div>
+                        <p class="field-label" style="margin:14px 0 6px">Decoded preview</p>
+                        <pre id="enc-preview" class="code-viewer"><code>—</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newline Format Detector -->
+            <section id="newline-detector" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Newline Format Detector</h1>
+                    <p>Count CRLF, LF and CR line endings, then normalize or convert them.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Text</span>
+                            <div class="panel-actions">
+                                <button id="btn-nl-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="sitemap-import">
+                            <label class="btn btn-secondary" for="nl-file">Load file</label>
+                            <input id="nl-file" type="file" accept=".txt,.json,.js,.ts,.css,.html,.md,text/*" hidden>
+                            <span class="config-hint">Files keep their original CRLF endings; pasted text is normalized to LF by the browser.</span>
+                        </div>
+                        <textarea id="nl-input" class="code-editor" spellcheck="false" placeholder="Paste text to detect its line endings…"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Line Endings</span>
+                            <div class="panel-actions">
+                                <span id="nl-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-nl-detect" class="btn btn-primary">Detect</button>
+                                <button id="btn-nl-lf" class="btn btn-secondary">To LF</button>
+                                <button id="btn-nl-crlf" class="btn btn-secondary">To CRLF</button>
+                                <button id="btn-nl-copy" class="btn btn-icon" title="Copy output" aria-label="Copy output">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="nl-findings" class="result-scroll">
+                            <p class="table-empty">Detect line endings or convert them.</p>
+                        </div>
+                        <p class="field-label" style="margin:14px 0 6px">Output</p>
+                        <pre id="nl-output" class="code-viewer"><code>—</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Git Merge Conflict Visualizer -->
+            <section id="git-conflict-visualizer" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Git Merge Conflict Visualizer</h1>
+                    <p>Split conflict markers into ours, base and theirs, then collapse to one side.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Conflicted File</span>
+                            <div class="panel-actions">
+                                <button id="btn-conflict-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="conflict-input" class="code-editor" spellcheck="false" placeholder="Paste a file containing&#10;&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD&#10;…&#10;=======&#10;…&#10;&gt;&gt;&gt;&gt;&gt;&gt;&gt; branch"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Conflicts</span>
+                            <div class="panel-actions">
+                                <span id="conflict-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-conflict-parse" class="btn btn-primary">Parse</button>
+                                <button id="btn-conflict-ours" class="btn btn-secondary">Keep Ours</button>
+                                <button id="btn-conflict-theirs" class="btn btn-secondary">Keep Theirs</button>
+                            </div>
+                        </div>
+                        <div id="conflict-output" class="result-scroll">
+                            <p class="table-empty">Paste conflict markers to visualize them.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Semantic Version Compatibility Checker -->
+            <section id="semver-checker" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Semantic Version Compatibility Checker</h1>
+                    <p>Test whether a version satisfies npm-style ranges: ^, ~, x, hyphen and ||.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Version &amp; Range</span>
+                            <div class="panel-actions">
+                                <button id="btn-semver-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-options">
+                            <label class="tool-field">
+                                <span>Version</span>
+                                <input id="semver-version" class="builder-input" type="text" spellcheck="false" placeholder="1.4.2">
+                            </label>
+                            <label class="tool-field">
+                                <span>Range</span>
+                                <input id="semver-range" class="builder-input" type="text" spellcheck="false" placeholder="^1.2.0 || ~2.1.0">
+                            </label>
+                        </div>
+                        <p class="notice">Supports exact versions, ^, ~, &gt;=, &lt;=, &gt;, &lt;, x/*, hyphen ranges and || alternatives.</p>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Result</span>
+                            <div class="panel-actions">
+                                <span id="semver-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-semver-check" class="btn btn-primary">Check</button>
+                            </div>
+                        </div>
+                        <div id="semver-output" class="result-scroll">
+                            <p class="table-empty">Check a version against a range.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dependency License Compatibility Analyzer -->
+            <section id="license-compat" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Dependency License Compatibility Analyzer</h1>
+                    <p>Compare dependency licenses against your project license and flag conflicts.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Project &amp; Dependencies</span>
+                            <div class="panel-actions">
+                                <button id="btn-license-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-options">
+                            <label class="tool-field">
+                                <span>Your project license</span>
+                                <select id="license-project" class="select-input">
+                                    <option value="MIT" selected>MIT</option>
+                                    <option value="Apache-2.0">Apache-2.0</option>
+                                    <option value="GPL-2.0">GPL-2.0</option>
+                                    <option value="GPL-3.0">GPL-3.0</option>
+                                    <option value="AGPL-3.0">AGPL-3.0</option>
+                                    <option value="LGPL-2.1">LGPL-2.1</option>
+                                    <option value="LGPL-3.0">LGPL-3.0</option>
+                                    <option value="MPL-2.0">MPL-2.0</option>
+                                    <option value="EPL-2.0">EPL-2.0</option>
+                                    <option value="BSD-2-Clause">BSD-2-Clause</option>
+                                    <option value="BSD-3-Clause">BSD-3-Clause</option>
+                                    <option value="ISC">ISC</option>
+                                    <option value="Unlicense">Unlicense</option>
+                                    <option value="CC0-1.0">CC0-1.0</option>
+                                </select>
+                            </label>
+                        </div>
+                        <textarea id="license-input" class="code-editor" spellcheck="false" placeholder="One per line: LICENSE [name]&#10;MIT lodash&#10;Apache-2.0 some-library&#10;GPL-3.0 another-package"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Compatibility</span>
+                            <div class="panel-actions">
+                                <span id="license-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-license-check" class="btn btn-primary">Check</button>
+                            </div>
+                        </div>
+                        <div id="license-output" class="result-scroll">
+                            <p class="table-empty">List dependency licenses to check compatibility.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timezone DST Transition Inspector -->
+            <section id="dst-inspector" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Timezone DST Transition Inspector</h1>
+                    <p>List every daylight-saving transition in a time zone for a given year.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Zone &amp; Year</span>
+                            <div class="panel-actions">
+                                <button id="btn-dst-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-options">
+                            <label class="tool-field">
+                                <span>Time zone</span>
+                                <select id="dst-zone" class="select-input">
+                                    <option value="America/New_York" selected>America/New_York</option>
+                                    <option value="America/Chicago">America/Chicago</option>
+                                    <option value="America/Denver">America/Denver</option>
+                                    <option value="America/Los_Angeles">America/Los_Angeles</option>
+                                    <option value="America/Sao_Paulo">America/Sao_Paulo</option>
+                                    <option value="Europe/London">Europe/London</option>
+                                    <option value="Europe/Paris">Europe/Paris</option>
+                                    <option value="Europe/Berlin">Europe/Berlin</option>
+                                    <option value="Europe/Moscow">Europe/Moscow</option>
+                                    <option value="Asia/Kolkata">Asia/Kolkata</option>
+                                    <option value="Asia/Shanghai">Asia/Shanghai</option>
+                                    <option value="Asia/Tokyo">Asia/Tokyo</option>
+                                    <option value="Asia/Dubai">Asia/Dubai</option>
+                                    <option value="Australia/Sydney">Australia/Sydney</option>
+                                    <option value="Australia/Adelaide">Australia/Adelaide</option>
+                                    <option value="Pacific/Auckland">Pacific/Auckland</option>
+                                    <option value="UTC">UTC</option>
+                                </select>
+                            </label>
+                            <label class="tool-field">
+                                <span>Year</span>
+                                <input id="dst-year" class="builder-input" type="number" min="1900" max="2200" value="2026">
+                            </label>
+                        </div>
+                        <p class="notice">Uses the browser/ICU time zone database. Historical rules may vary.</p>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Transitions</span>
+                            <div class="panel-actions">
+                                <span id="dst-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-dst-check" class="btn btn-primary">Inspect</button>
+                            </div>
+                        </div>
+                        <div id="dst-output" class="result-scroll">
+                            <p class="table-empty">Pick a time zone and year to inspect DST.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leap Second Reference Tool -->
+            <section id="leap-second" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Leap Second Reference Tool</h1>
+                    <p>Check UTC instants against the official leap second table and TAI-UTC offsets.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">UTC Instant</span>
+                            <div class="panel-actions">
+                                <button id="btn-leap-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <label class="tool-field">
+                            <span>Date/time</span>
+                            <input id="leap-datetime" class="builder-input" type="text" spellcheck="false" placeholder="2016-12-31T23:59:60Z">
+                        </label>
+                        <p class="notice">Leap seconds occur at 23:59:60 UTC. POSIX time cannot represent them.</p>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Result</span>
+                            <div class="panel-actions">
+                                <span id="leap-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-leap-check" class="btn btn-primary">Check</button>
+                            </div>
+                        </div>
+                        <div id="leap-output" class="result-scroll">
+                            <p class="table-empty">Check a UTC instant against the leap second table.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Floating-Point Precision Inspector -->
+            <section id="float-inspector" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Floating-Point Precision Inspector</h1>
+                    <p>See how a number is stored as an IEEE 754 double, including ULP and round-trip behavior.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Number</span>
+                            <div class="panel-actions">
+                                <button id="btn-float-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <label class="tool-field">
+                            <span>Value</span>
+                            <input id="float-input" class="builder-input" type="text" spellcheck="false" placeholder="0.1">
+                        </label>
+                        <p class="notice">Most decimal fractions cannot be represented exactly in binary floating point.</p>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Precision</span>
+                            <div class="panel-actions">
+                                <span id="float-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-float-inspect" class="btn btn-primary">Inspect</button>
+                            </div>
+                        </div>
+                        <div id="float-output" class="result-scroll">
+                            <p class="table-empty">Inspect a number's floating-point representation.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- IEEE 754 Binary Visualizer -->
+            <section id="ieee754-visualizer" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>IEEE 754 Binary Visualizer</h1>
+                    <p>Break a 32- or 64-bit float into sign, exponent and mantissa bits.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Input</span>
+                            <div class="panel-actions">
+                                <button id="btn-ieee-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <label class="tool-field">
+                            <span>Number or raw bits</span>
+                            <input id="ieee-input" class="builder-input" type="text" spellcheck="false" placeholder="0.1 or 0x3ff0000000000000">
+                        </label>
+                        <p class="notice">Prefix with 0x or 0b to inspect raw bits; otherwise the value is read as a double.</p>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Bit Layout</span>
+                            <div class="panel-actions">
+                                <span id="ieee-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-ieee-visualize" class="btn btn-primary">Visualize</button>
+                            </div>
+                        </div>
+                        <div id="ieee-bits" class="bits mono"></div>
+                        <div id="ieee-output" class="result-scroll">
+                            <p class="table-empty">Visualize IEEE 754 sign, exponent and mantissa.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Endianness Converter and Inspector -->
+            <section id="endianness-converter" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Endianness Converter and Inspector</h1>
+                    <p>Convert values between big-endian and little-endian byte order.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Input &amp; Width</span>
+                            <div class="panel-actions">
+                                <button id="btn-endian-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <label class="tool-field">
+                            <span>Value</span>
+                            <input id="endian-input" class="builder-input" type="text" spellcheck="false" placeholder="0x12345678">
+                        </label>
+                        <div class="tool-options">
+                            <label class="tool-field">
+                                <span>Input mode</span>
+                                <select id="endian-mode" class="select-input">
+                                    <option value="auto" selected>Auto-detect</option>
+                                    <option value="hex">Hex bytes</option>
+                                    <option value="dec">Decimal integer</option>
+                                    <option value="bin">Binary</option>
+                                </select>
+                            </label>
+                            <label class="tool-field">
+                                <span>Word width</span>
+                                <select id="endian-width" class="select-input">
+                                    <option value="8">8-bit</option>
+                                    <option value="16">16-bit</option>
+                                    <option value="32" selected>32-bit</option>
+                                    <option value="64">64-bit</option>
+                                </select>
+                            </label>
+                        </div>
+                        <p class="notice">Hex input is treated as big-endian byte order, the usual numeric notation.</p>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Representations</span>
+                            <div class="panel-actions">
+                                <span id="endian-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-endian-convert" class="btn btn-primary">Convert</button>
+                            </div>
+                        </div>
+                        <div id="endian-output" class="result-scroll">
+                            <p class="table-empty">Convert between big-endian and little-endian.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -1035,5 +1710,20 @@
     <script src="jwtCreator.js"></script>
     <script src="jsonSchema.js"></script>
     <script src="sitemapGenerator.js"></script>
+    <script src="invisibleCharDetector.js"></script>
+    <script src="zeroWidthRemover.js"></script>
+    <script src="confusableDetector.js"></script>
+    <script src="bidiDetector.js"></script>
+    <script src="mojibakeRepair.js"></script>
+    <script src="encodingForensics.js"></script>
+    <script src="newlineDetector.js"></script>
+    <script src="gitConflictVisualizer.js"></script>
+    <script src="semverChecker.js"></script>
+    <script src="licenseCompat.js"></script>
+    <script src="dstInspector.js"></script>
+    <script src="leapSecond.js"></script>
+    <script src="floatInspector.js"></script>
+    <script src="ieee754Visualizer.js"></script>
+    <script src="endiannessConverter.js"></script>
 </body>
 </html>

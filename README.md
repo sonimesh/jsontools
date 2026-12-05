@@ -1,6 +1,6 @@
 # DevTools Pro
 
-A powerful, zero-dependency, browser-based developer toolkit featuring 16 specialized tools for JSON manipulation, schema validation, text analysis, format conversion, string generation, currency conversion, SEO/sitemap generation, and token inspection/creation. The tools run entirely client-side with no npm dependencies or build step; an optional zero-dependency Node server (`server.js`) adds server-side site crawling and sitemap fetching when you host it.
+A powerful, zero-dependency, browser-based developer toolkit featuring 31 specialized tools for JSON manipulation, schema validation, text and Unicode forensics, format conversion, string generation, currency conversion, SEO/sitemap generation, token inspection/creation, code/dependency checks, time-zone math, and binary/number inspection. The tools run entirely client-side with no npm dependencies or build step; an optional zero-dependency Node server (`server.js`) adds server-side site crawling and sitemap fetching when you host it.
 
 ---
 
@@ -24,6 +24,21 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 16 specia
 | 14 | **JWT Creator** | Builds and signs JWTs locally (HS256/384/512 or unsigned) using the Web Crypto API |
 | 15 | **JSON Schema Validator** | Validates JSON data against a JSON Schema (draft-04/06/07/2020-12 subset) with precise error paths |
 | 16 | **Sitemap Generator** | Builds a valid XML sitemap from URLs, imported sitemaps, or by crawling a site (changefreq, priority, lastmod) |
+| 17 | **Unicode Invisible Character Detector** | Finds zero-width, format, bidi, variation-selector, tag and BOM code points with names, code points and context |
+| 18 | **Zero-Width Character Remover** | Strips zero-width characters, bidi controls, BOMs and soft hyphens with per-category toggles |
+| 19 | **Unicode Confusable Character Detector** | Flags Cyrillic/Greek lookalikes, NFKC compatibility characters and mixed-script words, with a normalized skeleton |
+| 20 | **Bidirectional Text Attack Detector** | Detects Trojan Source style bidi overrides, embeddings, isolates and unbalanced controls |
+| 21 | **Mojibake Text Repair** | Reverses UTF-8 read as Windows-1252 corruption (`Ã©` → `é`, `â€™` → `’`) in up to three passes |
+| 22 | **Text Encoding Forensics** | Inspects hex bytes, detects BOMs and suggests ASCII / UTF-8 / UTF-16 / Windows-1252 with a decoded preview |
+| 23 | **Newline Format Detector** | Counts CRLF/LF/CR and Unicode line separators, warns on mixed endings, and converts to LF or CRLF |
+| 24 | **Git Merge Conflict Visualizer** | Splits conflict markers into ours/base/theirs and collapses the file to one side |
+| 25 | **Semantic Version Compatibility Checker** | Evaluates npm-style ranges (`^`, `~`, comparators, `x`/`*`, hyphens, `||`) with prerelease ordering |
+| 26 | **Dependency License Compatibility Analyzer** | Compares dependency licenses against your project license and flags review/incompatible terms |
+| 27 | **Timezone DST Transition Inspector** | Lists every daylight-saving transition in a zone/year with local times and offset changes |
+| 28 | **Leap Second Reference Tool** | Validates UTC instants against the 27 leap seconds (1972–2016) and reports TAI-UTC offsets |
+| 29 | **Floating-Point Precision Inspector** | Shows IEEE 754 double behavior: ULP, EPSILON, safe integers, string round-trip and `0.1 + 0.2` |
+| 30 | **IEEE 754 Binary Visualizer** | Breaks 32/64-bit floats into sign, exponent and mantissa from numbers, hex or binary |
+| 31 | **Endianness Converter and Inspector** | Converts 8/16/32/64-bit values between big- and little-endian with unsigned/signed views |
 
 ---
 
@@ -122,6 +137,21 @@ jsontools/
 ├── jwtCreator.js       # Tool 14: JWT builder and HMAC signer (fully local)
 ├── jsonSchema.js       # Tool 15: Dependency-free JSON Schema validator
 ├── sitemapGenerator.js # Tool 16: XML sitemap generator (SEO)
+├── invisibleCharDetector.js # Tool 17: invisible/format character scanner
+├── zeroWidthRemover.js # Tool 18: zero-width, bidi, BOM and soft-hyphen remover
+├── confusableDetector.js # Tool 19: lookalike and mixed-script detector
+├── bidiDetector.js     # Tool 20: bidi control / Trojan Source detector
+├── mojibakeRepair.js   # Tool 21: UTF-8 ↔ Windows-1252 mojibake repair
+├── encodingForensics.js # Tool 22: hex byte encoding inspector
+├── newlineDetector.js  # Tool 23: CRLF/LF/CR detector and converter
+├── gitConflictVisualizer.js # Tool 24: merge conflict parser and resolver
+├── semverChecker.js    # Tool 25: npm-style semver range checker
+├── licenseCompat.js    # Tool 26: dependency license compatibility matrix
+├── dstInspector.js     # Tool 27: time-zone DST transition inspector
+├── leapSecond.js       # Tool 28: leap second and TAI-UTC reference
+├── floatInspector.js   # Tool 29: IEEE 754 double precision inspector
+├── ieee754Visualizer.js # Tool 30: 32/64-bit float bit visualizer
+├── endiannessConverter.js # Tool 31: big/little-endian converter
 ├── server.js           # Optional crawl/fetch API + static file server (Node 18+)
 ├── package.json        # npm start script, no dependencies
 ├── Dockerfile          # Optional container image for hosting
@@ -259,6 +289,29 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 - One-click **Copy** for the generated token, plus a **Clear** action
 - Everything happens locally: the payload and secret never leave the page (no CDN, API, or third-party service)
 
+### Unicode & Text Forensics
+- **Invisible Character Detector** scans zero-width spaces/joiners, bidi marks, BOMs, variation selectors, tag characters and other format controls, listing code point, name and context.
+- **Zero-Width Remover** has independent toggles for zero-width characters, bidi controls, BOM and soft hyphen, reports how many code points were removed, and copies the cleaned text.
+- **Confusable Detector** maps common Cyrillic/Greek lookalikes, NFKC compatibility characters (e.g. `①` → `1`) and mixed Latin/Cyrillic or Latin/Greek words, and shows a normalized skeleton.
+- **Bidi Attack Detector** recognises `LRE/RLE/LRO/RLO`, isolates and marks, checks embedding/isolate balance, escapes every control, and marks overrides or unbalanced controls as high risk.
+- **Mojibake Repair** converts each character back to its Windows-1252 byte, decodes as strict UTF-8, and repeats up to three passes; unchanged text is reported as clean.
+- **Encoding Forensics** parses hex with spaces, `0x`, `\x` or no separators, detects UTF-8/UTF-16/UTF-32 BOMs, uses null-byte and strict-UTF-8 heuristics, and previews the decoded text.
+- **Newline Detector** counts CRLF, LF, CR, U+2028, U+2029 and NEL, warns on mixed endings, and converts to LF or CRLF. Use **Load file** for exact CRLF detection, because browser textareas normalize pasted text to LF.
+
+### Code & Dependencies
+- **Git Conflict Visualizer** parses `<<<<<<<`, `|||||||`, `=======` and `>>>>>>>` blocks, displays ours/base/theirs side by side, flags malformed blocks, and **Keep Ours** / **Keep Theirs** collapse the file and copy the result.
+- **SemVer Checker** supports exact versions, `^`, `~`, `>=`, `<=`, `>`, `<`, `x`/`*`, hyphen ranges and `||` alternatives, with correct prerelease ordering (`1.0.0-alpha < 1.0.0`).
+- **License Compatibility** takes your project license plus one `LICENSE [name]` per line and returns `ok`, `warn` or `error` with a short explanation (permissive, weak copyleft, strong copyleft, GPL-2.0/GPL-3.0 conflict).
+
+### Time & Date
+- **DST Transition Inspector** uses the browser's `Intl` time-zone data, scans the year in 6-hour steps and binary-searches each change to the second, then lists local time and offset changes.
+- **Leap Second Reference** includes all 27 leap seconds from 1972-06-30 to 2016-12-31, validates `23:59:60` UTC, reports TAI-UTC after each insertion, and notes that POSIX time ignores leap seconds.
+
+### Binary & Numbers
+- **Float Precision Inspector** reports ULP, `Number.EPSILON`, safe-integer status, string round-trip, JSON form and the `0.1 + 0.2` drift.
+- **IEEE 754 Visualizer** accepts a number, `0x…` or `0b…`, detects 32- vs 64-bit input, and shows sign/exponent/mantissa with colored bits and a class (normal, subnormal, zero, infinity, NaN).
+- **Endianness Converter** accepts auto/hex/decimal/binary input at 8/16/32/64-bit width and shows BE/LE bytes, hex, unsigned, two's-complement signed and binary forms.
+
 ---
 
 ## 🧪 Testing
@@ -288,6 +341,21 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | Sitemap Generator | `https://example.com/` + `example.com/about` | `sitemap.xml` with two `<loc>` entries and status "2 URLs" |
 | Sitemap Import | A `sitemap.xml` URL, uploaded file, or pasted XML | Page URLs loaded into the list and status "N URLs imported" |
 | Sitemap Crawl | A site URL + Max pages | Same-origin links discovered and status "N links · X pages crawled" |
+| Invisible Detector | `Hello\u200Bworld` | Status "1 found" with ZWSP name |
+| Zero-Width Remover | Text containing ZWSP/BOM/RLO | Cleaned output and "Removed N" |
+| Confusable Detector | `pаypal` (Cyrillic `а`) | Mixed-script warning and skeleton `paypal` |
+| Bidi Detector | Text containing `\u202E` | Status "High risk" and escaped view |
+| Mojibake Repair | `CafÃ©` | Repaired to `Café` |
+| Encoding Forensics | `ff fe 48 00 69 00` | UTF-16LE, preview "Hi" |
+| Newline Detector | Upload a CRLF file | "CRLF (Windows)", CRLF count |
+| Git Conflict | Ours/base/theirs markers | One block, then "Keep Ours" resolution |
+| SemVer Checker | `1.4.2` + `^1.2.0` | "Satisfied" |
+| License Compatibility | MIT project + `GPL-3.0 dep` | Review verdict |
+| DST Inspector | America/New_York, 2026 | "2 transitions" |
+| Leap Second | `2016-12-31T23:59:60Z` | Insertion instant, TAI-UTC 37 |
+| Float Inspector | `0.1` | ULP and `0.30000000000000004` |
+| IEEE 754 | `0x3f800000` | 32-bit normal, value 1 |
+| Endianness | `0x12345678`, 32-bit | BE `12 34 56 78`, LE `78 56 34 12` |
 | Crawl Server | `node server.js`, then crawl a local site | `/api/crawl` returns JSON URLs; static files served |
 
 ---
