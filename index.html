@@ -142,6 +142,10 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777z"></path><path d="M15.5 7.5l3 3L22 7l-3-3"></path></svg>
                             <span>JWT Decoder</span>
                         </button>
+                        <button class="nav-btn" data-tab="jwt-creator">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                            <span>JWT Creator</span>
+                        </button>
                     </div>
                 </div>
             </nav>
@@ -796,6 +800,77 @@
                 </div>
             </section>
 
+            <!-- TOOL 14: JWT Creator -->
+            <section id="jwt-creator" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JWT Creator</h1>
+                    <p>Build and sign a JSON Web Token entirely in your browser. Nothing is sent anywhere.</p>
+                </header>
+
+                <div class="tool-layout">
+                    <!-- Editors -->
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Header &amp; Payload</span>
+                            <div class="panel-actions">
+                                <span id="jwt-create-status" class="status-badge">Awaiting Input</span>
+                            </div>
+                        </div>
+                        <div class="jwt-output">
+                            <div class="jwt-block">
+                                <div class="jwt-block-header">
+                                    <span class="jwt-block-title">Header</span>
+                                </div>
+                                <textarea id="jwt-create-header" class="jwt-editor" spellcheck="false">{
+  "alg": "HS256",
+  "typ": "JWT"
+}</textarea>
+                            </div>
+                            <div class="jwt-block">
+                                <div class="jwt-block-header">
+                                    <span class="jwt-block-title">Payload</span>
+                                </div>
+                                <textarea id="jwt-create-payload" class="jwt-editor" spellcheck="false">{
+  "sub": "1234567890",
+  "name": "John Doe",
+  "iat": 1516239022,
+  "exp": 4102444800
+}</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output -->
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Generated Token</span>
+                            <div class="panel-actions">
+                                <button id="btn-jwt-create-copy" class="btn btn-secondary">Copy</button>
+                            </div>
+                        </div>
+                        <div class="jwt-verify">
+                            <select id="jwt-create-alg" class="jwt-alg" aria-label="Signing algorithm">
+                                <option value="HS256" selected>HS256</option>
+                                <option value="HS384">HS384</option>
+                                <option value="HS512">HS512</option>
+                                <option value="none">none</option>
+                            </select>
+                            <input id="jwt-create-secret" class="jwt-secret" type="password" autocomplete="off" spellcheck="false" placeholder="Secret (HS256 / HS384 / HS512)">
+                            <button id="btn-jwt-create" class="btn btn-primary">Generate</button>
+                            <button id="btn-jwt-create-clear" class="btn btn-secondary">Clear</button>
+                        </div>
+                        <div class="jwt-output">
+                            <div class="jwt-block">
+                                <div class="jwt-block-header">
+                                    <span class="jwt-block-title">Token</span>
+                                </div>
+                                <pre id="jwt-create-output" class="jwt-pre">—</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -814,5 +889,6 @@
     <script src="xmlConverter.js"></script>
     <script src="currencyConverter.js"></script>
     <script src="jwtDecoder.js"></script>
+    <script src="jwtCreator.js"></script>
 </body>
 </html>

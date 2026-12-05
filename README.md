@@ -1,6 +1,6 @@
 # DevTools Pro
 
-A powerful, zero-dependency, browser-based developer toolkit featuring 13 specialized tools for JSON manipulation, text analysis, format conversion, string generation, currency conversion, and token inspection. Every tool runs entirely client-side — no server, no npm, no build step required.
+A powerful, zero-dependency, browser-based developer toolkit featuring 14 specialized tools for JSON manipulation, text analysis, format conversion, string generation, currency conversion, and token inspection/creation. Every tool runs entirely client-side — no server, no npm, no build step required.
 
 ---
 
@@ -21,6 +21,7 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 13 specia
 | 11 | **JSON ⇄ XML** | Bi-directional JSON/XML converter with attribute support (`@` prefix), configurable root element, and auto-array detection |
 | 12 | **Currency Converter** | Converts between 150+ currencies using live rates from the free fawazahmed0 currency-api, with a built-in offline fallback |
 | 13 | **JWT Decoder** | Decodes JWT header/payload, inspects expiry claims, and optionally verifies HS256/384/512 signatures |
+| 14 | **JWT Creator** | Builds and signs JWTs locally (HS256/384/512 or unsigned) using the Web Crypto API |
 
 ---
 
@@ -78,6 +79,7 @@ FPrj/
 ├── xmlConverter.js     # Tool 11: JSON ↔ XML converter with attribute support
 ├── currencyConverter.js # Tool 12: Live currency conversion with offline fallback
 ├── jwtDecoder.js       # Tool 13: JWT decoder, claims inspector, and HMAC verifier
+├── jwtCreator.js       # Tool 14: JWT builder and HMAC signer (fully local)
 └── README.md           # This file
 ```
 
@@ -182,6 +184,15 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 - Optional **HMAC signature verification** (`HS256`, `HS384`, `HS512`) using the Web Crypto API — enter the shared secret to confirm the token was signed correctly
 - One-click copy for the header, payload, and signature
 - Reminder in the UI: JWTs are **signed, not encrypted**, so anyone can read the payload — never put secrets in a token
+- Runs entirely in the browser using the native Web Crypto API — **no CDN, API, or third-party service**
+
+### JWT Creator
+- Edit the **header** and **payload** as JSON, then sign with **HS256**, **HS384**, or **HS512** (HMAC via the Web Crypto API)
+- Supports **unsigned** tokens (`alg: none`) for testing — emitted with an empty signature segment
+- Choosing an algorithm keeps the header editor's `alg` field in sync and disables the secret field for `none`
+- Validates that the header and payload are JSON objects and reports clear errors
+- One-click **Copy** for the generated token, plus a **Clear** action
+- Everything happens locally: the payload and secret never leave the page (no CDN, API, or third-party service)
 
 ---
 
@@ -207,6 +218,7 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | JSON ⇄ TOON | `{"user":{"name":"Alice"}}` | `user.name: Alice` |
 | JSON ⇄ XML | `{"name":"Alice","age":30}` | `<root><name>Alice</name><age>30</age></root>` |
 | JWT Decoder | A JWT with `exp` in the future | Decoded header/payload, claim status "Valid" |
+| JWT Creator | Header/payload JSON + a secret | A signed JWT that verifies in the decoder |
 
 ---
 
