@@ -6,7 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const freqEl = document.getElementById('sitemap-changefreq');
     const priorityEl = document.getElementById('sitemap-priority');
     const lastmodEl = document.getElementById('sitemap-lastmod');
+    const sourceEl = document.getElementById('sitemap-source');
+    const fileEl = document.getElementById('sitemap-file');
     const generateBtn = document.getElementById('btn-sitemap-generate');
+    const importBtn = document.getElementById('btn-sitemap-import');
     const clearBtn = document.getElementById('btn-sitemap-clear');
     const copyBtn = document.getElementById('btn-sitemap-copy');
     const downloadBtn = document.getElementById('btn-sitemap-download');
@@ -15,6 +18,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const FREQS = ['always', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'never'];
     const EMPTY = '—';
+
+    // Capture realm-sensitive globals at init so async continuations stay safe.
+    const Parser = (typeof window !== 'undefined' && window.DOMParser)
+        ? window.DOMParser
+        : (typeof DOMParser !== 'undefined' ? DOMParser : null);
+    const UrlCtor = (typeof window !== 'undefined' && window.URL)
+        ? window.URL
+        : (typeof URL !== 'undefined' ? URL : null);
+    const FileReaderCtor = (typeof window !== 'undefined' && window.FileReader)
+        ? window.FileReader
+        : (typeof FileReader !== 'undefined' ? FileReader : null);
+    const fetchFn = (typeof window !== 'undefined' && typeof window.fetch === 'function')
+        ? window.fetch.bind(window)
+        : (typeof fetch === 'function' ? fetch : null);
 
     function setStatus(message, type) {
         statusEl.textContent = message;
@@ -45,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let parsed;
         try {
-            parsed = new URL(value);
+            parsed = new UrlCtor(value);
         } catch (err) {
             return null;
         }
@@ -122,6 +139,135 @@ document.addEventListener('DOMContentLoaded', () => {
         input.focus();
     }
 
+    function firstText(parent, tag) {
+        const nodes = parent.getElementsByTagName(tag);
+        if (!nodes.length) return '';
+        return (nodes[0].textContent || '').trim();
+    }
+
+    function parseSitemap(text) {
+        if (!Parser) return { kind: 'unknown', locs: [] };
+        let doc;
+        try {
+            doc = new Parser().parseFromString(text, 'application/xml');
+        } catch (err) {
+            return { kind: 'unknown', locs: [] };
+        }
+        if (!doc || !doc.documentElement) return { kind: 'unknown', locs: [] };
+        if (doc.getElementsByTagName('parsererror').length) return { kind: 'unknown', locs: [] };
+
+        const rootTag = doc.documentElement.nodeName.toLowerCase();
+        if (rootTag === 'sitemapindex') {
+            const children = Array.from(doc.getElementsByTagName('sitemap'))
+                .map((node) => firstText(node, 'loc'))
+                .filter(Boolean);
+            return { kind: 'sitemapindex', locs: children };
+        }
+
+        const locs = Array.from(doc.getElementsByTagName('url'))
+            .map((node) => firstText(node, 'loc'))
+            .filter(Boolean);
+        return { kind: 'urlset', locs };
+    }
+
+    async function collectFromSitemap(source, depth, visited, acc) {
+        if (depth > 5) return;
+        const url = normalizeUrl(source);
+        if (!url || visited.has(url)) return;
+        visited.add(url);
+
+        const response = await fetchFn(url, { mode: 'cors' });
+        if (!response || !response.ok) {
+            throw new Error('HTTP ' + (response ? response.status : 'error'));
+        }
+        const text = await response.text();
+        const parsed = parseSitemap(text);
+
+        if (parsed.kind === 'sitemapindex') {
+            for (const child of parsed.locs) {
+                try {
+                    await collectFromSitemap(child, depth + 1, visited, acc);
+                } catch (err) {
+                    // Skip unreachable child sitemaps (often CORS-blocked) and keep going.
+                }
+            }
+        } else {
+            for (const loc of parsed.locs) acc.push(loc);
+        }
+    }
+
+    function applyImported(locs) {
+        const unique = [];
+        const seen = new Set();
+        locs.forEach((raw) => {
+            const normalized = normalizeUrl(raw);
+            if (!normalized || seen.has(normalized)) return;
+            seen.add(normalized);
+            unique.push(normalized);
+        });
+
+        if (unique.length === 0) {
+            setStatus('No URLs found in sitemap', 'invalid');
+            return;
+        }
+
+        input.value = unique.join('\n');
+        generate();
+        setStatus(unique.length + ' URLs imported', 'valid');
+    }
+
+    async function importSitemap() {
+        const source = sourceEl ? sourceEl.value.trim() : '';
+        if (!source) {
+            setStatus('Enter a sitemap URL', 'invalid');
+            return;
+        }
+        if (!fetchFn) {
+            setStatus('Import not supported here', 'invalid');
+            return;
+        }
+
+        setStatus('Importing…', '');
+        if (importBtn) importBtn.disabled = true;
+        try {
+            const acc = [];
+            await collectFromSitemap(source, 0, new Set(), acc);
+            applyImported(acc);
+        } catch (err) {
+            setStatus('Import failed — try Upload .xml', 'invalid');
+        } finally {
+            if (importBtn) importBtn.disabled = false;
+        }
+    }
+
+    function handleFile(file) {
+        if (!file || !FileReaderCtor) return;
+        setStatus('Reading file…', '');
+        const reader = new FileReaderCtor();
+        reader.onload = async () => {
+            try {
+                const parsed = parseSitemap(String(reader.result || ''));
+                if (parsed.kind === 'sitemapindex') {
+                    const acc = [];
+                    for (const child of parsed.locs) {
+                        try {
+                            await collectFromSitemap(child, 1, new Set(), acc);
+                        } catch (err) {
+                            // Ignore child sitemaps that cannot be fetched.
+                        }
+                    }
+                    applyImported(acc);
+                } else {
+                    applyImported(parsed.locs);
+                }
+            } catch (err) {
+                setStatus('Could not read sitemap', 'invalid');
+            }
+        };
+        reader.onerror = () => setStatus('Could not read file', 'invalid');
+        reader.readAsText(file);
+    }
+
     function copyOutput() {
         const text = output.textContent;
         if (!text || text === EMPTY) return;
@@ -133,10 +279,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function downloadSitemap() {
         const text = output.textContent;
         if (!text || text === EMPTY) return;
-        if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return;
+        if (typeof Blob === 'undefined' || !UrlCtor || !UrlCtor.createObjectURL) return;
 
         const blob = new Blob([text], { type: 'application/xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
+        const url = UrlCtor.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
         link.download = 'sitemap.xml';
@@ -144,14 +290,23 @@ document.addEventListener('DOMContentLoaded', () => {
         link.click();
         document.body.removeChild(link);
         setTimeout(() => {
-            try { URL.revokeObjectURL(url); } catch (err) { /* ignore */ }
+            try { UrlCtor.revokeObjectURL(url); } catch (err) { /* ignore */ }
         }, 1000);
     }
 
     generateBtn.addEventListener('click', generate);
+    if (importBtn) importBtn.addEventListener('click', importSitemap);
     if (clearBtn) clearBtn.addEventListener('click', clearAll);
     if (copyBtn) copyBtn.addEventListener('click', copyOutput);
     if (downloadBtn) downloadBtn.addEventListener('click', downloadSitemap);
+
+    if (fileEl) {
+        fileEl.addEventListener('change', () => {
+            const file = fileEl.files && fileEl.files[0];
+            if (file) handleFile(file);
+            fileEl.value = '';
+        });
+    }
 
     input.addEventListener('keydown', (event) => {
         if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {

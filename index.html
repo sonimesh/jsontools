@@ -953,6 +953,12 @@
                                 <button id="btn-sitemap-clear" class="btn btn-secondary">Clear</button>
                             </div>
                         </div>
+                        <div class="sitemap-import">
+                            <input id="sitemap-source" class="builder-input" type="url" spellcheck="false" placeholder="https://example.com/sitemap.xml" title="Fetch an existing sitemap.xml (the site must allow CORS)">
+                            <button id="btn-sitemap-import" class="btn btn-secondary" title="Fetch the sitemap and load its page URLs">Import</button>
+                            <label class="btn btn-secondary" for="sitemap-file" title="Load a downloaded sitemap.xml file">Upload .xml</label>
+                            <input id="sitemap-file" type="file" accept=".xml,application/xml,text/xml" hidden>
+                        </div>
                         <div class="sitemap-options">
                             <label class="sitemap-field">
                                 <span>Change frequency</span>
