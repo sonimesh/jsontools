@@ -61,6 +61,10 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
                             <span>JSON Validator</span>
                         </button>
+                        <button class="nav-btn" data-tab="json-schema">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                            <span>JSON Schema</span>
+                        </button>
                         <button class="nav-btn" data-tab="json-formatter">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
                             <span>JSON Formatter</span>
@@ -871,6 +875,61 @@
                 </div>
             </section>
 
+            <!-- TOOL 15: JSON Schema Validator -->
+            <section id="json-schema" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Schema Validator</h1>
+                    <p>Validate JSON data against a JSON Schema entirely in your browser — no uploads, no dependencies.</p>
+                </header>
+
+                <div class="tool-layout">
+                    <!-- Schema -->
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">JSON Schema</span>
+                            <div class="panel-actions">
+                                <button id="btn-schema-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="schema-input" class="code-editor" spellcheck="false">{
+  "type": "object",
+  "required": ["name", "age"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "age": { "type": "integer", "minimum": 0 },
+    "email": { "type": "string", "format": "email" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}</textarea>
+                    </div>
+
+                    <!-- Data + results -->
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">JSON Data</span>
+                            <div class="panel-actions">
+                                <span id="schema-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-schema-validate" class="btn btn-primary">Validate</button>
+                            </div>
+                        </div>
+                        <textarea id="schema-data" class="code-editor" spellcheck="false">{
+  "name": "Ada Lovelace",
+  "age": 36,
+  "email": "ada@example.com",
+  "tags": ["math", "computing"]
+}</textarea>
+                        <div id="schema-results" class="schema-results">
+                            <p class="schema-empty">Validation results will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -890,5 +949,6 @@
     <script src="currencyConverter.js"></script>
     <script src="jwtDecoder.js"></script>
     <script src="jwtCreator.js"></script>
+    <script src="jsonSchema.js"></script>
 </body>
 </html>

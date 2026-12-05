@@ -1,6 +1,6 @@
 # DevTools Pro
 
-A powerful, zero-dependency, browser-based developer toolkit featuring 14 specialized tools for JSON manipulation, text analysis, format conversion, string generation, currency conversion, and token inspection/creation. Every tool runs entirely client-side — no server, no npm, no build step required.
+A powerful, zero-dependency, browser-based developer toolkit featuring 15 specialized tools for JSON manipulation, schema validation, text analysis, format conversion, string generation, currency conversion, and token inspection/creation. Every tool runs entirely client-side — no server, no npm, no build step required.
 
 ---
 
@@ -22,6 +22,7 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 14 specia
 | 12 | **Currency Converter** | Converts between 150+ currencies using live rates from the free fawazahmed0 currency-api, with a built-in offline fallback |
 | 13 | **JWT Decoder** | Decodes JWT header/payload, inspects expiry claims, and optionally verifies HS256/384/512 signatures |
 | 14 | **JWT Creator** | Builds and signs JWTs locally (HS256/384/512 or unsigned) using the Web Crypto API |
+| 15 | **JSON Schema Validator** | Validates JSON data against a JSON Schema (draft-04/06/07/2020-12 subset) with precise error paths |
 
 ---
 
@@ -80,6 +81,7 @@ FPrj/
 ├── currencyConverter.js # Tool 12: Live currency conversion with offline fallback
 ├── jwtDecoder.js       # Tool 13: JWT decoder, claims inspector, and HMAC verifier
 ├── jwtCreator.js       # Tool 14: JWT builder and HMAC signer (fully local)
+├── jsonSchema.js       # Tool 15: Dependency-free JSON Schema validator
 └── README.md           # This file
 ```
 
@@ -144,6 +146,15 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 - Attempts `JSON.parse()` first
 - On failure, applies heuristic fixes: single→double quotes, unquoted key detection, trailing comma removal
 - 50KB payload limit for auto-repair to prevent regex hangs
+
+### JSON Schema Validator
+- Validates data against a JSON Schema with **no dependencies** and **no network calls**
+- Supported keywords: `type`, `enum`, `const`, `$ref` (local pointers), `allOf`/`anyOf`/`oneOf`/`not`, `if`/`then`/`else`
+- Objects: `properties`, `required`, `additionalProperties`, `patternProperties`, `propertyNames`, `minProperties`, `maxProperties`
+- Arrays: `items` (schema or tuple), `additionalItems`, `minItems`, `maxItems`, `uniqueItems`, `contains`
+- Strings: `minLength`, `maxLength`, `pattern`, `format` (email, uri, uuid, date, date-time, time, ipv4, ipv6, hostname)
+- Numbers: `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum`, `multipleOf`
+- Reports every failure with a precise path like `$.users[0].email`, and supports Ctrl/Cmd+Enter to validate
 
 ### JSON Formatter
 - Indentation options: 2 spaces, 4 spaces, tabs
@@ -219,6 +230,7 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | JSON ⇄ XML | `{"name":"Alice","age":30}` | `<root><name>Alice</name><age>30</age></root>` |
 | JWT Decoder | A JWT with `exp` in the future | Decoded header/payload, claim status "Valid" |
 | JWT Creator | Header/payload JSON + a secret | A signed JWT that verifies in the decoder |
+| JSON Schema | Schema with `required`/`type` + data | "Valid" or a list of errors with paths |
 
 ---
 
