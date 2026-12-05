@@ -959,6 +959,11 @@
                             <label class="btn btn-secondary" for="sitemap-file" title="Load a downloaded sitemap.xml file">Upload .xml</label>
                             <input id="sitemap-file" type="file" accept=".xml,application/xml,text/xml" hidden>
                         </div>
+                        <details id="sitemap-paste" class="sitemap-paste">
+                            <summary>Can't fetch it? Paste sitemap XML</summary>
+                            <textarea id="sitemap-xml" class="code-editor" spellcheck="false" placeholder="Open your sitemap.xml, copy all the XML, and paste it here…"></textarea>
+                            <button id="btn-sitemap-extract" class="btn btn-secondary">Extract URLs</button>
+                        </details>
                         <div class="sitemap-options">
                             <label class="sitemap-field">
                                 <span>Change frequency</span>

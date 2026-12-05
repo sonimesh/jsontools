@@ -160,8 +160,8 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 
 ### Sitemap Generator
 - Builds a standards-compliant `sitemap.xml` (`urlset` 0.9 namespace) from one URL per line; all generation is local
-- **Imports existing sitemaps**: fetch a `sitemap.xml` URL or upload a downloaded `.xml` file, and it pulls out every page URL — including child sitemaps from a `sitemapindex` (up to 5 levels)
-- Note: fetching a sitemap from another origin requires that site to allow CORS; otherwise use **Upload .xml**
+- **Imports existing sitemaps**: fetch a `sitemap.xml` URL, upload a downloaded `.xml` file, or paste the XML directly — it pulls out every page URL, including child sitemaps from a `sitemapindex` (up to 5 levels)
+- Browsers block cross-origin fetches without CORS, so when **Import** is blocked the tool opens the **Paste sitemap XML** box automatically; **Upload .xml** and paste always work
 - Accepts full URLs or bare domains (auto-prefixed with `https://`); rejects non-HTTP(S) schemes and malformed lines
 - Deduplicates URLs, strips fragments, ignores `#` comment lines, and reports how many lines were skipped
 - Per-sitemap options: `changefreq`, `priority` (clamped to 0–1), and optional `lastmod` date
@@ -244,7 +244,7 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | JWT Creator | Header/payload JSON + a secret | A signed JWT that verifies in the decoder |
 | JSON Schema | Schema with `required`/`type` + data | "Valid" or a list of errors with paths |
 | Sitemap Generator | `https://example.com/` + `example.com/about` | `sitemap.xml` with two `<loc>` entries and status "2 URLs" |
-| Sitemap Import | A `sitemap.xml` URL or uploaded file | Page URLs loaded into the list and status "N URLs imported" |
+| Sitemap Import | A `sitemap.xml` URL, uploaded file, or pasted XML | Page URLs loaded into the list and status "N URLs imported" |
 
 ---
 

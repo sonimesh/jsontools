@@ -8,8 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const lastmodEl = document.getElementById('sitemap-lastmod');
     const sourceEl = document.getElementById('sitemap-source');
     const fileEl = document.getElementById('sitemap-file');
+    const pasteEl = document.getElementById('sitemap-paste');
+    const xmlEl = document.getElementById('sitemap-xml');
     const generateBtn = document.getElementById('btn-sitemap-generate');
     const importBtn = document.getElementById('btn-sitemap-import');
+    const extractBtn = document.getElementById('btn-sitemap-extract');
     const clearBtn = document.getElementById('btn-sitemap-clear');
     const copyBtn = document.getElementById('btn-sitemap-copy');
     const downloadBtn = document.getElementById('btn-sitemap-download');
@@ -234,7 +237,9 @@ document.addEventListener('DOMContentLoaded', () => {
             await collectFromSitemap(source, 0, new Set(), acc);
             applyImported(acc);
         } catch (err) {
-            setStatus('Import failed — try Upload .xml', 'invalid');
+            if (pasteEl) pasteEl.open = true;
+            if (xmlEl) xmlEl.focus();
+            setStatus('Fetch blocked — paste XML or Upload .xml', 'invalid');
         } finally {
             if (importBtn) importBtn.disabled = false;
         }
@@ -268,6 +273,24 @@ document.addEventListener('DOMContentLoaded', () => {
         reader.readAsText(file);
     }
 
+    function extractPasted() {
+        const xml = xmlEl ? xmlEl.value : '';
+        if (!xml.trim()) {
+            setStatus('Paste sitemap XML first', 'invalid');
+            return;
+        }
+        const parsed = parseSitemap(xml);
+        if (parsed.kind === 'sitemapindex') {
+            setStatus('That is a sitemap index — paste a child sitemap', 'invalid');
+            return;
+        }
+        if (parsed.locs.length === 0) {
+            setStatus('No URLs found in XML', 'invalid');
+            return;
+        }
+        applyImported(parsed.locs);
+    }
+
     function copyOutput() {
         const text = output.textContent;
         if (!text || text === EMPTY) return;
@@ -296,6 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     generateBtn.addEventListener('click', generate);
     if (importBtn) importBtn.addEventListener('click', importSitemap);
+    if (extractBtn) extractBtn.addEventListener('click', extractPasted);
     if (clearBtn) clearBtn.addEventListener('click', clearAll);
     if (copyBtn) copyBtn.addEventListener('click', copyOutput);
     if (downloadBtn) downloadBtn.addEventListener('click', downloadSitemap);
