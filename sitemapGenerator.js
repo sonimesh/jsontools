@@ -176,17 +176,45 @@ document.addEventListener('DOMContentLoaded', () => {
         return { kind: 'urlset', locs };
     }
 
+    async function fetchSitemapText(target) {
+        try {
+            const endpoint = '/api/fetch?url=' + encodeURIComponent(target);
+            const response = await fetchFn(endpoint, { headers: { Accept: 'application/xml,text/xml,text/plain' } });
+            if (response && response.ok) {
+                const text = await response.text();
+                if (/<urlset[\s>]|<sitemapindex[\s>]/i.test(text)) return text;
+            }
+        } catch (err) {
+            // Backend unavailable; fall back to a direct browser fetch.
+        }
+
+        const response = await fetchFn(target, { mode: 'cors' });
+        if (!response || !response.ok) {
+            throw new Error('HTTP ' + (response ? response.status : 'error'));
+        }
+        return response.text();
+    }
+
+    async function crawlViaBackend(start, maxPages) {
+        try {
+            const endpoint = '/api/crawl?url=' + encodeURIComponent(start) + '&max=' + maxPages;
+            const response = await fetchFn(endpoint, { headers: { Accept: 'application/json' } });
+            if (!response || !response.ok) return null;
+            const data = await response.json();
+            if (!data || !Array.isArray(data.urls) || data.urls.length === 0) return null;
+            return data;
+        } catch (err) {
+            return null;
+        }
+    }
+
     async function collectFromSitemap(source, depth, visited, acc) {
         if (depth > 5) return;
         const url = normalizeUrl(source);
         if (!url || visited.has(url)) return;
         visited.add(url);
 
-        const response = await fetchFn(url, { mode: 'cors' });
-        if (!response || !response.ok) {
-            throw new Error('HTTP ' + (response ? response.status : 'error'));
-        }
-        const text = await response.text();
+        const text = await fetchSitemapText(url);
         const parsed = parseSitemap(text);
 
         if (parsed.kind === 'sitemapindex') {
@@ -329,16 +357,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const maxPages = Math.max(1, Math.min(500, parseInt(maxPagesEl && maxPagesEl.value, 10) || 50));
-        const queue = [start];
-        const visited = new Set([start]);
-        const found = [start];
-        let fetched = 0;
-        let failed = 0;
 
         setStatus('Crawling…', '');
         if (crawlBtn) crawlBtn.disabled = true;
 
         try {
+            const viaBackend = await crawlViaBackend(start, maxPages);
+            if (viaBackend) {
+                applyImported(viaBackend.urls);
+                setStatus(viaBackend.urls.length + ' links · ' + (viaBackend.crawled || 0) + ' pages crawled', 'valid');
+                return;
+            }
+
+            const queue = [start];
+            const visited = new Set([start]);
+            const found = [start];
+            let fetched = 0;
+            let failed = 0;
+
             while (queue.length > 0 && fetched < maxPages) {
                 const batch = queue.splice(0, 4);
                 await Promise.all(batch.map(async (pageUrl) => {
@@ -380,18 +416,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
                 }));
             }
+
+            if (fetched > 0 && failed >= fetched) {
+                setStatus('Crawl blocked by CORS — use a sitemap', 'invalid');
+                return;
+            }
+
+            applyImported(found);
+            if (fetched > 0) {
+                setStatus(found.length + ' links · ' + fetched + ' pages crawled', 'valid');
+            }
         } finally {
             if (crawlBtn) crawlBtn.disabled = false;
-        }
-
-        if (fetched > 0 && failed >= fetched) {
-            setStatus('Crawl blocked by CORS — use a sitemap', 'invalid');
-            return;
-        }
-
-        applyImported(found);
-        if (fetched > 0) {
-            setStatus(found.length + ' links · ' + fetched + ' pages crawled', 'valid');
         }
     }
 

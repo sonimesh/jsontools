@@ -1,0 +1,12 @@
+{
+  "name": "devtools-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency, browser-based developer toolkit with an optional crawl server",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

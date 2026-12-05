@@ -1,6 +1,6 @@
 # DevTools Pro
 
-A powerful, zero-dependency, browser-based developer toolkit featuring 16 specialized tools for JSON manipulation, schema validation, text analysis, format conversion, string generation, currency conversion, SEO/sitemap generation, and token inspection/creation. Every tool runs entirely client-side — no server, no npm, no build step required.
+A powerful, zero-dependency, browser-based developer toolkit featuring 16 specialized tools for JSON manipulation, schema validation, text analysis, format conversion, string generation, currency conversion, SEO/sitemap generation, and token inspection/creation. The tools run entirely client-side with no npm dependencies or build step; an optional zero-dependency Node server (`server.js`) adds server-side site crawling and sitemap fetching when you host it.
 
 ---
 
@@ -39,7 +39,7 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 16 specia
 1. **Clone the repository:**
    ```bash
    git clone <your-repo-url>
-   cd FPrj
+   cd jsontools
    ```
 
 2. **Open in browser:**
@@ -55,16 +55,54 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 16 specia
    # Then open http://localhost:8000
 
    # Option D: Use VS Code's Live Server extension
+
+   # Option E: Use the bundled Node server (adds cross-site crawling)
+   node server.js
+   # Then open http://localhost:8080
    ```
 
 That's it! No `npm install`, no build step.
 
 ---
 
+## 🌐 Hosting
+
+### Static hosting (GitHub Pages, Netlify, S3…)
+All tools work client-side. In the Sitemap Generator, **Crawl** and **Import** are limited by CORS on static hosts, so use **Paste sitemap XML** or **Upload .xml** for other sites.
+
+### With the bundled server (enables crawling any site)
+Requires Node.js 18+ (uses the built-in `fetch`). No dependencies.
+
+```bash
+node server.js          # or: npm start
+# open http://localhost:8080
+```
+
+The server serves the site and exposes:
+
+- `GET /api/crawl?url=https://example.com&max=100` → `{ start, urls, crawled, failed }`
+- `GET /api/fetch?url=https://example.com/sitemap.xml` → raw XML/text
+
+The frontend detects these endpoints automatically, so **Crawl** and **Import** work for any site. Deploy it to Render, Railway, Fly.io, a VPS, or any Node host; set `PORT` if needed.
+
+### Docker
+
+```bash
+docker build -t devtools-pro .
+docker run -p 8080:8080 devtools-pro
+```
+
+### Server security
+- Only `http(s)` URLs; blocks loopback, private, link-local, and cloud-metadata addresses (SSRF guard)
+- Revalidates every redirect, 12s timeout, 2 MB response cap, 4-way crawl concurrency
+- `ALLOW_PRIVATE=1` disables the private-IP guard for local testing only
+
+---
+
 ## 📁 Project Structure
 
 ```
-FPrj/
+jsontools/
 ├── index.html          # Main HTML — all tool layouts and sidebar navigation
 ├── style.css           # Complete CSS design system with dark/light themes
 ├── app.js              # Tab navigation, theme engine, and shared utilities (UIUtils)
@@ -84,6 +122,9 @@ FPrj/
 ├── jwtCreator.js       # Tool 14: JWT builder and HMAC signer (fully local)
 ├── jsonSchema.js       # Tool 15: Dependency-free JSON Schema validator
 ├── sitemapGenerator.js # Tool 16: XML sitemap generator (SEO)
+├── server.js           # Optional crawl/fetch API + static file server (Node 18+)
+├── package.json        # npm start script, no dependencies
+├── Dockerfile          # Optional container image for hosting
 └── README.md           # This file
 ```
 
@@ -162,7 +203,7 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 - Builds a standards-compliant `sitemap.xml` (`urlset` 0.9 namespace) from one URL per line; all generation is local
 - **Imports existing sitemaps**: fetch a `sitemap.xml` URL, upload a downloaded `.xml` file, or paste the XML directly — it pulls out every page URL, including child sitemaps from a `sitemapindex` (up to 5 levels)
 - **Crawl a site**: give a site URL and click **Crawl**; it follows same-origin `<a href>` links breadth-first (up to **Max pages**, default 50), skipping external links, fragments, and common asset files
-- Browsers block cross-origin fetches without CORS, so **Import** and **Crawl** only work same-origin or when the site sends CORS headers. When Import is blocked the tool opens the **Paste sitemap XML** box automatically; **Upload .xml** and paste always work
+- Browsers block cross-origin fetches without CORS, so on a static host **Import** and **Crawl** only work same-origin or when the site sends CORS headers. When Import is blocked the tool opens the **Paste sitemap XML** box automatically; **Upload .xml** and paste always work. Host with the bundled `server.js` to make Import/Crawl work for any site.
 - Accepts full URLs or bare domains (auto-prefixed with `https://`); rejects non-HTTP(S) schemes and malformed lines
 - Deduplicates URLs, strips fragments, ignores `#` comment lines, and reports how many lines were skipped
 - Per-sitemap options: `changefreq`, `priority` (clamped to 0–1), and optional `lastmod` date
@@ -247,6 +288,7 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | Sitemap Generator | `https://example.com/` + `example.com/about` | `sitemap.xml` with two `<loc>` entries and status "2 URLs" |
 | Sitemap Import | A `sitemap.xml` URL, uploaded file, or pasted XML | Page URLs loaded into the list and status "N URLs imported" |
 | Sitemap Crawl | A site URL + Max pages | Same-origin links discovered and status "N links · X pages crawled" |
+| Crawl Server | `node server.js`, then crawl a local site | `/api/crawl` returns JSON URLs; static files served |
 
 ---
 
