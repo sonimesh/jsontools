@@ -23,7 +23,7 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 16 specia
 | 13 | **JWT Decoder** | Decodes JWT header/payload, inspects expiry claims, and optionally verifies HS256/384/512 signatures |
 | 14 | **JWT Creator** | Builds and signs JWTs locally (HS256/384/512 or unsigned) using the Web Crypto API |
 | 15 | **JSON Schema Validator** | Validates JSON data against a JSON Schema (draft-04/06/07/2020-12 subset) with precise error paths |
-| 16 | **Sitemap Generator** | Builds a valid XML sitemap from a URL list with changefreq, priority, and lastmod options |
+| 16 | **Sitemap Generator** | Builds a valid XML sitemap from URLs, imported sitemaps, or by crawling a site (changefreq, priority, lastmod) |
 
 ---
 
@@ -161,7 +161,8 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 ### Sitemap Generator
 - Builds a standards-compliant `sitemap.xml` (`urlset` 0.9 namespace) from one URL per line; all generation is local
 - **Imports existing sitemaps**: fetch a `sitemap.xml` URL, upload a downloaded `.xml` file, or paste the XML directly — it pulls out every page URL, including child sitemaps from a `sitemapindex` (up to 5 levels)
-- Browsers block cross-origin fetches without CORS, so when **Import** is blocked the tool opens the **Paste sitemap XML** box automatically; **Upload .xml** and paste always work
+- **Crawl a site**: give a site URL and click **Crawl**; it follows same-origin `<a href>` links breadth-first (up to **Max pages**, default 50), skipping external links, fragments, and common asset files
+- Browsers block cross-origin fetches without CORS, so **Import** and **Crawl** only work same-origin or when the site sends CORS headers. When Import is blocked the tool opens the **Paste sitemap XML** box automatically; **Upload .xml** and paste always work
 - Accepts full URLs or bare domains (auto-prefixed with `https://`); rejects non-HTTP(S) schemes and malformed lines
 - Deduplicates URLs, strips fragments, ignores `#` comment lines, and reports how many lines were skipped
 - Per-sitemap options: `changefreq`, `priority` (clamped to 0–1), and optional `lastmod` date
@@ -245,6 +246,7 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | JSON Schema | Schema with `required`/`type` + data | "Valid" or a list of errors with paths |
 | Sitemap Generator | `https://example.com/` + `example.com/about` | `sitemap.xml` with two `<loc>` entries and status "2 URLs" |
 | Sitemap Import | A `sitemap.xml` URL, uploaded file, or pasted XML | Page URLs loaded into the list and status "N URLs imported" |
+| Sitemap Crawl | A site URL + Max pages | Same-origin links discovered and status "N links · X pages crawled" |
 
 ---
 

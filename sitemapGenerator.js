@@ -6,12 +6,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const freqEl = document.getElementById('sitemap-changefreq');
     const priorityEl = document.getElementById('sitemap-priority');
     const lastmodEl = document.getElementById('sitemap-lastmod');
+    const maxPagesEl = document.getElementById('sitemap-maxpages');
     const sourceEl = document.getElementById('sitemap-source');
     const fileEl = document.getElementById('sitemap-file');
     const pasteEl = document.getElementById('sitemap-paste');
     const xmlEl = document.getElementById('sitemap-xml');
     const generateBtn = document.getElementById('btn-sitemap-generate');
     const importBtn = document.getElementById('btn-sitemap-import');
+    const crawlBtn = document.getElementById('btn-sitemap-crawl');
     const extractBtn = document.getElementById('btn-sitemap-extract');
     const clearBtn = document.getElementById('btn-sitemap-clear');
     const copyBtn = document.getElementById('btn-sitemap-copy');
@@ -21,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const FREQS = ['always', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'never'];
     const EMPTY = '—';
+    const ASSET_RE = /\.(?:jpe?g|png|gif|svg|webp|avif|bmp|ico|css|js|mjs|json|xml|rss|atom|pdf|zip|gz|tgz|rar|7z|mp4|webm|mov|avi|mp3|wav|ogg|woff2?|ttf|otf|eot)$/i;
 
     // Capture realm-sensitive globals at init so async continuations stay safe.
     const Parser = (typeof window !== 'undefined' && window.DOMParser)
@@ -273,6 +276,125 @@ document.addEventListener('DOMContentLoaded', () => {
         reader.readAsText(file);
     }
 
+    function isAssetUrl(href) {
+        let pathname = href;
+        try { pathname = new UrlCtor(href).pathname; } catch (err) { /* keep href */ }
+        return ASSET_RE.test(pathname);
+    }
+
+    function resolveLink(href, base, origin) {
+        if (!href) return null;
+        const raw = String(href).trim();
+        if (!raw || raw.charAt(0) === '#') return null;
+        if (/^(mailto|tel|javascript|data|ftp):/i.test(raw)) return null;
+
+        let parsed;
+        try {
+            parsed = new UrlCtor(raw, base);
+        } catch (err) {
+            return null;
+        }
+
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+        if (parsed.origin !== origin) return null;
+
+        parsed.hash = '';
+        if (isAssetUrl(parsed.href)) return null;
+        return parsed.href;
+    }
+
+    async function crawlSite() {
+        const source = sourceEl ? sourceEl.value.trim() : '';
+        if (!source) {
+            setStatus('Enter a site URL', 'invalid');
+            return;
+        }
+        if (!fetchFn || !Parser) {
+            setStatus('Crawl not supported here', 'invalid');
+            return;
+        }
+
+        const start = normalizeUrl(source);
+        if (!start) {
+            setStatus('Enter a valid site URL', 'invalid');
+            return;
+        }
+
+        let origin;
+        try {
+            origin = new UrlCtor(start).origin;
+        } catch (err) {
+            setStatus('Enter a valid site URL', 'invalid');
+            return;
+        }
+
+        const maxPages = Math.max(1, Math.min(500, parseInt(maxPagesEl && maxPagesEl.value, 10) || 50));
+        const queue = [start];
+        const visited = new Set([start]);
+        const found = [start];
+        let fetched = 0;
+        let failed = 0;
+
+        setStatus('Crawling…', '');
+        if (crawlBtn) crawlBtn.disabled = true;
+
+        try {
+            while (queue.length > 0 && fetched < maxPages) {
+                const batch = queue.splice(0, 4);
+                await Promise.all(batch.map(async (pageUrl) => {
+                    if (fetched >= maxPages) return;
+                    fetched++;
+                    setStatus('Crawling… ' + fetched + '/' + maxPages, '');
+
+                    let html = null;
+                    try {
+                        const response = await fetchFn(pageUrl, { mode: 'cors' });
+                        if (!response || !response.ok) {
+                            failed++;
+                            return;
+                        }
+                        const type = (response.headers && typeof response.headers.get === 'function')
+                            ? (response.headers.get('content-type') || '')
+                            : '';
+                        if (type && !/html|xhtml/i.test(type)) return;
+                        html = await response.text();
+                    } catch (err) {
+                        failed++;
+                        return;
+                    }
+
+                    let doc;
+                    try {
+                        doc = new Parser().parseFromString(html, 'text/html');
+                    } catch (err) {
+                        return;
+                    }
+
+                    const anchors = Array.from(doc.querySelectorAll('a[href]'));
+                    anchors.forEach((anchor) => {
+                        const next = resolveLink(anchor.getAttribute('href'), pageUrl, origin);
+                        if (!next || visited.has(next)) return;
+                        visited.add(next);
+                        found.push(next);
+                        if (found.length < 5000) queue.push(next);
+                    });
+                }));
+            }
+        } finally {
+            if (crawlBtn) crawlBtn.disabled = false;
+        }
+
+        if (fetched > 0 && failed >= fetched) {
+            setStatus('Crawl blocked by CORS — use a sitemap', 'invalid');
+            return;
+        }
+
+        applyImported(found);
+        if (fetched > 0) {
+            setStatus(found.length + ' links · ' + fetched + ' pages crawled', 'valid');
+        }
+    }
+
     function extractPasted() {
         const xml = xmlEl ? xmlEl.value : '';
         if (!xml.trim()) {
@@ -319,6 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     generateBtn.addEventListener('click', generate);
     if (importBtn) importBtn.addEventListener('click', importSitemap);
+    if (crawlBtn) crawlBtn.addEventListener('click', crawlSite);
     if (extractBtn) extractBtn.addEventListener('click', extractPasted);
     if (clearBtn) clearBtn.addEventListener('click', clearAll);
     if (copyBtn) copyBtn.addEventListener('click', copyOutput);
