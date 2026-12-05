@@ -825,21 +825,13 @@
                                 <div class="jwt-block-header">
                                     <span class="jwt-block-title">Header</span>
                                 </div>
-                                <textarea id="jwt-create-header" class="jwt-editor" spellcheck="false">{
-  "alg": "HS256",
-  "typ": "JWT"
-}</textarea>
+                                <textarea id="jwt-create-header" class="jwt-editor" spellcheck="false" placeholder="{&#10;  &quot;alg&quot;: &quot;HS256&quot;,&#10;  &quot;typ&quot;: &quot;JWT&quot;&#10;}"></textarea>
                             </div>
                             <div class="jwt-block">
                                 <div class="jwt-block-header">
                                     <span class="jwt-block-title">Payload</span>
                                 </div>
-                                <textarea id="jwt-create-payload" class="jwt-editor" spellcheck="false">{
-  "sub": "1234567890",
-  "name": "John Doe",
-  "iat": 1516239022,
-  "exp": 4102444800
-}</textarea>
+                                <textarea id="jwt-create-payload" class="jwt-editor" spellcheck="false" placeholder="{&#10;  &quot;sub&quot;: &quot;1234567890&quot;,&#10;  &quot;name&quot;: &quot;John Doe&quot;,&#10;  &quot;iat&quot;: 1516239022,&#10;  &quot;exp&quot;: 4102444800&#10;}"></textarea>
                             </div>
                         </div>
                     </div>
@@ -891,21 +883,7 @@
                                 <button id="btn-schema-clear" class="btn btn-secondary">Clear</button>
                             </div>
                         </div>
-                        <textarea id="schema-input" class="code-editor" spellcheck="false">{
-  "type": "object",
-  "required": ["name", "age"],
-  "properties": {
-    "name": { "type": "string", "minLength": 1 },
-    "age": { "type": "integer", "minimum": 0 },
-    "email": { "type": "string", "format": "email" },
-    "tags": {
-      "type": "array",
-      "items": { "type": "string" },
-      "uniqueItems": true
-    }
-  },
-  "additionalProperties": false
-}</textarea>
+                        <textarea id="schema-input" class="code-editor" spellcheck="false" placeholder="{&#10;  &quot;type&quot;: &quot;object&quot;,&#10;  &quot;required&quot;: [&quot;name&quot;, &quot;age&quot;],&#10;  &quot;properties&quot;: {&#10;    &quot;name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 1 },&#10;    &quot;age&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 0 }&#10;  },&#10;  &quot;additionalProperties&quot;: false&#10;}"></textarea>
                     </div>
 
                     <!-- Data + results -->
@@ -917,12 +895,7 @@
                                 <button id="btn-schema-validate" class="btn btn-primary">Validate</button>
                             </div>
                         </div>
-                        <textarea id="schema-data" class="code-editor" spellcheck="false">{
-  "name": "Ada Lovelace",
-  "age": 36,
-  "email": "ada@example.com",
-  "tags": ["math", "computing"]
-}</textarea>
+                        <textarea id="schema-data" class="code-editor" spellcheck="false" placeholder="{&#10;  &quot;name&quot;: &quot;Ada Lovelace&quot;,&#10;  &quot;age&quot;: 36,&#10;  &quot;email&quot;: &quot;ada@example.com&quot;&#10;}"></textarea>
                         <div id="schema-results" class="schema-results">
                             <p class="schema-empty">Validation results will appear here.</p>
                         </div>
