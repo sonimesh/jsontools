@@ -129,6 +129,21 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- CATEGORY: Security & Tokens -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-security" data-category="security">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <span>Security &amp; Tokens</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-security">
+                        <button class="nav-btn" data-tab="jwt-decoder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777z"></path><path d="M15.5 7.5l3 3L22 7l-3-3"></path></svg>
+                            <span>JWT Decoder</span>
+                        </button>
+                    </div>
+                </div>
             </nav>
             <div class="sidebar-spacer"></div>
             <div class="sidebar-footer">
@@ -709,6 +724,78 @@
                 </div>
             </section>
 
+            <!-- TOOL 13: JWT Decoder -->
+            <section id="jwt-decoder" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JWT Decoder</h1>
+                    <p>Decode a JSON Web Token to inspect its header, payload, and claims. Optionally verify an HMAC signature.</p>
+                </header>
+
+                <div class="tool-layout">
+                    <!-- Input -->
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Encoded Token</span>
+                            <div class="panel-actions">
+                                <span id="jwt-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-jwt-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="jwt-input" class="code-editor" placeholder="Paste a JWT here…&#10;e.g. eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMifQ.signature"></textarea>
+
+                        <div class="jwt-verify">
+                            <input id="jwt-secret" class="jwt-secret" type="password" autocomplete="off" spellcheck="false" placeholder="Secret (optional, HS256 / HS384 / HS512)">
+                            <button id="btn-jwt-verify" class="btn btn-primary">Verify Signature</button>
+                        </div>
+                    </div>
+
+                    <!-- Output -->
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Decoded</span>
+                            <div class="panel-actions">
+                                <span id="jwt-claim-status" class="status-badge">No token</span>
+                            </div>
+                        </div>
+                        <div class="jwt-output">
+                            <div class="jwt-block">
+                                <div class="jwt-block-header">
+                                    <span class="jwt-block-title">Header</span>
+                                    <button id="btn-jwt-copy-header" class="btn btn-icon" title="Copy header" aria-label="Copy header">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    </button>
+                                </div>
+                                <pre id="jwt-header" class="jwt-pre"><code>—</code></pre>
+                            </div>
+                            <div class="jwt-block">
+                                <div class="jwt-block-header">
+                                    <span class="jwt-block-title">Payload</span>
+                                    <button id="btn-jwt-copy-payload" class="btn btn-icon" title="Copy payload" aria-label="Copy payload">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    </button>
+                                </div>
+                                <pre id="jwt-payload" class="jwt-pre"><code>—</code></pre>
+                            </div>
+                            <div class="jwt-block">
+                                <div class="jwt-block-header">
+                                    <span class="jwt-block-title">Signature</span>
+                                    <button id="btn-jwt-copy-signature" class="btn btn-icon" title="Copy signature" aria-label="Copy signature">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    </button>
+                                </div>
+                                <pre id="jwt-signature" class="jwt-pre jwt-signature"><code>—</code></pre>
+                            </div>
+                            <div class="jwt-block">
+                                <div class="jwt-block-header">
+                                    <span class="jwt-block-title">Claims</span>
+                                </div>
+                                <div id="jwt-claims" class="jwt-claims">Paste a token to see decoded claims.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -726,5 +813,6 @@
     <script src="toonConverter.js"></script>
     <script src="xmlConverter.js"></script>
     <script src="currencyConverter.js"></script>
+    <script src="jwtDecoder.js"></script>
 </body>
 </html>

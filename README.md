@@ -1,6 +1,6 @@
 # DevTools Pro
 
-A powerful, zero-dependency, browser-based developer toolkit featuring 12 specialized tools for JSON manipulation, text analysis, format conversion, string generation, and currency conversion. Every tool runs entirely client-side — no server, no npm, no build step required.
+A powerful, zero-dependency, browser-based developer toolkit featuring 13 specialized tools for JSON manipulation, text analysis, format conversion, string generation, currency conversion, and token inspection. Every tool runs entirely client-side — no server, no npm, no build step required.
 
 ---
 
@@ -20,6 +20,7 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 12 specia
 | 10 | **JSON ⇄ TOON** | Converts JSON to token-efficient TOON format with key folding, custom delimiters, and configurable flatten depth |
 | 11 | **JSON ⇄ XML** | Bi-directional JSON/XML converter with attribute support (`@` prefix), configurable root element, and auto-array detection |
 | 12 | **Currency Converter** | Converts between 150+ currencies using live rates from the free fawazahmed0 currency-api, with a built-in offline fallback |
+| 13 | **JWT Decoder** | Decodes JWT header/payload, inspects expiry claims, and optionally verifies HS256/384/512 signatures |
 
 ---
 
@@ -76,6 +77,7 @@ FPrj/
 ├── toonConverter.js    # Tool 10: JSON ↔ TOON converter with advanced options
 ├── xmlConverter.js     # Tool 11: JSON ↔ XML converter with attribute support
 ├── currencyConverter.js # Tool 12: Live currency conversion with offline fallback
+├── jwtDecoder.js       # Tool 13: JWT decoder, claims inspector, and HMAC verifier
 └── README.md           # This file
 ```
 
@@ -173,6 +175,14 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 - Rates are cached per base currency; the rate note shows the unit rate and last update date
 - **Offline fallback**: if the network is unavailable, ~95 built-in currencies with approximate rates keep the tool usable, clearly labelled "Offline estimate"
 
+### JWT Decoder
+- Decodes the base64url **header** and **payload** of any JSON Web Token into pretty-printed JSON
+- Inspects time-based claims (`iat`, `nbf`, `exp`) and shows a clear status: **Valid**, **Expired**, **Not Yet Valid**, or **No expiry**, plus the time remaining/elapsed
+- Displays the raw signature segment (or `(none)` for unsigned `alg: none` tokens)
+- Optional **HMAC signature verification** (`HS256`, `HS384`, `HS512`) using the Web Crypto API — enter the shared secret to confirm the token was signed correctly
+- One-click copy for the header, payload, and signature
+- Reminder in the UI: JWTs are **signed, not encrypted**, so anyone can read the payload — never put secrets in a token
+
 ---
 
 ## 🧪 Testing
@@ -196,6 +206,7 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | JSON ⇄ YAML | `{"key":"value"}` | `key: "value"` |
 | JSON ⇄ TOON | `{"user":{"name":"Alice"}}` | `user.name: Alice` |
 | JSON ⇄ XML | `{"name":"Alice","age":30}` | `<root><name>Alice</name><age>30</age></root>` |
+| JWT Decoder | A JWT with `exp` in the future | Decoded header/payload, claim status "Valid" |
 
 ---
 
