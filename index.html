@@ -152,6 +152,21 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- CATEGORY: SEO -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-seo" data-category="seo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <span>SEO</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-seo">
+                        <button class="nav-btn" data-tab="sitemap-generator">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+                            <span>Sitemap Generator</span>
+                        </button>
+                    </div>
+                </div>
             </nav>
             <div class="sidebar-spacer"></div>
             <div class="sidebar-footer">
@@ -922,6 +937,67 @@
                 </div>
             </section>
 
+            <!-- TOOL 16: Sitemap Generator -->
+            <section id="sitemap-generator" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Sitemap Generator</h1>
+                    <p>Generate a valid XML sitemap from a list of URLs — entirely in your browser, no uploads.</p>
+                </header>
+
+                <div class="tool-layout">
+                    <!-- Input -->
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">URLs &amp; Options</span>
+                            <div class="panel-actions">
+                                <button id="btn-sitemap-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="sitemap-options">
+                            <label class="sitemap-field">
+                                <span>Change frequency</span>
+                                <select id="sitemap-changefreq" class="select-input">
+                                    <option value="always">always</option>
+                                    <option value="hourly">hourly</option>
+                                    <option value="daily">daily</option>
+                                    <option value="weekly" selected>weekly</option>
+                                    <option value="monthly">monthly</option>
+                                    <option value="yearly">yearly</option>
+                                    <option value="never">never</option>
+                                </select>
+                            </label>
+                            <label class="sitemap-field">
+                                <span>Priority</span>
+                                <input id="sitemap-priority" class="builder-input" type="number" min="0" max="1" step="0.1" value="0.8">
+                            </label>
+                            <label class="sitemap-field">
+                                <span>Last modified (optional)</span>
+                                <input id="sitemap-lastmod" class="builder-input" type="date">
+                            </label>
+                        </div>
+                        <textarea id="sitemap-input" class="code-editor" spellcheck="false" placeholder="One URL per line, e.g.&#10;https://example.com/&#10;https://example.com/about&#10;example.com/blog/post-1"></textarea>
+                    </div>
+
+                    <!-- Output -->
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">sitemap.xml</span>
+                            <div class="panel-actions">
+                                <span id="sitemap-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-sitemap-generate" class="btn btn-primary">Generate</button>
+                                <button id="btn-sitemap-copy" class="btn btn-icon" title="Copy sitemap" aria-label="Copy sitemap">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                                <button id="btn-sitemap-download" class="btn btn-icon" title="Download sitemap.xml" aria-label="Download sitemap.xml">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <pre id="sitemap-output" class="code-viewer"><code>—</code></pre>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -942,5 +1018,6 @@
     <script src="jwtDecoder.js"></script>
     <script src="jwtCreator.js"></script>
     <script src="jsonSchema.js"></script>
+    <script src="sitemapGenerator.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # DevTools Pro
 
-A powerful, zero-dependency, browser-based developer toolkit featuring 15 specialized tools for JSON manipulation, schema validation, text analysis, format conversion, string generation, currency conversion, and token inspection/creation. Every tool runs entirely client-side — no server, no npm, no build step required.
+A powerful, zero-dependency, browser-based developer toolkit featuring 16 specialized tools for JSON manipulation, schema validation, text analysis, format conversion, string generation, currency conversion, SEO/sitemap generation, and token inspection/creation. Every tool runs entirely client-side — no server, no npm, no build step required.
 
 ---
 
@@ -23,6 +23,7 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 15 specia
 | 13 | **JWT Decoder** | Decodes JWT header/payload, inspects expiry claims, and optionally verifies HS256/384/512 signatures |
 | 14 | **JWT Creator** | Builds and signs JWTs locally (HS256/384/512 or unsigned) using the Web Crypto API |
 | 15 | **JSON Schema Validator** | Validates JSON data against a JSON Schema (draft-04/06/07/2020-12 subset) with precise error paths |
+| 16 | **Sitemap Generator** | Builds a valid XML sitemap from a URL list with changefreq, priority, and lastmod options |
 
 ---
 
@@ -82,6 +83,7 @@ FPrj/
 ├── jwtDecoder.js       # Tool 13: JWT decoder, claims inspector, and HMAC verifier
 ├── jwtCreator.js       # Tool 14: JWT builder and HMAC signer (fully local)
 ├── jsonSchema.js       # Tool 15: Dependency-free JSON Schema validator
+├── sitemapGenerator.js # Tool 16: XML sitemap generator (SEO)
 └── README.md           # This file
 ```
 
@@ -155,6 +157,14 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 - Strings: `minLength`, `maxLength`, `pattern`, `format` (email, uri, uuid, date, date-time, time, ipv4, ipv6, hostname)
 - Numbers: `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum`, `multipleOf`
 - Reports every failure with a precise path like `$.users[0].email`, and supports Ctrl/Cmd+Enter to validate
+
+### Sitemap Generator
+- Builds a standards-compliant `sitemap.xml` (`urlset` 0.9 namespace) from one URL per line — **no network calls**
+- Accepts full URLs or bare domains (auto-prefixed with `https://`); rejects non-HTTP(S) schemes and malformed lines
+- Deduplicates URLs, strips fragments, ignores `#` comment lines, and reports how many lines were skipped
+- Per-sitemap options: `changefreq`, `priority` (clamped to 0–1), and optional `lastmod` date
+- XML-escapes `&`, `<`, `>`, quotes, and apostrophes in URLs; copy the result or download it as `sitemap.xml`
+- Supports Ctrl/Cmd+Enter to generate
 
 ### JSON Formatter
 - Indentation options: 2 spaces, 4 spaces, tabs
@@ -231,6 +241,7 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | JWT Decoder | A JWT with `exp` in the future | Decoded header/payload, claim status "Valid" |
 | JWT Creator | Header/payload JSON + a secret | A signed JWT that verifies in the decoder |
 | JSON Schema | Schema with `required`/`type` + data | "Valid" or a list of errors with paths |
+| Sitemap Generator | `https://example.com/` + `example.com/about` | `sitemap.xml` with two `<loc>` entries and status "2 URLs" |
 
 ---
 
