@@ -1112,6 +1112,9 @@ input[type="checkbox"]:checked::before {
 }
 
 /* ===== JSON BUILDER ===== */
+#builder-template {
+    max-width: 190px;
+}
 .builder-node {
     margin-bottom: 8px;
     position: relative;

@@ -13,7 +13,7 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 15 specia
 | 3 | **Text Analyzer** | Real-time character, word, sentence, and paragraph counting with live stat cards |
 | 4 | **JSON Compare** | Side-by-side visual diff of two JSON documents with color-coded additions/deletions and deep merge |
 | 5 | **String Generator** | Creates constrained random strings by exact character, word, and sentence counts with configurable character pools |
-| 6 | **JSON Builder** | Interactive visual form-based JSON builder with nested objects/arrays and live preview |
+| 6 | **JSON Builder** | Interactive visual form-based JSON builder with nested objects/arrays, live preview, and one-click Schema.org templates (Breadcrumbs, FAQ, Event, Article, Product, Recipe, and more) |
 | 7 | **JSON Flatten & Unflatten** | Converts deep nested JSON to flat dot-notation maps and vice-versa |
 | 8 | **JSON to Table** | Renders JSON arrays as clean, sortable HTML tables |
 | 9 | **JSON ⇄ YAML** | Bi-directional JSON/YAML converter with syntax highlighting |
@@ -72,7 +72,7 @@ FPrj/
 ├── textAnalyzer.js     # Tool 3: Real-time text statistics
 ├── jsonDiff.js         # Tool 4: Deep JSON comparison with visual diff rendering
 ├── stringGenerator.js  # Tool 5: Constrained random string generation
-├── jsonBuilder.js      # Tool 6: Visual JSON form builder with live output
+├── jsonBuilder.js      # Tool 6: Visual JSON form builder with Schema.org templates
 ├── jsonFlatten.js      # Tool 7: Flatten/unflatten JSON with dot-notation
 ├── jsonToTable.js      # Tool 8: JSON array to HTML table renderer
 ├── yamlConverter.js    # Tool 9: Native JSON ↔ YAML transpiler (no dependencies)
@@ -222,7 +222,7 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | Text Analyzer | `Hello world. Test.` | Characters: 18, Words: 3, Sentences: 2 |
 | JSON Compare | `{"a":1}` vs `{"a":2}` | Red/green highlighting on different values |
 | String Generator | defaults (200 chars, 20 words, 2 sentences) | 200-character string output |
-| JSON Builder | Add fields visually | Live JSON preview on right panel |
+| JSON Builder | Pick a template from "Load template…" | Populated nested fields and live JSON-LD preview |
 | JSON Flatten | `{"a":{"b":1}}` | `{"a.b": 1}` |
 | JSON to Table | `[{"name":"A"},{"name":"B"}]` | Rendered HTML table |
 | JSON ⇄ YAML | `{"key":"value"}` | `key: "value"` |
