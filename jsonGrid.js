@@ -23,6 +23,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function cell(value) {
         if (value === undefined) return '—';
+        if (typeof value === 'string') {
+            return escapeHtml(value.length > 80 ? value.slice(0, 79) + '…' : value);
+        }
         return escapeHtml(JSONCore.clip(value, 80));
     }
 

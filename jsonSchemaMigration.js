@@ -118,13 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (Array.isArray(node.items)) {
-                const list = node.items;
-                node.prefixItems = list.slice(0, list.length - 1);
-                node.items = list[list.length - 1];
-                if ('additionalItems' in node) {
-                    if (node.additionalItems !== undefined) node.items = node.additionalItems;
-                    delete node.additionalItems;
-                }
+                node.prefixItems = node.items;
+                node.items = ('additionalItems' in node) ? node.additionalItems : true;
+                delete node.additionalItems;
                 items++;
             }
 
@@ -162,10 +158,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (Array.isArray(node.prefixItems)) {
-                const list = node.prefixItems.slice();
-                if ('items' in node) list.push(node.items);
-                node.items = list;
+                const extra = ('items' in node) ? node.items : true;
+                node.items = node.prefixItems.slice();
                 delete node.prefixItems;
+                if (extra !== true && extra !== undefined) node.additionalItems = extra;
                 items++;
             }
 

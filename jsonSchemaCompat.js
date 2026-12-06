@@ -145,17 +145,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const MAP_KEYWORDS = ['properties', 'patternProperties', '$defs', 'definitions', 'dependentSchemas', 'dependencies', 'dependentRequired'];
+    const DATA_KEYWORDS = ['default', 'examples', 'const', 'enum'];
+
     function unknownKeywords(schema, draft) {
         const known = DRAFT_KEYWORDS[draft] || [];
         const found = [];
-        (function walk(node, path) {
+        (function walk(node) {
             if (!node || typeof node !== 'object') return;
-            if (Array.isArray(node)) { node.forEach((v, i) => walk(v, path + '/' + i)); return; }
+            if (Array.isArray(node)) { node.forEach(walk); return; }
             Object.keys(node).forEach((key) => {
                 if (key.charAt(0) !== '$' && known.indexOf(key) === -1 && found.indexOf(key) === -1) found.push(key);
-                walk(node[key], path + '/' + key);
+                if (DATA_KEYWORDS.indexOf(key) !== -1) return;
+                if (MAP_KEYWORDS.indexOf(key) !== -1) {
+                    const map = node[key];
+                    if (map && typeof map === 'object' && !Array.isArray(map)) {
+                        Object.keys(map).forEach((k) => walk(map[k]));
+                    }
+                    return;
+                }
+                walk(node[key]);
             });
-        })(schema, '');
+        })(schema);
         return found;
     }
 
