@@ -259,6 +259,118 @@
                         </button>
                     </div>
                 </div>
+                            <!-- CATEGORY: JSON Analysis -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-analysis" data-category="analysis">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l4-6 4 3 5-8"></path></svg>
+                        <span>JSON Analysis</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-analysis">
+                        <button class="nav-btn" data-tab="json-structural-diff">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M3 6h.01"></path><path d="M3 12h.01"></path><path d="M3 18h.01"></path></svg>
+                            <span>Structural Diff</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-semantic-diff">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="5"></circle><circle cx="16" cy="12" r="5"></circle></svg>
+                            <span>Semantic Diff</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-circular-ref">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="M7 22l-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg>
+                            <span>Circular Reference Scanner</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-duplicate-keys">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+                            <span>Duplicate Key Detector</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-depth-analyzer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"></path><path d="M5 8l7-5 7 5"></path><path d="M5 16l7 5 7-5"></path></svg>
+                            <span>Depth Analyzer</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-complexity-analyzer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+                            <span>Complexity Analyzer</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY: JSON Query & Patch -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-query" data-category="query">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+                        <span>JSON Query &amp; Patch</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-query">
+                        <button class="nav-btn" data-tab="jsonpath-debugger">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"></path><path d="M4 12h10"></path><path d="M4 17h7"></path><path d="M17 14l3 3-3 3"></path></svg>
+                            <span>JSONPath Debugger</span>
+                        </button>
+                        <button class="nav-btn" data-tab="jmespath-playground">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 10 12 4 17"></polyline><path d="M12 17h8"></path></svg>
+                            <span>JMESPath Playground</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-pointer-explorer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6"></path><path d="M14 6h6"></path><path d="M4 12h16"></path><path d="M4 18h6"></path><path d="M14 18h6"></path></svg>
+                            <span>JSON Pointer Explorer</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-patch-generator">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                            <span>JSON Patch Generator</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-merge-patch">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a6 6 0 0 0 12 0V3"></path><path d="M12 15v6"></path></svg>
+                            <span>JSON Merge Patch</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY: JSON Schema & Refs -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-schema" data-category="schema">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4z"></path><path d="M4 14h16v6H4z"></path></svg>
+                        <span>JSON Schema &amp; Refs</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-schema">
+                        <button class="nav-btn" data-tab="json-schema-compat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg>
+                            <span>Schema Compatibility</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-schema-migration">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13"></path><path d="M14 5l3 3-3 3"></path><path d="M20 16H7"></path><path d="M10 13l-3 3 3 3"></path></svg>
+                            <span>Schema Migration</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-reference-resolver">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg>
+                            <span>Reference Resolver</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY: JSON Views -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-views" data-category="views">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 17.5h7"></path><path d="M17.5 14v7"></path></svg>
+                        <span>JSON Views</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-views">
+                        <button class="nav-btn" data-tab="json-tree">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10"></path><path d="M10 12h10"></path><path d="M10 18h10"></path><path d="M4 6h2"></path><path d="M4 12h2"></path><path d="M4 18h2"></path></svg>
+                            <span>Tree View</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-grid">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16"></rect><path d="M3 10h18"></path><path d="M9 10v10"></path></svg>
+                            <span>Grid View</span>
+                        </button>
+                        <button class="nav-btn" data-tab="json-graph">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="12" cy="18" r="3"></circle><path d="M8.5 7.5L11 15"></path><path d="M15.5 7.5L13 15"></path></svg>
+                            <span>Graph View</span>
+                        </button>
+                    </div>
+                </div>
+
             </nav>
             <div class="sidebar-spacer"></div>
             <div class="sidebar-footer">
@@ -1689,6 +1801,642 @@
                 </div>
             </section>
 
+            <!-- TOOL: Structural Diff -->
+            <section id="json-structural-diff" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Structural Diff</h1>
+                    <p>Compare the shape of two JSON documents — types, keys and array lengths only.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Left</span>
+                            <div class="panel-actions">
+                                <button id="btn-jsd-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="jsd-left" class="code-editor" spellcheck="false" placeholder="Paste left JSON..."></textarea>
+                    </div>
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Right</span>
+                            <div class="panel-actions">
+                                <button id="btn-jsd-compare" class="btn btn-primary">Compare</button>
+                            </div>
+                        </div>
+                        <textarea id="jsd-right" class="code-editor" spellcheck="false" placeholder="Paste right JSON..."></textarea>
+                    </div>
+                </div>
+                <div class="tool-layout" style="height: 420px; margin-top: 24px;">
+                    <div class="tool-panel output-panel" style="width: 100%;">
+                        <div class="panel-header">
+                            <span class="panel-title">Structural Differences</span>
+                            <div class="panel-actions">
+                                <span id="jsd-status" class="status-badge">Awaiting Input</span>
+                            </div>
+                        </div>
+                        <div id="jsd-output" class="result-scroll">
+                            <p class="table-empty">Compare the shape of two JSON documents.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: Semantic Diff -->
+            <section id="json-semantic-diff" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Semantic Diff</h1>
+                    <p>Compare two JSON documents ignoring key order and number formatting.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Left</span>
+                            <div class="panel-actions">
+                                <button id="btn-jsn-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="jsn-left" class="code-editor" spellcheck="false" placeholder="Paste left JSON..."></textarea>
+                    </div>
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Right</span>
+                            <div class="panel-actions">
+                                <button id="btn-jsn-compare" class="btn btn-primary">Compare</button>
+                            </div>
+                        </div>
+                        <textarea id="jsn-right" class="code-editor" spellcheck="false" placeholder="Paste right JSON..."></textarea>
+                    </div>
+                </div>
+                <div class="tool-layout" style="height: 420px; margin-top: 24px;">
+                    <div class="tool-panel output-panel" style="width: 100%;">
+                        <div class="panel-header">
+                            <span class="panel-title">Semantic Differences</span>
+                            <div class="panel-actions">
+                                <span id="jsn-status" class="status-badge">Awaiting Input</span>
+                            </div>
+                        </div>
+                        <div id="jsn-output" class="result-scroll">
+                            <p class="table-empty">Compare the meaning of two JSON documents.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: Circular Reference Scanner -->
+            <section id="json-circular-ref" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Circular Reference Scanner</h1>
+                    <p>Find $ref cycles and broken pointers in JSON Schema and OpenAPI documents.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Document</span>
+                            <div class="panel-actions">
+                                <button id="btn-jcr-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="jcr-input" class="code-editor" spellcheck="false" placeholder='Paste a document containing $ref links, e.g. {"a":{"$ref":"#/b"},"b":{"$ref":"#/a"}}'></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Reference Report</span>
+                            <div class="panel-actions">
+                                <span id="jcr-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-jcr-scan" class="btn btn-primary">Scan</button>
+                            </div>
+                        </div>
+                        <div id="jcr-output" class="result-scroll">
+                            <p class="table-empty">Scan $ref links for cycles and broken pointers.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: Duplicate Key Detector -->
+            <section id="json-duplicate-keys" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Duplicate Key Detector</h1>
+                    <p>Expose duplicate object keys that JSON.parse silently collapses to the last value.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">JSON</span>
+                            <div class="panel-actions">
+                                <button id="btn-jdk-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="jdk-input" class="code-editor" spellcheck="false" placeholder='Paste JSON, e.g. {"a":1,"a":2}'></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Duplicates</span>
+                            <div class="panel-actions">
+                                <span id="jdk-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-jdk-scan" class="btn btn-primary">Scan</button>
+                            </div>
+                        </div>
+                        <div id="jdk-output" class="result-scroll">
+                            <p class="table-empty">Find duplicate object keys JSON.parse hides.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: Depth Analyzer -->
+            <section id="json-depth-analyzer" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Depth Analyzer</h1>
+                    <p>Measure nesting depth and see how nodes are distributed across levels.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">JSON</span>
+                            <div class="panel-actions">
+                                <button id="btn-jda-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="jda-input" class="code-editor" spellcheck="false" placeholder="Paste JSON to analyze..."></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Depth Profile</span>
+                            <div class="panel-actions">
+                                <span id="jda-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-jda-analyze" class="btn btn-primary">Analyze</button>
+                            </div>
+                        </div>
+                        <div id="jda-output" class="result-scroll">
+                            <p class="table-empty">Measure nesting depth of a JSON document.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: Complexity Analyzer -->
+            <section id="json-complexity-analyzer" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Complexity Analyzer</h1>
+                    <p>Score a document by node count, fan-out and depth to spot heavy payloads.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">JSON</span>
+                            <div class="panel-actions">
+                                <button id="btn-jca-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="jca-input" class="code-editor" spellcheck="false" placeholder="Paste JSON to analyze..."></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Complexity Report</span>
+                            <div class="panel-actions">
+                                <span id="jca-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-jca-analyze" class="btn btn-primary">Analyze</button>
+                            </div>
+                        </div>
+                        <div id="jca-output" class="result-scroll">
+                            <p class="table-empty">Measure structural complexity of a JSON document.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: JSON Tree -->
+            <section id="json-tree" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Tree View</h1>
+                    <p>Explore any document as a collapsible tree with type badges.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">JSON</span>
+                            <div class="panel-actions">
+                                <button id="btn-json-tree-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="json-tree-input" class="code-editor" spellcheck="false" placeholder="Paste JSON to render..."></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Tree</span>
+                            <div class="panel-actions">
+                                <span id="json-tree-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-json-tree-render" class="btn btn-primary">Render</button>
+                            </div>
+                        </div>
+                        <div id="json-tree-output" class="result-scroll">
+                            <p class="table-empty">Render JSON as an expandable tree.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: JSON Grid -->
+            <section id="json-grid" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Grid</h1>
+                    <p>Render a JSON array of records as a table, or flatten any document to path/value rows.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">JSON</span>
+                            <div class="panel-actions">
+                                <button id="btn-json-grid-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <label class="tool-field">
+                            <span>Mode</span>
+                            <select id="json-grid-mode" class="select-input">
+                                <option value="auto">Auto detect</option>
+                                <option value="records">Records (array of objects)</option>
+                                <option value="paths">Paths (path / type / value)</option>
+                            </select>
+                        </label>
+                        <textarea id="json-grid-input" class="code-editor" spellcheck="false" placeholder="Paste JSON to render..."></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Grid</span>
+                            <div class="panel-actions">
+                                <span id="json-grid-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-json-grid-render" class="btn btn-primary">Render</button>
+                            </div>
+                        </div>
+                        <div id="json-grid-output" class="result-scroll">
+                            <p class="table-empty">Render JSON as a grid.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: JSON Graph -->
+            <section id="json-graph" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Graph</h1>
+                    <p>Visualize a document as an SVG node graph with a tidy tree layout.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">JSON</span>
+                            <div class="panel-actions">
+                                <button id="btn-json-graph-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="json-graph-input" class="code-editor" spellcheck="false" placeholder="Paste JSON to visualize..."></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Graph</span>
+                            <div class="panel-actions">
+                                <span id="json-graph-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-json-graph-render" class="btn btn-primary">Render</button>
+                            </div>
+                        </div>
+                        <div id="json-graph-output" class="result-scroll">
+                            <p class="table-empty">Render JSON as a graph.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: JSONPath Debugger -->
+            <section id="jsonpath-debugger" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSONPath Debugger</h1>
+                    <p>Evaluate JSONPath expressions — child access, wildcards, recursive descent and filters.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">JSON &amp; Path</span>
+                            <div class="panel-actions">
+                                <button id="btn-jpd-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <label class="tool-field">
+                            <span>JSONPath</span>
+                            <input id="jpd-path" class="builder-input" type="text" spellcheck="false" value="$" placeholder="$">
+                        </label>
+                        <textarea id="jpd-input" class="code-editor" spellcheck="false" placeholder="Paste JSON to query..."></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Matches</span>
+                            <div class="panel-actions">
+                                <span id="jpd-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-jpd-run" class="btn btn-primary">Evaluate</button>
+                            </div>
+                        </div>
+                        <div id="jpd-output" class="result-scroll">
+                            <p class="table-empty">Evaluate a JSONPath expression.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: JMESPath Playground -->
+            <section id="jmespath-playground" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JMESPath Playground</h1>
+                    <p>Run JMESPath expressions with projections, filters, pipes and built-in functions.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">JSON &amp; Expression</span>
+                            <div class="panel-actions">
+                                <button id="btn-jmp-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <label class="tool-field">
+                            <span>Expression</span>
+                            <input id="jmp-expr" class="builder-input" type="text" spellcheck="false" value="@" placeholder="@">
+                        </label>
+                        <textarea id="jmp-input" class="code-editor" spellcheck="false" placeholder="Paste JSON to query..."></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Result</span>
+                            <div class="panel-actions">
+                                <span id="jmp-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-jmp-run" class="btn btn-primary">Evaluate</button>
+                            </div>
+                        </div>
+                        <div id="jmp-output" class="result-scroll">
+                            <p class="table-empty">Evaluate a JMESPath expression.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: JSON Pointer Explorer -->
+            <section id="json-pointer-explorer" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Pointer Explorer</h1>
+                    <p>Resolve RFC 6901 pointers step by step and jump into child nodes.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">JSON &amp; Pointer</span>
+                            <div class="panel-actions">
+                                <button id="btn-jpe-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <label class="tool-field">
+                            <span>JSON Pointer</span>
+                            <input id="jpe-pointer" class="builder-input" type="text" spellcheck="false" value="/" placeholder="/">
+                        </label>
+                        <textarea id="jpe-input" class="code-editor" spellcheck="false" placeholder="Paste JSON to explore..."></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Resolved Node</span>
+                            <div class="panel-actions">
+                                <span id="jpe-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-jpe-run" class="btn btn-primary">Resolve</button>
+                            </div>
+                        </div>
+                        <div id="jpe-output" class="result-scroll">
+                            <p class="table-empty">Resolve an RFC 6901 JSON Pointer.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: JSON Patch Generator -->
+            <section id="json-patch-generator" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Patch Generator</h1>
+                    <p>Produce an RFC 6902 patch of add, remove and replace operations.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Source</span>
+                            <div class="panel-actions">
+                                <button id="btn-jpg-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="jpg-left" class="code-editor" spellcheck="false" placeholder="Paste source JSON..."></textarea>
+                    </div>
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Target</span>
+                            <div class="panel-actions">
+                                <button id="btn-jpg-generate" class="btn btn-primary">Generate</button>
+                            </div>
+                        </div>
+                        <textarea id="jpg-right" class="code-editor" spellcheck="false" placeholder="Paste target JSON..."></textarea>
+                    </div>
+                </div>
+                <div class="tool-layout" style="height: 420px; margin-top: 24px;">
+                    <div class="tool-panel output-panel" style="width: 100%;">
+                        <div class="panel-header">
+                            <span class="panel-title">Operations</span>
+                            <div class="panel-actions">
+                                <span id="jpg-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-jpg-copy" class="btn btn-secondary">Copy</button>
+                            </div>
+                        </div>
+                        <div id="jpg-output" class="result-scroll">
+                            <p class="table-empty">Generate an RFC 6902 patch between two documents.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: JSON Merge Patch -->
+            <section id="json-merge-patch" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Merge Patch</h1>
+                    <p>Apply an RFC 7396 merge patch, or compute the patch between two documents.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Base</span>
+                            <div class="panel-actions">
+                                <button id="btn-jmg-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="jmg-base" class="code-editor" spellcheck="false" placeholder="Paste base JSON..."></textarea>
+                    </div>
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Patch / Target</span>
+                            <div class="panel-actions">
+                                <select id="jmg-mode" class="select-input" aria-label="Mode">
+                                    <option value="apply">Apply patch (RFC 7396)</option>
+                                    <option value="compute">Compute patch from base → target</option>
+                                </select>
+                                <button id="btn-jmg-run" class="btn btn-primary">Run</button>
+                            </div>
+                        </div>
+                        <textarea id="jmg-patch" class="code-editor" spellcheck="false" placeholder="Paste merge patch or target JSON..."></textarea>
+                    </div>
+                </div>
+                <div class="tool-layout" style="height: 420px; margin-top: 24px;">
+                    <div class="tool-panel output-panel" style="width: 100%;">
+                        <div class="panel-header">
+                            <span class="panel-title">Result</span>
+                            <div class="panel-actions">
+                                <span id="jmg-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-jmg-copy" class="btn btn-secondary">Copy</button>
+                            </div>
+                        </div>
+                        <div id="jmg-output" class="result-scroll">
+                            <p class="table-empty">Apply or compute an RFC 7396 merge patch.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: JSON Schema Compatibility -->
+            <section id="json-schema-compat" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Schema Compatibility</h1>
+                    <p>Check whether a revised schema still accepts the data the original one accepted.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Base Schema</span>
+                            <div class="panel-actions">
+                                <button id="btn-jsc-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="jsc-base" class="code-editor" spellcheck="false" placeholder="Paste the original schema..."></textarea>
+                    </div>
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Revised Schema</span>
+                            <div class="panel-actions">
+                                <label class="tool-field" style="display:flex; flex-direction:row; align-items:center; gap:6px; margin:0;">
+                                    <span>Draft</span>
+                                    <select id="jsc-draft" class="select-input">
+                                        <option value="draft-04">draft-04</option>
+                                        <option value="draft-07" selected>draft-07</option>
+                                        <option value="2020-12">2020-12</option>
+                                    </select>
+                                </label>
+                                <button id="btn-jsc-check" class="btn btn-primary">Check</button>
+                            </div>
+                        </div>
+                        <textarea id="jsc-revised" class="code-editor" spellcheck="false" placeholder="Paste the revised schema..."></textarea>
+                    </div>
+                </div>
+                <div class="tool-layout" style="height: 420px; margin-top: 24px;">
+                    <div class="tool-panel output-panel" style="width: 100%;">
+                        <div class="panel-header">
+                            <span class="panel-title">Findings</span>
+                            <div class="panel-actions">
+                                <span id="jsc-status" class="status-badge">Awaiting Input</span>
+                            </div>
+                        </div>
+                        <div id="jsc-output" class="result-scroll">
+                            <p class="table-empty">Compare two schemas for compatibility.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: JSON Schema Migration -->
+            <section id="json-schema-migration" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Schema Migration</h1>
+                    <p>Convert a schema between draft-04, draft-07 and 2020-12 with a change log.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Schema</span>
+                            <div class="panel-actions">
+                                <button id="btn-jsm-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="jsm-input" class="code-editor" spellcheck="false" placeholder="Paste a JSON Schema..."></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Migrated Schema</span>
+                            <div class="panel-actions">
+                                <select id="jsm-from" class="select-input" aria-label="From draft">
+                                    <option value="draft-04">from draft-04</option>
+                                    <option value="draft-07" selected>from draft-07</option>
+                                    <option value="2020-12">from 2020-12</option>
+                                </select>
+                                <select id="jsm-to" class="select-input" aria-label="To draft">
+                                    <option value="draft-04">to draft-04</option>
+                                    <option value="draft-07">to draft-07</option>
+                                    <option value="2020-12" selected>to 2020-12</option>
+                                </select>
+                                <span id="jsm-status" class="status-badge">Awaiting Input</span>
+                                <button id="btn-jsm-migrate" class="btn btn-primary">Migrate</button>
+                            </div>
+                        </div>
+                        <div id="jsm-output" class="result-scroll">
+                            <p class="table-empty">Migrate a schema between drafts.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOL: JSON Reference Resolver -->
+            <section id="json-reference-resolver" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>JSON Reference Resolver</h1>
+                    <p>Resolve $ref links against local documents and a URI registry, then inline them.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Document</span>
+                            <div class="panel-actions">
+                                <button id="btn-jrr-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="jrr-input" class="code-editor" spellcheck="false" placeholder='Paste a document with $ref links...'></textarea>
+                    </div>
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Registry &amp; Base URI</span>
+                            <div class="panel-actions">
+                                <button id="btn-jrr-inline" class="btn btn-secondary">Inline</button>
+                                <button id="btn-jrr-resolve" class="btn btn-primary">Resolve</button>
+                            </div>
+                        </div>
+                        <label class="tool-field">
+                            <span>Base URI (optional)</span>
+                            <input id="jrr-base" class="builder-input" type="text" spellcheck="false" placeholder="https://example.com/schemas/">
+                        </label>
+                        <textarea id="jrr-registry" class="code-editor" spellcheck="false" placeholder='Registry: {"https://example.com/schemas/person.json": {...}}'></textarea>
+                    </div>
+                </div>
+                <div class="tool-layout" style="height: 420px; margin-top: 24px;">
+                    <div class="tool-panel output-panel" style="width: 100%;">
+                        <div class="panel-header">
+                            <span class="panel-title">Resolution Report</span>
+                            <div class="panel-actions">
+                                <span id="jrr-status" class="status-badge">Awaiting Input</span>
+                            </div>
+                        </div>
+                        <div id="jrr-output" class="result-scroll">
+                            <p class="table-empty">Resolve $ref links against a local registry.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -1725,5 +2473,25 @@
     <script src="floatInspector.js"></script>
     <script src="ieee754Visualizer.js"></script>
     <script src="endiannessConverter.js"></script>
+    <script src="jsonCore.js"></script>
+    <script src="jsonPathEngine.js"></script>
+    <script src="jmespathEngine.js"></script>
+    <script src="jsonStructuralDiff.js"></script>
+    <script src="jsonSemanticDiff.js"></script>
+    <script src="jsonCircularRef.js"></script>
+    <script src="jsonDuplicateKeys.js"></script>
+    <script src="jsonDepthAnalyzer.js"></script>
+    <script src="jsonComplexityAnalyzer.js"></script>
+    <script src="jsonTree.js"></script>
+    <script src="jsonGrid.js"></script>
+    <script src="jsonGraph.js"></script>
+    <script src="jsonPathDebugger.js"></script>
+    <script src="jmespathPlayground.js"></script>
+    <script src="jsonPointerExplorer.js"></script>
+    <script src="jsonPatchGenerator.js"></script>
+    <script src="jsonMergePatch.js"></script>
+    <script src="jsonSchemaCompat.js"></script>
+    <script src="jsonSchemaMigration.js"></script>
+    <script src="jsonReferenceResolver.js"></script>
 </body>
 </html>

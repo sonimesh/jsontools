@@ -1,6 +1,6 @@
 # DevTools Pro
 
-A powerful, zero-dependency, browser-based developer toolkit featuring 31 specialized tools for JSON manipulation, schema validation, text and Unicode forensics, format conversion, string generation, currency conversion, SEO/sitemap generation, token inspection/creation, code/dependency checks, time-zone math, and binary/number inspection. The tools run entirely client-side with no npm dependencies or build step; an optional zero-dependency Node server (`server.js`) adds server-side site crawling and sitemap fetching when you host it.
+A powerful, zero-dependency, browser-based developer toolkit featuring 48 specialized tools for JSON manipulation, schema validation and migration, JSONPath/JMESPath querying, RFC 6902/7396 patching, JSON analysis and visualization, text and Unicode forensics, format conversion, string generation, currency conversion, SEO/sitemap generation, token inspection/creation, code/dependency checks, time-zone math, and binary/number inspection. The tools run entirely client-side with no npm dependencies or build step; an optional zero-dependency Node server (`server.js`) adds server-side site crawling and sitemap fetching when you host it.
 
 ---
 
@@ -39,6 +39,23 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 31 specia
 | 29 | **Floating-Point Precision Inspector** | Shows IEEE 754 double behavior: ULP, EPSILON, safe integers, string round-trip and `0.1 + 0.2` |
 | 30 | **IEEE 754 Binary Visualizer** | Breaks 32/64-bit floats into sign, exponent and mantissa from numbers, hex or binary |
 | 31 | **Endianness Converter and Inspector** | Converts 8/16/32/64-bit values between big- and little-endian with unsigned/signed views |
+| 32 | **Structural Diff** | Compares the shape of two documents — types, keys and array lengths only — and lists every structural difference |
+| 33 | **Semantic Diff** | Compares two documents ignoring key order and number formatting (`1` vs `1.0`) |
+| 34 | **Circular Reference Scanner** | Walks `$ref` links to find cyclic chains and unresolvable pointers in JSON Schema/OpenAPI documents |
+| 35 | **Duplicate Key Detector** | Uses a duplicate-preserving parser to show keys `JSON.parse` silently collapses to the last value |
+| 36 | **JSON Depth Analyzer** | Reports max depth, per-level node counts and the nodes sitting at the deepest level |
+| 37 | **JSON Complexity Analyzer** | Scores a document from nodes, objects, arrays, depth and keys, with fan-out statistics |
+| 38 | **JSONPath Debugger** | Evaluates JSONPath with child access, wildcards, recursive descent and `[?(@.field op value)]` filters |
+| 39 | **JMESPath Playground** | Runs JMESPath with projections, filters, pipes, multi-selects and built-in functions |
+| 40 | **JSON Pointer Explorer** | Resolves RFC 6901 pointers, shows the resolved value and jumps into child pointers |
+| 41 | **JSON Patch Generator** | Produces an RFC 6902 patch (add/remove/replace) between a source and a target document |
+| 42 | **JSON Merge Patch** | Applies an RFC 7396 merge patch or computes the patch that turns one document into another |
+| 43 | **JSON Schema Compatibility** | Flags breaking changes between two schemas (required added, type narrowed, bounds tightened) and unknown keywords per draft |
+| 44 | **JSON Schema Migration** | Converts schemas between draft-04, draft-07 and 2020-12 (`id`→`$id`, `definitions`→`$defs`, tuple `items`→`prefixItems`) with a change log |
+| 45 | **JSON Reference Resolver** | Resolves `$ref` links against a local URI registry and inlines them, marking cycles and unresolved targets |
+| 46 | **JSON Tree View** | Renders any document as a collapsible tree with type badges and node counts |
+| 47 | **JSON Grid View** | Renders an array of records as a table, or flattens any document to path/type/value rows |
+| 48 | **JSON Graph View** | Draws a deterministic SVG tidy-tree graph of a document with a node cap for large inputs |
 
 ---
 
@@ -152,6 +169,26 @@ jsontools/
 ├── floatInspector.js   # Tool 29: IEEE 754 double precision inspector
 ├── ieee754Visualizer.js # Tool 30: 32/64-bit float bit visualizer
 ├── endiannessConverter.js # Tool 31: big/little-endian converter
+├── jsonCore.js         # Shared engine: pointers, duplicate keys, diffs, RFC 6902/7396 patches
+├── jsonPathEngine.js   # Dependency-free JSONPath parser/evaluator (filters, wildcards, descent)
+├── jmespathEngine.js   # Dependency-free JMESPath parser/evaluator (projections, pipes, functions)
+├── jsonStructuralDiff.js # Tool 32: shape-only document diff
+├── jsonSemanticDiff.js # Tool 33: value diff ignoring key order/formatting
+├── jsonCircularRef.js  # Tool 34: $ref cycle and broken-pointer scanner
+├── jsonDuplicateKeys.js # Tool 35: duplicate object key detector
+├── jsonDepthAnalyzer.js # Tool 36: nesting depth profiler
+├── jsonComplexityAnalyzer.js # Tool 37: structural complexity scorer
+├── jsonPathDebugger.js # Tool 38: JSONPath evaluator
+├── jmespathPlayground.js # Tool 39: JMESPath evaluator
+├── jsonPointerExplorer.js # Tool 40: RFC 6901 pointer explorer
+├── jsonPatchGenerator.js # Tool 41: RFC 6902 patch generator
+├── jsonMergePatch.js   # Tool 42: RFC 7396 merge patch apply/compute
+├── jsonSchemaCompat.js # Tool 43: schema compatibility checker
+├── jsonSchemaMigration.js # Tool 44: draft-04/07/2020-12 migrator
+├── jsonReferenceResolver.js # Tool 45: $ref resolver and inliner
+├── jsonTree.js         # Tool 46: collapsible tree renderer
+├── jsonGrid.js         # Tool 47: records/paths table renderer
+├── jsonGraph.js        # Tool 48: SVG node graph renderer
 ├── server.js           # Optional crawl/fetch API + static file server (Node 18+)
 ├── package.json        # npm start script, no dependencies
 ├── Dockerfile          # Optional container image for hosting
@@ -312,6 +349,31 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 - **IEEE 754 Visualizer** accepts a number, `0x…` or `0b…`, detects 32- vs 64-bit input, and shows sign/exponent/mantissa with colored bits and a class (normal, subnormal, zero, infinity, NaN).
 - **Endianness Converter** accepts auto/hex/decimal/binary input at 8/16/32/64-bit width and shows BE/LE bytes, hex, unsigned, two's-complement signed and binary forms.
 
+### JSON Analysis
+- **Structural Diff** compares types, keys and array lengths while ignoring scalar values, so it answers "is the same shape there?" rather than "are the values equal?".
+- **Semantic Diff** walks both documents in parallel and reports added, removed, type and value changes; `1` and `1.0`, and re-ordered object keys, are treated as equal.
+- **Circular Reference Scanner** collects every `$ref`, resolves local pointers, and follows `$ref → $ref` chains to report cycles (`#/a → #/b → #/a`) plus unresolvable or external targets. Plain JSON cannot be circular, so cycles are expressed through `$ref`.
+- **Duplicate Key Detector** parses with a duplicate-preserving parser (the standard `JSON.parse` keeps only the last value) and shows the dropped and kept values side by side.
+- **Depth Analyzer** reports max depth, a node count per level and the paths that sit at the deepest level.
+- **Complexity Analyzer** scores `nodes + 3×objects + 2×arrays + 2×depth + keys` and lists fan-out statistics.
+
+### JSON Query & Patch
+- **JSONPath Debugger** supports `$`, `.name`, `['name']`, `[n]`, `[*]`, `..name` and `[?(@.price < 10)]` filters, returning matches with their type and value.
+- **JMESPath Playground** supports paths, `[*]` projections, `[?…]` filters, the `|` pipe, multi-select list/hash, comparison and logical operators, plus `length`, `keys`, `values`, `sort`, `reverse`, `sum`, `min`, `max`, `flatten`, `contains`, `starts_with`, `ends_with`, `type` and `not_null`.
+- **JSON Pointer Explorer** resolves an RFC 6901 pointer, shows the resolved value and its type, and lists child pointers you can click to drill down.
+- **JSON Patch Generator** emits RFC 6902 `add` / `remove` / `replace` operations between a source and a target, with a copy button.
+- **JSON Merge Patch** applies an RFC 7396 patch (deleting keys set to `null`) or computes the minimal merge patch between two documents.
+
+### JSON Schema & Refs
+- **Schema Compatibility** diffs two schemas and classifies each finding as breaking (required added, type narrowed, enum values dropped, bounds tightened, pattern added), warning (e.g. `additionalProperties` now `false`) or info (relaxing changes). It also lists keywords unknown to the selected draft.
+- **Schema Migration** converts between draft-04, draft-07 and 2020-12 in both directions: `id` ↔ `$id`, boolean ↔ numeric `exclusiveMinimum`/`Maximum`, `definitions` ↔ `$defs`, `dependencies` ↔ `dependentRequired`/`dependentSchemas`, and tuple `items` ↔ `prefixItems` + `items`.
+- **Reference Resolver** classifies each `$ref` as local, registry or external, resolves it against an optional URI registry, and can inline all references while marking cycles and unresolved targets.
+
+### JSON Views
+- **Tree View** renders the document as nested `<details>` elements with type badges, entry counts and a total node count.
+- **Grid View** auto-detects an array of records and renders a table of their keys, or flattens any document into path/type/value rows (first 2000 rows shown).
+- **Graph View** lays the document out as a tidy tree in a deterministic SVG (leaf-driven y positions, cubic edge curves) and caps large documents at 250 nodes with a truncation notice.
+
 ---
 
 ## 🧪 Testing
@@ -356,6 +418,23 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | Float Inspector | `0.1` | ULP and `0.30000000000000004` |
 | IEEE 754 | `0x3f800000` | 32-bit normal, value 1 |
 | Endianness | `0x12345678`, 32-bit | BE `12 34 56 78`, LE `78 56 34 12` |
+| Structural Diff | `{"a":{"b":1}}` vs `{"a":{"b":"x"}}` | Type difference at `/a/b` |
+| Semantic Diff | `{"a":1,"b":2}` vs `{"b":2,"a":1}` | Status "Semantically equal" |
+| Circular Reference | `{"a":{"$ref":"#/b"},"b":{"$ref":"#/a"}}` | Cycle chain `#/b → #/a → #/b` |
+| Duplicate Keys | `{"a":1,"a":2}` | One duplicate row, last value kept |
+| Depth Analyzer | `{"a":{"b":{"c":1}}}` | Max depth 3 |
+| Complexity Analyzer | `{"a":1,"b":[1,2,3],"c":{"d":"x"}}` | Score status and metric table |
+| JSONPath Debugger | `$.users[?(@.age > 30)].name` | "1 match" with the name |
+| JMESPath Playground | `users[?age > 30].name` | Array with the matching name |
+| Pointer Explorer | `/a/b/1` | "Resolved number" plus clickable children |
+| Patch Generator | `{"a":1,"b":2}` → `{"a":1,"c":3}` | Two ops: `remove /b`, `add /c` |
+| Merge Patch | base `{"a":1,"b":2}` + `{"b":null,"c":3}` | `{"a":1,"c":3}` |
+| Schema Compatibility | Required key added, type narrowed | Breaking findings with paths |
+| Schema Migration | draft-04 schema → 2020-12 | `$defs`, `dependentRequired`, `prefixItems` |
+| Reference Resolver | Local + registry `$ref` | "2 resolved · 0 unresolved" |
+| JSON Tree | `{"a":1,"b":{"c":[1,2]}}` | 6 nodes, 3 expandable branches |
+| JSON Grid | `[{"id":1,"name":"a"},{"id":2,"name":"b"}]` | Two rows, `id`/`name` columns |
+| JSON Graph | `{"a":1,"b":{"c":2}}` | SVG with 4 nodes |
 | Crawl Server | `node server.js`, then crawl a local site | `/api/crawl` returns JSON URLs; static files served |
 
 ---

@@ -1835,3 +1835,124 @@ input[type="checkbox"]:checked::before {
     border-color: var(--border-color);
     box-shadow: none;
 }
+
+/* ===== JSON TREE VIEW ===== */
+.json-tree-root {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.86rem;
+    line-height: 1.7;
+}
+.json-tree {
+    list-style: none;
+    margin: 0;
+    padding-left: 18px;
+    border-left: 1px dashed var(--border-color);
+}
+.json-tree-root > .json-tree {
+    padding-left: 4px;
+    border-left: none;
+}
+.json-tree li {
+    margin: 2px 0;
+}
+.json-tree-node > summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 4px;
+    border-radius: 6px;
+}
+.json-tree-node > summary::-webkit-details-marker {
+    display: none;
+}
+.json-tree-node > summary::before {
+    content: "▸";
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    transition: transform 0.15s ease;
+}
+.json-tree-node[open] > summary::before {
+    transform: rotate(90deg);
+}
+.json-tree-node > summary:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.json-tree-key {
+    color: var(--text-accent);
+    font-weight: 600;
+}
+.json-tree-value {
+    color: var(--text-main);
+    word-break: break-all;
+}
+.json-tree-count {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 0 7px;
+}
+.json-tree-type {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+.json-tree-type.type-object { color: #60A5FA; border-color: rgba(96, 165, 250, 0.5); }
+.json-tree-type.type-array { color: #A78BFA; border-color: rgba(167, 139, 250, 0.5); }
+.json-tree-type.type-string { color: #34D399; border-color: rgba(52, 211, 153, 0.5); }
+.json-tree-type.type-number { color: #FBBF24; border-color: rgba(251, 191, 36, 0.5); }
+.json-tree-type.type-boolean { color: #F472B6; border-color: rgba(244, 114, 182, 0.5); }
+.json-tree-type.type-null { color: #9CA3AF; border-color: rgba(156, 163, 175, 0.5); }
+
+/* ===== JSON GRID VIEW ===== */
+.grid-wrap {
+    width: 100%;
+    overflow: auto;
+}
+.grid-wrap .data-table {
+    width: 100%;
+}
+
+/* ===== JSON GRAPH VIEW ===== */
+.graph-scroll {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    padding: 8px;
+}
+.graph-svg {
+    display: block;
+    max-width: none;
+}
+.graph-edge {
+    fill: none;
+    stroke: var(--border-color);
+    stroke-width: 1.5;
+}
+.graph-node rect {
+    fill: var(--bg-panel);
+    stroke: var(--border-color);
+    stroke-width: 1.5;
+}
+.graph-node:hover rect {
+    stroke: var(--text-accent);
+}
+.graph-node text.graph-label {
+    fill: var(--text-main);
+    font-size: 12px;
+    font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+    pointer-events: none;
+}
+.graph-type-object rect { stroke: rgba(96, 165, 250, 0.7); }
+.graph-type-array rect { stroke: rgba(167, 139, 250, 0.7); }
+.graph-type-string rect { stroke: rgba(52, 211, 153, 0.7); }
+.graph-type-number rect { stroke: rgba(251, 191, 36, 0.7); }
+.graph-type-boolean rect { stroke: rgba(244, 114, 182, 0.7); }
+.graph-type-null rect { stroke: rgba(156, 163, 175, 0.7); }
