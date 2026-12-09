@@ -1,6 +1,6 @@
 # DevTools Pro
 
-A powerful, zero-dependency, browser-based developer toolkit featuring 48 specialized tools for JSON manipulation, schema validation and migration, JSONPath/JMESPath querying, RFC 6902/7396 patching, JSON analysis and visualization, text and Unicode forensics, format conversion, string generation, currency conversion, SEO/sitemap generation, token inspection/creation, code/dependency checks, time-zone math, and binary/number inspection. The tools run entirely client-side with no npm dependencies or build step; an optional zero-dependency Node server (`server.js`) adds server-side site crawling and sitemap fetching when you host it.
+A powerful, zero-dependency, browser-based developer toolkit featuring 58 specialized tools for JSON manipulation, schema validation and migration, JSONPath/JMESPath querying, RFC 6902/7396 patching, JSON analysis and visualization, HAR analysis and redaction, web-security header/CSP/CORS auditing, hashing and checksums, password and ID generation, text/Unicode/encoding conversion, text and Unicode forensics, format conversion, string generation, currency conversion, SEO/sitemap generation, token inspection/creation, code/dependency checks, time-zone math, and binary/number inspection. The tools run entirely client-side with no npm dependencies or build step; an optional zero-dependency Node server (`server.js`) adds server-side site crawling and sitemap fetching when you host it.
 
 ---
 
@@ -56,6 +56,16 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 48 specia
 | 46 | **JSON Tree View** | Renders any document as a collapsible tree with type badges and node counts |
 | 47 | **JSON Grid View** | Renders an array of records as a table, or flattens any document to path/type/value rows |
 | 48 | **JSON Graph View** | Draws a deterministic SVG tidy-tree graph of a document with a node cap for large inputs |
+| 49 | **HAR Analyzer & Waterfall** | Summarizes a HAR capture (requests, size, errors, slowest) with a request-timing waterfall and optional two-HAR comparison |
+| 50 | **HAR Secret Redactor** | Redacts cookies, authorization/API-key headers and sensitive query params from a HAR before sharing |
+| 51 | **Cookie Analyzer** | Parses Set-Cookie/Cookie lines, audits Secure/HttpOnly/SameSite flags and explains SameSite behavior |
+| 52 | **Security Headers Checker** | Grades CSP, HSTS, frame options, referrer, permissions and cross-origin headers, with optional live fetch |
+| 53 | **CSP Builder & Analyzer** | Builds a recommended Content-Security-Policy, flags unsafe/wildcard sources, and summarizes violation reports |
+| 54 | **CORS Toolkit** | Checks Access-Control-* headers and simulates whether a cross-origin preflight would succeed |
+| 55 | **Hash & Checksum** | Computes MD5, SHA-1, SHA-256/384/512, SHA-3, HMAC and CRC32 for text or files entirely in-browser |
+| 56 | **Password Toolkit** | Generates strong passwords with configurable character sets and estimates entropy, crack time and weaknesses |
+| 57 | **UUID / ULID Generator** | Generates random UUID v4 and time-sortable ULIDs, and validates existing identifiers |
+| 58 | **Encoder / Decoder** | Converts between text and Base64, Base32, URL, HTML entities, Unicode, ASCII, Hex, Binary, Decimal and UTF-16 |
 
 ---
 
@@ -189,6 +199,18 @@ jsontools/
 ├── jsonTree.js         # Tool 46: collapsible tree renderer
 ├── jsonGrid.js         # Tool 47: records/paths table renderer
 ├── jsonGraph.js        # Tool 48: SVG node graph renderer
+├── cryptoHash.js       # Shared pure-JS MD5/SHA/SHA-3/HMAC/CRC32 engine
+├── codecEngine.js      # Shared Base/URL/HTML/Unicode/Hex/Binary/UTF codec engine
+├── harAnalyzer.js      # Tool 49: HAR summary, waterfall and compare
+├── harRedactor.js      # Tool 50: HAR secret redaction
+├── cookieAnalyzer.js   # Tool 51: cookie attribute and SameSite audit
+├── securityHeaders.js  # Tool 52: response security-header grader
+├── cspToolkit.js       # Tool 53: CSP builder, analyzer and violation parser
+├── corsToolkit.js      # Tool 54: CORS header checker / preflight simulator
+├── hashToolkit.js      # Tool 55: hash, HMAC and checksum calculator
+├── passwordToolkit.js  # Tool 56: password generator and strength meter
+├── idGenerator.js      # Tool 57: UUID v4 / ULID generator and validator
+├── codecToolkit.js     # Tool 58: unified encoder/decoder
 ├── server.js           # Optional crawl/fetch API + static file server (Node 18+)
 ├── package.json        # npm start script, no dependencies
 ├── Dockerfile          # Optional container image for hosting

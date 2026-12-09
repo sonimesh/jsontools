@@ -178,6 +178,22 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
                             <span>JWT Creator</span>
                         </button>
+                        <button class="nav-btn" data-tab="cookie-analyzer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            <span>Cookie Analyzer</span>
+                        </button>
+                        <button class="nav-btn" data-tab="security-headers">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="9" y1="12" x2="15" y2="12"></line></svg>
+                            <span>Security Headers</span>
+                        </button>
+                        <button class="nav-btn" data-tab="csp-toolkit">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                            <span>CSP Builder &amp; Analyzer</span>
+                        </button>
+                        <button class="nav-btn" data-tab="cors-toolkit">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"></path></svg>
+                            <span>CORS Toolkit</span>
+                        </button>
                     </div>
                 </div>
 
@@ -367,6 +383,64 @@
                         <button class="nav-btn" data-tab="json-graph">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="12" cy="18" r="3"></circle><path d="M8.5 7.5L11 15"></path><path d="M15.5 7.5L13 15"></path></svg>
                             <span>Graph View</span>
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- CATEGORY: Encoding -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-encoding" data-category="encoding">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        <span>Encoding</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-encoding">
+                        <button class="nav-btn" data-tab="codec-toolkit">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            <span>Encoder / Decoder</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY: Cryptography -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-crypto" data-category="crypto">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <span>Cryptography</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-crypto">
+                        <button class="nav-btn" data-tab="hash-toolkit">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <span>Hash &amp; Checksum</span>
+                        </button>
+                        <button class="nav-btn" data-tab="password-toolkit">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777z"></path></svg>
+                            <span>Password Toolkit</span>
+                        </button>
+                        <button class="nav-btn" data-tab="id-generator">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="9" y1="14" x2="9" y2="16"></line><line x1="15" y1="14" x2="15" y2="16"></line></svg>
+                            <span>UUID / ULID Generator</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY: HAR & Network -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-har" data-category="har">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"></path></svg>
+                        <span>HAR &amp; Network</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-har">
+                        <button class="nav-btn" data-tab="har-analyzer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="7" y2="12"></line><line x1="11" y1="12" x2="15" y2="12"></line><line x1="19" y1="12" x2="21" y2="12"></line><circle cx="9" cy="12" r="2"></circle><circle cx="17" cy="12" r="2"></circle></svg>
+                            <span>HAR Analyzer &amp; Waterfall</span>
+                        </button>
+                        <button class="nav-btn" data-tab="har-redactor">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="9" y1="12" x2="15" y2="12"></line></svg>
+                            <span>HAR Secret Redactor</span>
                         </button>
                     </div>
                 </div>
@@ -2437,6 +2511,397 @@
                 </div>
             </section>
 
+
+            <section id="har-analyzer" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>HAR Analyzer &amp; Waterfall</h1>
+                    <p>Summarize a HAR capture, visualize request timings, and compare two HAR files.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">HAR Input</span>
+                            <div class="panel-actions">
+                                <span id="har-status" class="status-badge">Awaiting HAR</span>
+                                <button id="btn-har-analyze" class="btn btn-primary">Analyze</button>
+                                <button id="btn-har-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="field-label" style="padding:10px 16px 0;">Primary HAR</div>
+                        <textarea id="har-input" class="code-editor" spellcheck="false" placeholder="Paste HAR JSON: {&quot;log&quot;:{&quot;entries&quot;:[...]}}"></textarea>
+                        <div class="field-label" style="padding:10px 16px 0;">Compare HAR (optional)</div>
+                        <textarea id="har-input-b" class="code-editor" spellcheck="false" placeholder="Paste a second HAR to compare totals"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header"><span class="panel-title">Analysis</span></div>
+                        <div id="har-output" class="result-scroll"><p class="table-empty">Paste a HAR (log.entries[]) to analyze.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="har-redactor" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>HAR Secret Redactor</h1>
+                    <p>Strip cookies, authorization headers, and sensitive query values from a HAR before sharing it.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">HAR Input</span>
+                            <div class="panel-actions">
+                                <span id="har-redact-status" class="status-badge">Awaiting HAR</span>
+                                <button id="btn-har-redact" class="btn btn-primary">Redact</button>
+                                <button id="btn-har-redact-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="har-redact-input" class="code-editor" spellcheck="false" placeholder="Paste a HAR file to redact secrets from."></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Redacted HAR</span>
+                            <div class="panel-actions">
+                                <button id="btn-har-redact-copy" class="btn btn-secondary">Copy</button>
+                            </div>
+                        </div>
+                        <textarea id="har-redact-output" class="code-editor" spellcheck="false" readonly placeholder="Redacted HAR appears here…"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cookie-analyzer" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Cookie Analyzer</h1>
+                    <p>Parse Set-Cookie / Cookie lines, audit Secure, HttpOnly and SameSite flags, and understand SameSite behavior.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Cookie Input</span>
+                            <div class="panel-actions">
+                                <span id="cookie-status" class="status-badge">Awaiting cookies</span>
+                                <button id="btn-cookie-analyze" class="btn btn-primary">Analyze</button>
+                                <button id="btn-cookie-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="cookie-input" class="code-editor" spellcheck="false" placeholder="session=abc123; Domain=example.com; Path=/; Secure; HttpOnly; SameSite=Lax&#10;Set-Cookie: token=xyz; Max-Age=3600; SameSite=None"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header"><span class="panel-title">Cookie Report</span></div>
+                        <div id="cookie-output" class="result-scroll"><p class="table-empty">Paste cookies to audit.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="security-headers" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Security Headers Checker</h1>
+                    <p>Grade HTTP response security headers (CSP, HSTS, frame options, referrer, permissions and more).</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Response Headers</span>
+                            <div class="panel-actions">
+                                <span id="headers-status" class="status-badge">Awaiting headers</span>
+                                <button id="btn-headers-fetch" class="btn btn-secondary">Fetch URL</button>
+                                <button id="btn-headers-check" class="btn btn-primary">Check</button>
+                                <button id="btn-headers-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-controls">
+                            <label class="tool-field">
+                                <span>Fetch URL (optional)</span>
+                                <input id="headers-url" class="builder-input" type="url" spellcheck="false" placeholder="https://example.com">
+                            </label>
+                        </div>
+                        <textarea id="headers-input" class="code-editor" spellcheck="false" placeholder="Content-Security-Policy: default-src 'self'&#10;Strict-Transport-Security: max-age=31536000; includeSubDomains&#10;X-Content-Type-Options: nosniff"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header"><span class="panel-title">Grade</span></div>
+                        <div id="headers-output" class="result-scroll"><p class="table-empty">Paste headers to grade.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="csp-toolkit" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>CSP Builder &amp; Analyzer</h1>
+                    <p>Build a recommended Content-Security-Policy, analyze an existing policy, or summarize violation reports.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Content Security Policy</span>
+                            <div class="panel-actions">
+                                <span id="csp-status" class="status-badge">Ready</span>
+                                <button id="btn-csp-run" class="btn btn-primary">Run</button>
+                                <button id="btn-csp-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-controls">
+                            <label class="tool-field">
+                                <span>Mode</span>
+                                <select id="csp-mode" class="select-input">
+                                    <option value="build">Build recommended policy</option>
+                                    <option value="analyze" selected>Analyze a policy</option>
+                                    <option value="violations">Parse violation reports</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div id="csp-build-options" class="csp-build hidden">
+                            <label class="check-item"><input type="checkbox" id="csp-default" checked> default-src 'self'</label>
+                            <label class="check-item"><input type="checkbox" id="csp-script" checked> script-src 'self'</label>
+                            <label class="check-item"><input type="checkbox" id="csp-style" checked> style-src 'self'</label>
+                            <label class="check-item"><input type="checkbox" id="csp-img" checked> img-src 'self' data:</label>
+                            <label class="check-item"><input type="checkbox" id="csp-connect" checked> connect-src 'self'</label>
+                            <label class="check-item"><input type="checkbox" id="csp-font" checked> font-src 'self'</label>
+                            <label class="check-item"><input type="checkbox" id="csp-object" checked> object-src 'none'</label>
+                            <label class="check-item"><input type="checkbox" id="csp-base" checked> base-uri 'self'</label>
+                            <label class="check-item"><input type="checkbox" id="csp-frame" checked> frame-ancestors 'none'</label>
+                            <label class="check-item"><input type="checkbox" id="csp-form" checked> form-action 'self'</label>
+                            <label class="check-item"><input type="checkbox" id="csp-upgrade" checked> upgrade-insecure-requests</label>
+                        </div>
+                        <textarea id="csp-input" class="code-editor" spellcheck="false" placeholder="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header"><span class="panel-title">Result</span></div>
+                        <div id="csp-output" class="result-scroll"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cors-toolkit" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>CORS Toolkit</h1>
+                    <p>Check Access-Control-* response headers and simulate whether a cross-origin preflight would succeed.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">CORS Response</span>
+                            <div class="panel-actions">
+                                <span id="cors-status" class="status-badge">Awaiting headers</span>
+                                <button id="btn-cors-run" class="btn btn-primary">Check</button>
+                                <button id="btn-cors-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-controls">
+                            <label class="tool-field">
+                                <span>Request Origin</span>
+                                <input id="cors-origin" class="builder-input" type="text" spellcheck="false" value="https://example.com">
+                            </label>
+                            <label class="tool-field">
+                                <span>Request Method</span>
+                                <input id="cors-method" class="builder-input" type="text" spellcheck="false" value="GET">
+                            </label>
+                        </div>
+                        <textarea id="cors-input" class="code-editor" spellcheck="false" placeholder="Access-Control-Allow-Origin: https://example.com&#10;Access-Control-Allow-Methods: GET, POST&#10;Access-Control-Allow-Credentials: true"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header"><span class="panel-title">Verdict</span></div>
+                        <div id="cors-output" class="result-scroll"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="hash-toolkit" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Hash &amp; Checksum</h1>
+                    <p>Compute MD5, SHA-1, SHA-256/384/512, SHA-3, HMAC and CRC32 for text or a file — entirely in your browser.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Input</span>
+                            <div class="panel-actions">
+                                <span id="hash-status" class="status-badge">Ready</span>
+                                <button id="btn-hash-run" class="btn btn-primary">Compute</button>
+                                <button id="btn-hash-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-controls">
+                            <label class="tool-field">
+                                <span>Algorithm</span>
+                                <select id="hash-alg" class="select-input">
+                                    <option value="md5">MD5</option>
+                                    <option value="sha1">SHA-1</option>
+                                    <option value="sha256" selected>SHA-256</option>
+                                    <option value="sha384">SHA-384</option>
+                                    <option value="sha512">SHA-512</option>
+                                    <option value="sha3-256">SHA-3 256</option>
+                                    <option value="sha3-384">SHA-3 384</option>
+                                    <option value="sha3-512">SHA-3 512</option>
+                                    <option value="crc32">CRC32</option>
+                                </select>
+                            </label>
+                            <label class="tool-field">
+                                <span>HMAC key (optional)</span>
+                                <input id="hash-key" class="builder-input" type="text" spellcheck="false" placeholder="Secret key">
+                            </label>
+                            <label class="tool-field">
+                                <span>File (optional)</span>
+                                <input id="hash-file" class="builder-input" type="file">
+                            </label>
+                        </div>
+                        <textarea id="hash-input" class="code-editor" spellcheck="false" placeholder="Type or paste text to hash…"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Digest</span>
+                            <div class="panel-actions">
+                                <button id="btn-hash-copy" class="btn btn-secondary">Copy</button>
+                            </div>
+                        </div>
+                        <textarea id="hash-output" class="code-editor" spellcheck="false" readonly placeholder="Digest appears here…"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section id="password-toolkit" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Password Toolkit</h1>
+                    <p>Generate strong random passwords and estimate the strength and crack time of any password.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Generator</span>
+                            <div class="panel-actions">
+                                <span id="pw-status" class="status-badge">Ready</span>
+                                <button id="btn-pw-generate" class="btn btn-primary">Generate</button>
+                                <button id="btn-pw-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-controls">
+                            <label class="tool-field">
+                                <span>Length</span>
+                                <input id="pw-length" class="builder-input" type="number" min="4" max="128" value="16">
+                            </label>
+                            <label class="tool-field">
+                                <span>Count</span>
+                                <input id="pw-count" class="builder-input" type="number" min="1" max="50" value="3">
+                            </label>
+                        </div>
+                        <div class="check-row">
+                            <label class="check-item"><input type="checkbox" id="pw-lower" checked> a-z</label>
+                            <label class="check-item"><input type="checkbox" id="pw-upper" checked> A-Z</label>
+                            <label class="check-item"><input type="checkbox" id="pw-digits" checked> 0-9</label>
+                            <label class="check-item"><input type="checkbox" id="pw-symbols"> Symbols</label>
+                            <label class="check-item"><input type="checkbox" id="pw-exclude-ambiguous"> Exclude ambiguous</label>
+                        </div>
+                        <div id="pw-output" class="result-scroll"></div>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Strength</span>
+                            <div class="panel-actions"><span id="pw-strength-status" class="status-badge"></span></div>
+                        </div>
+                        <div class="pw-strength-body">
+                            <input id="pw-test" class="builder-input" type="text" spellcheck="false" placeholder="Type a password to evaluate">
+                            <div id="pw-strength"><span class="muted">Type a password to evaluate.</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="id-generator" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>UUID / ULID Generator</h1>
+                    <p>Generate random UUID v4 and time-sortable ULID identifiers, and validate existing IDs.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Generator</span>
+                            <div class="panel-actions">
+                                <span id="id-status" class="status-badge">Ready</span>
+                                <button id="btn-id-generate" class="btn btn-primary">Generate</button>
+                                <button id="btn-id-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-controls">
+                            <label class="tool-field">
+                                <span>Type</span>
+                                <select id="id-type" class="select-input">
+                                    <option value="uuid-v4">UUID v4</option>
+                                    <option value="ulid">ULID</option>
+                                </select>
+                            </label>
+                            <label class="tool-field">
+                                <span>Count</span>
+                                <input id="id-count" class="builder-input" type="number" min="1" max="100" value="5">
+                            </label>
+                        </div>
+                        <div id="id-output" class="result-scroll"></div>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Validate</span>
+                            <div class="panel-actions"><span id="id-validate-status" class="status-badge"></span></div>
+                        </div>
+                        <div class="pw-strength-body">
+                            <input id="id-validate" class="builder-input" type="text" spellcheck="false" placeholder="Paste a UUID or ULID to validate">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="codec-toolkit" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Encoder / Decoder</h1>
+                    <p>Convert between text and Base64, Base32, URL, HTML entities, Unicode, ASCII, Hex, Binary, Decimal and UTF-16.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Input</span>
+                            <div class="panel-actions">
+                                <span id="codec-status" class="status-badge">Ready</span>
+                                <button id="btn-codec-run" class="btn btn-primary">Convert</button>
+                                <button id="btn-codec-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-controls">
+                            <label class="tool-field">
+                                <span>Conversion</span>
+                                <select id="codec-mode" class="select-input">
+                                    <option value="base64">Base64</option>
+                                    <option value="base32">Base32</option>
+                                    <option value="url">URL (percent)</option>
+                                    <option value="html">HTML entities</option>
+                                    <option value="unicode">Unicode escapes</option>
+                                    <option value="ascii">ASCII codes</option>
+                                    <option value="hex">Hex (UTF-8 bytes)</option>
+                                    <option value="binary">Binary (UTF-8 bytes)</option>
+                                    <option value="decimal">Decimal bytes</option>
+                                    <option value="utf16">UTF-16 (code units)</option>
+                                    <option value="utf8">UTF-8 inspector</option>
+                                    <option value="numberbase">Number base (dec ↔ hex)</option>
+                                </select>
+                            </label>
+                            <label class="tool-field">
+                                <span>Direction</span>
+                                <select id="codec-direction" class="select-input">
+                                    <option value="encode" selected>Encode</option>
+                                    <option value="decode">Decode</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="field-label" style="padding:8px 16px 0;" id="codec-hint">text → Base64</div>
+                        <textarea id="codec-input" class="code-editor" spellcheck="false" placeholder="Type text to encode or encoded data to decode…"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Output</span>
+                            <div class="panel-actions">
+                                <button id="btn-codec-copy" class="btn btn-secondary">Copy</button>
+                            </div>
+                        </div>
+                        <textarea id="codec-output" class="code-editor" spellcheck="false" readonly placeholder="Result appears here…"></textarea>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -2493,5 +2958,17 @@
     <script src="jsonSchemaCompat.js"></script>
     <script src="jsonSchemaMigration.js"></script>
     <script src="jsonReferenceResolver.js"></script>
+    <script src="cryptoHash.js"></script>
+    <script src="codecEngine.js"></script>
+    <script src="harAnalyzer.js"></script>
+    <script src="harRedactor.js"></script>
+    <script src="cookieAnalyzer.js"></script>
+    <script src="securityHeaders.js"></script>
+    <script src="cspToolkit.js"></script>
+    <script src="corsToolkit.js"></script>
+    <script src="hashToolkit.js"></script>
+    <script src="passwordToolkit.js"></script>
+    <script src="idGenerator.js"></script>
+    <script src="codecToolkit.js"></script>
 </body>
 </html>
