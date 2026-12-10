@@ -4,7 +4,7 @@
 **Branch:** `main`  
 **Committed:** `c323e91` "Add HAR, web-security, hashing and encoding tools (58 total)"  
 **GitHub Pages:** `https://sonimesh.github.io/jsontools/` (built, all files HTTP 200)  
-**Status:** Phase 1 complete; no uncommitted changes; no open test failures.
+**Status:** Phase 1 **and Phase 2** complete — 66 tools across 18 categories; no uncommitted changes; all suites green.
 
 ---
 
@@ -106,9 +106,17 @@ Zero failures across every suite. No uncommitted changes; working tree clean; `o
 
 ---
 
-## 5. Phase 2 plan — "after we start with Phase 2"
+## 5. Phase 2 — delivered
 
-Order: pure-client offline analyzers first, then live-network tools.
+Delivered in three commits:
+
+| Commit | Batch | Tools |
+|---|---|---|
+| `ab3967d` | DNS & Email | DNS Lookup & Propagation, DNS Record Diff, Email Authentication |
+| `f6d3f37` | TLS & Certificates | Certificate Inspector, Certificate Chain, TLS Handshake |
+| `91bfa35` | Protocols & Network | Protocol Frame Inspector, Redirect Chain Visualizer |
+
+Eight tools were added in total, consolidating related requests into shared engines and multi-mode tools (the three protocol parsers live in one Inspector with a protocol selector). The plan below is kept as the delivered specification.
 
 ### 5a. DNS & Email Auth (`data-category="dns"`)
 - `dns-analyzer` — DNS-over-HTTPS via `https://dns.google/resolve?name=...&type=` (CORS-enabled). Record types: A, AAAA, CNAME, MX, TXT, NS, SOA, PTR.
@@ -136,14 +144,20 @@ Order: pure-client offline analyzers first, then live-network tools.
 - `bcrypt` option in Hash & Checksum / Password Toolkit (if requested).
 - Keyboard shortcuts, dark-theme polish for new panels, mobile layout tweaks for wide tables.
 
-### Phase 2 acceptance checklist (to tick off as done)
-- [ ] DNS DoH client + propagation/diff/SPF/DKIM/DMARC tools implemented & unit-tested.
-- [ ] TLS cert/expiry/chain tools implemented (paste-offline + server proxy).
-- [ ] HTTP/2 + HTTP/3 + WebSocket inspector implemented.
-- [ ] Redirect Chain Visualizer implemented (fetch + server fallback).
-- [ ] Bcrypt added (if requested).
-- [ ] Full gate suite re-run green (unit + E2E + audit).
-- [ ] Commit, push, Pages build verified, live files HTTP 200.
+### Phase 2 acceptance checklist
+- [x] DNS DoH client + propagation/diff/SPF/DKIM/DMARC tools implemented & unit-tested (44 engine + 35 E2E).
+- [x] TLS cert/expiry/chain tools implemented (paste-offline + server proxy) (17 engine + 35 E2E; `/api/tls-cert`).
+- [x] HTTP/2 + HTTP/3 + WebSocket inspector implemented (20 engine + 47 E2E).
+- [x] Redirect Chain Visualizer implemented (server `/api/redirect-chain` + paste fallback; 43 server tests).
+- [ ] Bcrypt added (deferred — needs pure-JS Blowfish; add on request).
+- [x] Full gate suite re-run green (unit + E2E + audit + nav).
+- [x] Commit, push, Pages build verified, live files HTTP 200 (commit `91bfa35`).
+
+### Phase 2 test totals
+- Engines: `test-dns` 44, `test-x509` 17, `test-protocol` 20.
+- E2E (jsdom): `test-dns-tools` 35, `test-tls-tools` 35, `test-protocol-tools` 47.
+- Gates: `test-nav` 83, `audit` 76, `check-refs` clean, `test-server` 43.
+- Regression suites: json 158, crypto 386, codec 123, newtools 47, extra 117, builder 30, jwt 26, jwt-creator 21, json-schema 72, sitemap 63, currency 11, project all passed.
 
 ---
 
@@ -159,8 +173,12 @@ node /tmp/opencode/test-newtools.js
 
 # existing suites
 node /tmp/opencode/test-json-tools.js   # 158
-node /tmp/opencode/test-nav.js          # 71 (15 cats / 58 tools)
-node /tmp/opencode/audit.js             # 72 deep audit
+node /tmp/opencode/test-nav.js          # 83 (18 cats / 66 tools)
+node /tmp/opencode/audit.js             # 76 deep audit
+node /tmp/opencode/test-protocol.js     # 20 HTTP/2/3 + WebSocket
+node /tmp/opencode/test-protocol-tools.js # 47 E2E
+node /tmp/opencode/test-dns.js / test-dns-tools.js
+node /tmp/opencode/test-x509.js / test-tls-tools.js
 node /tmp/opencode/check-refs.js        # id/class gate
 node /tmp/opencode/test-project.js      # all passed
 # ... plus builder/jwt/jwt-creator/json-schema/sitemap/extra-tools/server/currency
@@ -170,4 +188,4 @@ Run `node --check *.js` for syntax on all repo JS files.
 
 ---
 
-**Ready to start Phase 2 whenever you confirm the order above.** The first item I'd recommend is **DNS & Email Auth** (fully client-side via DoH, easiest to test offline) followed by **TLS & Certificates** (paste-offline first, server proxy second).
+Phase 2 is complete and live at <https://sonimesh.github.io/jsontools/> (66 tools, 18 categories). The only deferred item is an optional Bcrypt implementation; everything else from the original request that was not already covered by Phase 1 has shipped.
