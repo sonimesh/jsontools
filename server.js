@@ -5,6 +5,7 @@
  * - Serves the static site from this directory.
  * - GET /api/crawl?url=<site>&max=<n>  -> crawls same-origin links server-side (no CORS)
  * - GET /api/fetch?url=<url>           -> fetches a sitemap.xml server-side (no CORS)
+ * - GET /api/tls-cert?host=&port=      -> inspects a live TLS certificate chain
  *
  * Zero dependencies. Requires Node 18+ (global fetch).
  */
@@ -13,6 +14,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const dns = require('dns').promises;
+const tls = require('tls');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 8080;
@@ -250,9 +252,92 @@ function sendJson(res, status, payload) {
     res.writeHead(status, {
         'Content-Type': 'application/json; charset=utf-8',
         'Content-Length': Buffer.byteLength(body),
-        'Cache-Control': 'no-store'
+        'Cache-Control': 'no-store',
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
     });
     res.end(body);
+}
+
+function pemFromDer(der) {
+    const b64 = der.toString('base64').match(/.{1,64}/g).join('\n');
+    return '-----BEGIN CERTIFICATE-----\n' + b64 + '\n-----END CERTIFICATE-----\n';
+}
+
+function handleTlsCert(res, url) {
+    const host = (url.searchParams.get('host') || '').trim();
+    const rawPort = url.searchParams.get('port');
+    const port = rawPort === null ? 443 : Number(rawPort);
+
+    if (!host) { sendJson(res, 400, { error: 'Missing host' }); return; }
+    if (!Number.isInteger(port) || port < 1 || port > 65535) {
+        sendJson(res, 400, { error: 'Invalid port' });
+        return;
+    }
+    if (/[^a-zA-Z0-9.\-:]/.test(host)) {
+        sendJson(res, 400, { error: 'Invalid host' });
+        return;
+    }
+
+    assertPublicUrl('https://' + host + ':' + port).then((target) => {
+        const targetHost = target.hostname;
+        const targetPort = Number(target.port) || 443;
+        let settled = false;
+        let socket;
+
+        function finish(status, payload) {
+            if (settled) return;
+            settled = true;
+            if (socket) socket.destroy();
+            sendJson(res, status, payload);
+        }
+
+        try {
+            socket = tls.connect({
+                host: targetHost,
+                port: targetPort,
+                servername: targetHost,
+                rejectUnauthorized: false,
+                timeout: 8000
+            }, () => {
+                try {
+                    const leaf = socket.getPeerCertificate(true);
+                    if (!leaf || !leaf.raw) throw new Error('No peer certificate');
+                    const certificates = [];
+                    const seen = new Set();
+                    let current = leaf;
+                    while (current && current.raw) {
+                        const key = current.fingerprint256 || current.fingerprint;
+                        if (seen.has(key)) break;
+                        seen.add(key);
+                        certificates.push(pemFromDer(current.raw));
+                        current = current.issuerCertificate;
+                        if (!current || current === leaf) break;
+                    }
+                    finish(200, {
+                        host: targetHost,
+                        port: targetPort,
+                        protocol: socket.getProtocol(),
+                        cipher: socket.getCipher(),
+                        alpnProtocol: socket.alpnProtocol || null,
+                        authorized: socket.authorized,
+                        authorizationError: socket.authorizationError ? String(socket.authorizationError) : null,
+                        servername: socket.servername || targetHost,
+                        certificates: certificates
+                    });
+                } catch (err) {
+                    finish(400, { error: err.message || 'TLS inspection failed' });
+                }
+            });
+            socket.on('timeout', () => finish(400, { error: 'TLS handshake timed out' }));
+            socket.on('error', (err) => finish(400, { error: err.message || 'TLS connection failed' }));
+        } catch (err) {
+            finish(400, { error: err.message || 'TLS connection failed' });
+        }
+    }).catch((err) => {
+        sendJson(res, 400, { error: err.message || 'Host not allowed' });
+    });
 }
 
 async function handleCrawl(res, url) {
@@ -350,13 +435,24 @@ const server = http.createServer((req, res) => {
         return;
     }
 
-    if (url.pathname === '/api/crawl' || url.pathname === '/api/fetch') {
+    if (req.method === 'OPTIONS' && url.pathname.startsWith('/api/')) {
+        res.writeHead(204, {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type'
+        });
+        res.end();
+        return;
+    }
+
+    if (url.pathname === '/api/crawl' || url.pathname === '/api/fetch' || url.pathname === '/api/tls-cert') {
         if (req.method !== 'GET' && req.method !== 'HEAD') {
             sendJson(res, 405, { error: 'Method not allowed' });
             return;
         }
         if (url.pathname === '/api/crawl') handleCrawl(res, url);
-        else handleFetch(res, url);
+        else if (url.pathname === '/api/fetch') handleFetch(res, url);
+        else handleTlsCert(res, url);
         return;
     }
 

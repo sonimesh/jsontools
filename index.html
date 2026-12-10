@@ -468,6 +468,29 @@
                     </div>
                 </div>
 
+                <!-- CATEGORY: TLS & Certificates -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-tls" data-category="tls">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <span>TLS &amp; Certificates</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-tls">
+                        <button class="nav-btn" data-tab="cert-inspector">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="7" y1="9" x2="17" y2="9"></line><line x1="7" y1="13" x2="13" y2="13"></line></svg>
+                            <span>Certificate Inspector</span>
+                        </button>
+                        <button class="nav-btn" data-tab="cert-chain">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.7 5.22"></path><path d="M14 11a5 5 0 0 0-7.07 0L4.8 13.12a5 5 0 0 0 7.07 7.07l1.42-1.42"></path></svg>
+                            <span>Certificate Chain</span>
+                        </button>
+                        <button class="nav-btn" data-tab="tls-handshake">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"></path><path d="M12 16v6"></path><circle cx="12" cy="12" r="3"></circle><path d="M5 5l3 3"></path><path d="M16 16l3 3"></path><path d="M19 5l-3 3"></path><path d="M8 16l-3 3"></path></svg>
+                            <span>TLS Handshake</span>
+                        </button>
+                    </div>
+                </div>
+
             </nav>
             <div class="sidebar-spacer"></div>
             <div class="sidebar-footer">
@@ -3112,6 +3135,96 @@
                 </div>
             </section>
 
+            <section id="cert-inspector" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Certificate Inspector</h1>
+                    <p>Parse PEM / X.509 certificates offline: subject, issuer, validity, SANs, key usage, fingerprints and security issues.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">PEM Certificate(s)</span>
+                            <div class="panel-actions">
+                                <span id="cert-status" class="status-badge">Awaiting input</span>
+                                <button id="btn-cert-inspect" class="btn btn-primary">Inspect</button>
+                                <button id="btn-cert-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="cert-input" class="code-editor" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----&#10;MIID...&#10;-----END CERTIFICATE-----"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header"><span class="panel-title">Certificate</span></div>
+                        <div id="cert-output" class="result-scroll"><p class="table-empty">Paste PEM certificates to inspect.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cert-chain" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Certificate Chain Validator</h1>
+                    <p>Order a pasted certificate chain, verify each signature with WebCrypto, and check CA/validity constraints offline.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Certificate Chain</span>
+                            <div class="panel-actions">
+                                <span id="chain-status" class="status-badge">Awaiting chain</span>
+                                <button id="btn-chain-run" class="btn btn-primary">Validate</button>
+                                <button id="btn-chain-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="chain-input" class="code-editor" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----&#10;...leaf...&#10;-----END CERTIFICATE-----&#10;-----BEGIN CERTIFICATE-----&#10;...issuer...&#10;-----END CERTIFICATE-----"></textarea>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header"><span class="panel-title">Chain</span></div>
+                        <div id="chain-output" class="result-scroll"><p class="table-empty">Paste the full certificate chain.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tls-handshake" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>TLS Handshake Inspector</h1>
+                    <p>Capture a live TLS handshake through the optional Node server, or paste its JSON, then inspect the presented certificate chain.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Handshake</span>
+                            <div class="panel-actions">
+                                <span id="tls-status" class="status-badge">Ready</span>
+                                <button id="btn-tls-fetch" class="btn btn-primary">Fetch via server</button>
+                                <button id="btn-tls-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-controls">
+                            <label class="tool-field">
+                                <span>Host</span>
+                                <input id="tls-host" class="builder-input" type="text" spellcheck="false" placeholder="example.com">
+                            </label>
+                            <label class="tool-field">
+                                <span>Port</span>
+                                <input id="tls-port" class="builder-input" type="text" spellcheck="false" value="443">
+                            </label>
+                            <label class="tool-field">
+                                <span>Server URL (optional)</span>
+                                <input id="tls-server" class="builder-input" type="text" spellcheck="false" placeholder="http://localhost:8080">
+                            </label>
+                        </div>
+                        <div class="tls-paste-wrap">
+                            <span class="field-label">Paste server JSON (fallback)</span>
+                            <textarea id="tls-paste" class="code-editor" spellcheck="false" placeholder='{ "host": "example.com", "port": 443, "protocol": "TLSv1.3", "authorized": true, "certificates": ["-----BEGIN CERTIFICATE-----..."] }'></textarea>
+                            <div class="tls-paste-actions"><button id="btn-tls-analyze" class="btn btn-secondary">Analyze JSON</button></div>
+                        </div>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header"><span class="panel-title">Handshake &amp; Chain</span></div>
+                        <div id="tls-output" class="result-scroll"><p class="table-empty">Capture a TLS handshake to inspect the certificate chain.</p></div>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -3184,5 +3297,10 @@
     <script src="dnsLookup.js"></script>
     <script src="dnsDiff.js"></script>
     <script src="emailAuth.js"></script>
+    <script src="x509Engine.js"></script>
+    <script src="certView.js"></script>
+    <script src="certInspector.js"></script>
+    <script src="certChain.js"></script>
+    <script src="tlsHandshake.js"></script>
 </body>
 </html>

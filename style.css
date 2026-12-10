@@ -2146,3 +2146,36 @@ div.json-tree-node:hover {
 .ea-issues .result-item { font-size: 0.8rem; padding: 6px 10px; }
 .ea-level { font-weight: 700; }
 .ea-ok { font-size: 0.8rem; color: #22c55e; }
+
+/* ===== CERTIFICATES / TLS ===== */
+.cert-card { border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 12px; margin-bottom: 12px; background-color: rgba(255, 255, 255, 0.02); }
+.cert-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.cert-card-title { font-weight: 700; font-size: 0.95rem; overflow-wrap: anywhere; }
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; }
+.cert-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cert-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.cert-value { font-size: 0.82rem; color: var(--text-main); overflow-wrap: anywhere; }
+.cert-mono { font-family: ui-monospace, monospace; font-size: 0.78rem; overflow-wrap: anywhere; }
+.cert-section { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.cert-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.cert-chip { font-family: ui-monospace, monospace; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background-color: rgba(255, 255, 255, 0.06); color: var(--text-main); overflow-wrap: anywhere; }
+.cert-issues { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.cert-issues .result-item { font-size: 0.8rem; padding: 6px 10px; }
+.cert-fp { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.cert-hint { margin-top: 10px; line-height: 1.5; }
+.cert-hint code { font-family: ui-monospace, monospace; background-color: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 4px; }
+.chain-list { display: flex; flex-direction: column; gap: 10px; }
+.chain-node { border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 10px 12px; background-color: rgba(255, 255, 255, 0.02); }
+.chain-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.chain-index { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; background-color: rgba(255, 255, 255, 0.08); }
+.chain-role { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.chain-name { font-weight: 700; font-size: 0.88rem; overflow-wrap: anywhere; }
+.chain-meta { display: grid; grid-template-columns: 84px 1fr; gap: 4px 8px; font-size: 0.8rem; margin-top: 3px; }
+.chain-meta > span:last-child { overflow-wrap: anywhere; }
+.chain-reason { margin-top: 6px; font-size: 0.78rem; color: var(--accent-warning); }
+.tls-summary { border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 12px; margin-bottom: 12px; background-color: rgba(255, 255, 255, 0.02); display: flex; flex-direction: column; gap: 6px; }
+.tls-summary-row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; font-size: 0.82rem; }
+.tls-summary-row > span:last-child { overflow-wrap: anywhere; }
+.tls-paste-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 12px 16px; gap: 6px; }
+.tls-paste-wrap .code-editor { min-height: 120px; }
+.tls-paste-actions { display: flex; justify-content: flex-end; }
