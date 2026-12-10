@@ -1,6 +1,6 @@
 # DevTools Pro
 
-A powerful, zero-dependency, browser-based developer toolkit featuring 58 specialized tools for JSON manipulation, schema validation and migration, JSONPath/JMESPath querying, RFC 6902/7396 patching, JSON analysis and visualization, HAR analysis and redaction, web-security header/CSP/CORS auditing, hashing and checksums, password and ID generation, text/Unicode/encoding conversion, text and Unicode forensics, format conversion, string generation, currency conversion, SEO/sitemap generation, token inspection/creation, code/dependency checks, time-zone math, and binary/number inspection. The tools run entirely client-side with no npm dependencies or build step; an optional zero-dependency Node server (`server.js`) adds server-side site crawling and sitemap fetching when you host it.
+A powerful, zero-dependency, browser-based developer toolkit featuring 66 specialized tools for JSON manipulation, schema validation and migration, JSONPath/JMESPath querying, RFC 6902/7396 patching, JSON analysis and visualization, HAR analysis and redaction, web-security header/CSP/CORS auditing, hashing and checksums, password and ID generation, text/Unicode/encoding conversion, text and Unicode forensics, format conversion, string generation, currency conversion, SEO/sitemap generation, token inspection/creation, code/dependency checks, time-zone math, binary/number inspection, DNS and email authentication, X.509/TLS certificate inspection, HTTP/2, HTTP/3 and WebSocket frame decoding, and redirect-chain tracing. The tools run entirely client-side with no npm dependencies or build step; an optional zero-dependency Node server (`server.js`) adds server-side site crawling, sitemap fetching, TLS handshake capture and redirect tracing when you host it.
 
 ---
 
@@ -66,6 +66,14 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 58 specia
 | 56 | **Password Toolkit** | Generates strong passwords with configurable character sets and estimates entropy, crack time and weaknesses |
 | 57 | **UUID / ULID Generator** | Generates random UUID v4 and time-sortable ULIDs, and validates existing identifiers |
 | 58 | **Encoder / Decoder** | Converts between text and Base64, Base32, URL, HTML entities, Unicode, ASCII, Hex, Binary, Decimal and UTF-16 |
+| 59 | **DNS Lookup & Propagation** | Queries A, AAAA, MX, TXT, NS, CNAME, SOA, CAA and HTTPS records over DNS-over-HTTPS and compares Google vs Cloudflare answers |
+| 60 | **DNS Record Diff** | Compares two DNS record sets, fetched over DoH or pasted as zone lines or DoH JSON, and highlights added/removed/changed records |
+| 61 | **Email Authentication** | Parses SPF, DKIM and DMARC records, checks alignment and policy, and decodes DKIM key size |
+| 62 | **Certificate Inspector** | Parses PEM/DER X.509 certificates and shows subject, issuer, validity, SANs, key usage, fingerprints and issues |
+| 63 | **Certificate Chain Validator** | Orders a leaf-first chain and verifies each signature with Web Crypto, reporting trust gaps and expiry |
+| 64 | **TLS Handshake Inspector** | Captures a live handshake through the optional Node server (or pasted JSON) and inspects the served certificate chain |
+| 65 | **Protocol Frame Inspector** | Decodes hex/base64 HTTP/2, HTTP/3 and WebSocket frame captures with flags, settings, error codes and payload previews |
+| 66 | **Redirect Chain Visualizer** | Follows a URL through every redirect via the server, or pastes a capture, flagging loops, downgrades and cross-origin hops |
 
 ---
 
@@ -124,6 +132,8 @@ The server serves the site and exposes:
 
 - `GET /api/crawl?url=https://example.com&max=100` → `{ start, urls, crawled, failed }`
 - `GET /api/fetch?url=https://example.com/sitemap.xml` → raw XML/text
+- `GET /api/tls-cert?host=example.com&port=443` → `{ host, port, protocol, cipher, authorized, certificates: [pem…] }`
+- `GET /api/redirect-chain?url=https://example.com` → `{ chain: [{ url, status, location, elapsedMs }], finalUrl, redirects }`
 
 The frontend detects these endpoints automatically, so **Crawl** and **Import** work for any site. Deploy it to Render, Railway, Fly.io, a VPS, or any Node host; set `PORT` if needed.
 
@@ -211,7 +221,19 @@ jsontools/
 ├── passwordToolkit.js  # Tool 56: password generator and strength meter
 ├── idGenerator.js      # Tool 57: UUID v4 / ULID generator and validator
 ├── codecToolkit.js     # Tool 58: unified encoder/decoder
-├── server.js           # Optional crawl/fetch API + static file server (Node 18+)
+├── dnsEngine.js        # Shared DoH client, SPF/DKIM/DMARC parsers, record diffing
+├── dnsLookup.js        # Tool 59: DNS lookup and propagation comparison
+├── dnsDiff.js          # Tool 60: DNS record set diff
+├── emailAuth.js        # Tool 61: SPF / DKIM / DMARC analyzer
+├── x509Engine.js       # Shared DER/PEM X.509 parser and chain verifier (Web Crypto)
+├── certView.js         # Shared certificate card renderer
+├── certInspector.js    # Tool 62: certificate inspector
+├── certChain.js        # Tool 63: certificate chain validator
+├── tlsHandshake.js     # Tool 64: live TLS handshake inspector
+├── protocolEngine.js   # Shared HTTP/2, HTTP/3 and WebSocket frame decoders
+├── protocolInspector.js # Tool 65: protocol frame inspector
+├── redirectChain.js    # Tool 66: redirect chain visualizer
+├── server.js           # Optional crawl/fetch/TLS/redirect API + static file server (Node 18+)
 ├── package.json        # npm start script, no dependencies
 ├── Dockerfile          # Optional container image for hosting
 └── README.md           # This file
@@ -458,6 +480,14 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | JSON Grid | `[{"id":1,"name":"a"},{"id":2,"name":"b"}]` | Two rows, `id`/`name` columns |
 | JSON Graph | `{"a":1,"b":{"c":2}}` | SVG with 4 nodes |
 | Crawl Server | `node server.js`, then crawl a local site | `/api/crawl` returns JSON URLs; static files served |
+| DNS Lookup | `example.com`, TXT, Both | SPF records from Google and Cloudflare |
+| DNS Diff | `v=spf1 include:a.test ~all` vs `v=spf1 include:b.test -all` | Changed SPF, mechanism diff |
+| Email Auth | `v=DMARC1; p=reject; rua=…` | Policy reject, alignment checks |
+| Certificate Inspector | Paste a PEM certificate | Subject, SANs, key size, fingerprints |
+| Certificate Chain | Leaf + intermediate + root PEM | Each link verified, "Complete chain" |
+| TLS Handshake | Host `example.com`, server running | TLS 1.3, cipher, certificate chain |
+| Protocol Inspector | HTTP/2 SETTINGS/PING hex capture | Frame list with settings and flags |
+| Redirect Chain | `curl -I -L` capture, or live via server | Hop list, final URL, warnings |
 
 ---
 

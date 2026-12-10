@@ -6,6 +6,7 @@
  * - GET /api/crawl?url=<site>&max=<n>  -> crawls same-origin links server-side (no CORS)
  * - GET /api/fetch?url=<url>           -> fetches a sitemap.xml server-side (no CORS)
  * - GET /api/tls-cert?host=&port=      -> inspects a live TLS certificate chain
+ * - GET /api/redirect-chain?url=       -> follows an HTTP redirect chain server-side
  *
  * Zero dependencies. Requires Node 18+ (global fetch).
  */
@@ -265,6 +266,63 @@ function pemFromDer(der) {
     return '-----BEGIN CERTIFICATE-----\n' + b64 + '\n-----END CERTIFICATE-----\n';
 }
 
+async function handleRedirectChain(res, url) {
+    const target = (url.searchParams.get('url') || '').trim();
+    if (!target) { sendJson(res, 400, { error: 'Missing url' }); return; }
+
+    const chain = [];
+    const seen = new Set();
+    let current = target;
+
+    try {
+        for (let i = 0; i < 12; i++) {
+            const safe = await assertPublicUrl(current);
+            const normalized = safe.href;
+            if (seen.has(normalized)) {
+                chain.push({ url: current, status: 0, statusText: 'Redirect loop', location: null, elapsedMs: 0 });
+                break;
+            }
+            seen.add(normalized);
+
+            const started = Date.now();
+            const response = await fetch(normalized, {
+                method: 'GET',
+                redirect: 'manual',
+                headers: { 'User-Agent': 'DevToolsPro-RedirectCheck/1.0' },
+                signal: AbortSignal.timeout(10000)
+            });
+            const elapsedMs = Date.now() - started;
+            const rawLocation = response.headers.get('location');
+            let location = null;
+            if (rawLocation) {
+                try { location = new URL(rawLocation, response.url || normalized).href; }
+                catch (err) { location = rawLocation; }
+            }
+            chain.push({
+                url: normalized,
+                status: response.status,
+                statusText: response.statusText || '',
+                location: location,
+                elapsedMs: elapsedMs
+            });
+            if (response.body && response.body.cancel) {
+                try { await response.body.cancel(); } catch (err) { /* ignore */ }
+            }
+            if (!location || response.status < 300 || response.status >= 400) break;
+            current = location;
+        }
+        const last = chain[chain.length - 1];
+        const finalUrl = (last && (last.location || last.url)) || target;
+        const redirects = chain.filter((step) => step.status >= 300 && step.status < 400 && step.location).length;
+        sendJson(res, 200, { chain: chain, finalUrl: finalUrl, redirects: redirects });
+    } catch (err) {
+        sendJson(res, chain.length ? 502 : 400, {
+            error: err.message || 'Redirect check failed',
+            chain: chain
+        });
+    }
+}
+
 function handleTlsCert(res, url) {
     const host = (url.searchParams.get('host') || '').trim();
     const rawPort = url.searchParams.get('port');
@@ -445,14 +503,15 @@ const server = http.createServer((req, res) => {
         return;
     }
 
-    if (url.pathname === '/api/crawl' || url.pathname === '/api/fetch' || url.pathname === '/api/tls-cert') {
+    if (url.pathname === '/api/crawl' || url.pathname === '/api/fetch' || url.pathname === '/api/tls-cert' || url.pathname === '/api/redirect-chain') {
         if (req.method !== 'GET' && req.method !== 'HEAD') {
             sendJson(res, 405, { error: 'Method not allowed' });
             return;
         }
         if (url.pathname === '/api/crawl') handleCrawl(res, url);
         else if (url.pathname === '/api/fetch') handleFetch(res, url);
-        else handleTlsCert(res, url);
+        else if (url.pathname === '/api/tls-cert') handleTlsCert(res, url);
+        else handleRedirectChain(res, url);
         return;
     }
 

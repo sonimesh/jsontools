@@ -491,6 +491,25 @@
                     </div>
                 </div>
 
+                <!-- CATEGORY: Protocols & Network -->
+                <div class="nav-category">
+                    <button class="nav-cat-btn" aria-expanded="true" aria-controls="submenu-protocols" data-category="protocols">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M7.2 10.8L16.8 6.2"></path><path d="M7.2 13.2l9.6 4.6"></path></svg>
+                        <span>Protocols &amp; Network</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="nav-submenu" id="submenu-protocols">
+                        <button class="nav-btn" data-tab="protocol-inspector">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M4 12h10"></path><path d="M4 18h13"></path><circle cx="19" cy="12" r="1.4"></circle></svg>
+                            <span>Protocol Frame Inspector</span>
+                        </button>
+                        <button class="nav-btn" data-tab="redirect-chain">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9"></path><path d="M9 3l4 4-4 4"></path><path d="M20 17h-9"></path><path d="M15 13l-4 4 4 4"></path></svg>
+                            <span>Redirect Chain Visualizer</span>
+                        </button>
+                    </div>
+                </div>
+
             </nav>
             <div class="sidebar-spacer"></div>
             <div class="sidebar-footer">
@@ -3225,6 +3244,91 @@
                 </div>
             </section>
 
+            <section id="protocol-inspector" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Protocol Frame Inspector</h1>
+                    <p>Decode captured HTTP/2, HTTP/3 or WebSocket frames from a hex or base64 byte dump. Runs entirely offline.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Frame capture</span>
+                            <div class="panel-actions">
+                                <span id="proto-status" class="status-badge">Ready</span>
+                                <button id="btn-proto-run" class="btn btn-primary">Inspect</button>
+                                <button id="btn-proto-sample" class="btn btn-secondary">Sample</button>
+                                <button id="btn-proto-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-controls">
+                            <label class="tool-field">
+                                <span>Protocol</span>
+                                <select id="proto-mode" class="select-input">
+                                    <option value="http2" selected>HTTP/2 frames</option>
+                                    <option value="http3">HTTP/3 frames</option>
+                                    <option value="websocket">WebSocket frames</option>
+                                </select>
+                            </label>
+                            <label class="tool-field">
+                                <span>Input format</span>
+                                <select id="proto-format" class="select-input">
+                                    <option value="auto" selected>Auto-detect</option>
+                                    <option value="hex">Hex</option>
+                                    <option value="base64">Base64</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="proto-input-wrap">
+                            <textarea id="proto-input" class="code-editor" spellcheck="false" placeholder="Paste hex or base64 frame bytes, e.g. 00 00 12 04 00 00 ..."></textarea>
+                            <div class="proto-hint muted">HTTP/3 input is the frame stream on a QUIC stream (not the encrypted QUIC packet). HEADERS blocks are QPACK/HPACK-compressed and shown as raw bytes.</div>
+                        </div>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header"><span class="panel-title">Decoded frames</span></div>
+                        <div id="proto-output" class="result-scroll"><p class="table-empty">Paste a frame capture and click Inspect.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="redirect-chain" class="tab-pane fade-in">
+                <header class="tool-header">
+                    <h1>Redirect Chain Visualizer</h1>
+                    <p>Follow a URL through every redirect via the optional Node server, or paste a capture. Flags downgrades, loops and cross-origin hops.</p>
+                </header>
+                <div class="tool-layout">
+                    <div class="tool-panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Target</span>
+                            <div class="panel-actions">
+                                <span id="rc-status" class="status-badge">Ready</span>
+                                <button id="btn-rc-follow" class="btn btn-primary">Follow via server</button>
+                                <button id="btn-rc-clear" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                        <div class="tool-controls">
+                            <label class="tool-field">
+                                <span>Start URL</span>
+                                <input id="rc-url" class="builder-input" type="text" spellcheck="false" placeholder="http://example.com/old-page">
+                            </label>
+                            <label class="tool-field">
+                                <span>Server URL (optional)</span>
+                                <input id="rc-server" class="builder-input" type="text" spellcheck="false" placeholder="http://localhost:8080">
+                            </label>
+                        </div>
+                        <div class="proto-input-wrap">
+                            <span class="field-label">Paste a capture (fallback)</span>
+                            <textarea id="rc-paste" class="code-editor" spellcheck="false" placeholder="301 https://a.test/old -> https://a.test/new&#10;302 /relative -> https://b.test/landing&#10;or JSON: [{&quot;url&quot;:&quot;...&quot;,&quot;status&quot;:301,&quot;location&quot;:&quot;...&quot;}]"></textarea>
+                            <div class="proto-hint muted">Browsers cannot read cross-origin redirect locations. Run <code>node server.js</code> and fill the server URL, or paste a <code>curl -I -L</code> style capture.</div>
+                            <div class="rc-paste-actions"><button id="btn-rc-analyze" class="btn btn-secondary">Analyze paste</button></div>
+                        </div>
+                    </div>
+                    <div class="tool-panel output-panel">
+                        <div class="panel-header"><span class="panel-title">Redirect path</span></div>
+                        <div id="rc-output" class="result-scroll"><p class="table-empty">Follow a URL through the server or paste a redirect capture.</p></div>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -3302,5 +3406,8 @@
     <script src="certInspector.js"></script>
     <script src="certChain.js"></script>
     <script src="tlsHandshake.js"></script>
+    <script src="protocolEngine.js"></script>
+    <script src="protocolInspector.js"></script>
+    <script src="redirectChain.js"></script>
 </body>
 </html>
