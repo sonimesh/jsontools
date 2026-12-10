@@ -2110,3 +2110,39 @@ div.json-tree-node:hover {
 .pw-meter-fill.invalid { background-color: #ef4444; }
 .pw-metrics { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; font-size: 0.82rem; color: var(--text-muted); }
 .pw-metrics strong { color: var(--text-main); }
+
+/* ===== DNS & EMAIL ===== */
+.dns-note { padding: 8px 16px; border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
+.dns-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius); margin-bottom: 12px; background-color: rgba(255, 255, 255, 0.02); }
+.dns-group { margin-bottom: 14px; }
+.dns-group-title { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
+.dns-provider { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 4px; }
+.dns-provider-name { font-weight: 700; color: var(--text-accent); }
+.dns-rcode { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background-color: rgba(255, 255, 255, 0.06); }
+.dns-table { display: flex; flex-direction: column; gap: 4px; }
+.dns-row, .dns-diff-line { display: grid; grid-template-columns: 62px minmax(90px, 0.8fr) 56px 2fr; gap: 8px; padding: 6px 8px; border-radius: var(--border-radius); background-color: rgba(255, 255, 255, 0.02); font-size: 0.8rem; align-items: baseline; }
+.dns-diff-line { grid-template-columns: 62px minmax(90px, 0.8fr) 2fr; }
+.dns-type { font-weight: 700; color: var(--text-accent); }
+.dns-ttl { color: var(--text-muted); text-align: right; }
+.dns-rec-name, .dns-data { font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.dns-data { color: var(--text-main); }
+.dns-same { margin-top: 8px; font-size: 0.8rem; color: #22c55e; }
+.dns-diff { margin-top: 8px; display: flex; flex-direction: column; gap: 3px; }
+.dns-diff-line.is-removed { border-left: 3px solid #ef4444; }
+.dns-diff-line.is-added { border-left: 3px solid #22c55e; }
+.dns-diff-list { display: flex; flex-direction: column; gap: 3px; }
+.dns-diff-empty { font-size: 0.8rem; color: var(--text-muted); }
+.ea-records { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+.ea-field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 0; min-height: 90px; }
+.ea-field > span { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.ea-field textarea { min-height: 70px; }
+.ea-card { border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 12px; margin-bottom: 12px; }
+.ea-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.ea-card-title { font-weight: 700; font-size: 0.95rem; }
+.ea-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; overflow-wrap: anywhere; }
+.ea-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.ea-chip { font-family: ui-monospace, monospace; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background-color: rgba(255, 255, 255, 0.06); }
+.ea-issues { display: flex; flex-direction: column; gap: 4px; }
+.ea-issues .result-item { font-size: 0.8rem; padding: 6px 10px; }
+.ea-level { font-weight: 700; }
+.ea-ok { font-size: 0.8rem; color: #22c55e; }

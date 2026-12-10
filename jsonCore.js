@@ -278,7 +278,9 @@ const JSONCore = (() => {
             if (!(key in target)) patch[key] = source[key];
             else {
                 const sub = generateMergePatch(target[key], source[key]);
-                if (!(getType(sub) === 'object' && Object.keys(sub).length === 0)) patch[key] = sub;
+                const noop = getType(sub) === 'object' && Object.keys(sub).length === 0 &&
+                    semanticEqual(target[key], source[key]);
+                if (!noop) patch[key] = sub;
             }
         });
         Object.keys(target).forEach((key) => {
