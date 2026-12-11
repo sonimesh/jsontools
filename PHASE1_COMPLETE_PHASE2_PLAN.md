@@ -156,7 +156,7 @@ Eight tools were added in total, consolidating related requests into shared engi
 ### Phase 2 test totals
 - Engines: `test-dns` 44, `test-x509` 17, `test-protocol` 20.
 - E2E (jsdom): `test-dns-tools` 35, `test-tls-tools` 35, `test-protocol-tools` 49.
-- Gates: `test-nav` 83, `audit` 76, `check-refs` clean, `test-server` 43.
+- Gates: `test-nav` 89, `audit` 76, `check-refs` clean, `test-server` 43, `test-vercel-api` 9.
 - Regression suites: json 158, crypto 386, codec 123, newtools 47, extra 117, builder 30, jwt 26, jwt-creator 21, json-schema 72, sitemap 63, currency 11, project all passed.
 
 ---
@@ -173,7 +173,7 @@ node /tmp/opencode/test-newtools.js
 
 # existing suites
 node /tmp/opencode/test-json-tools.js   # 158
-node /tmp/opencode/test-nav.js          # 83 (18 cats / 66 tools)
+node /tmp/opencode/test-nav.js          # 89 (18 cats / 66 tools)
 node /tmp/opencode/audit.js             # 76 deep audit
 node /tmp/opencode/test-protocol.js     # 20 HTTP/2/3 + WebSocket
 node /tmp/opencode/test-protocol-tools.js # 49 E2E

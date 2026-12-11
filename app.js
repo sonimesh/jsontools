@@ -3,27 +3,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const navButtons = document.querySelectorAll('.nav-btn[data-tab]');
     const tabPanes = document.querySelectorAll('.tab-pane');
 
+    function showTool(tabId) {
+        let match = null;
+        navButtons.forEach((b) => {
+            if (b.getAttribute('data-tab') === tabId) match = b;
+        });
+        if (!match) return false;
+
+        navButtons.forEach(b => {
+            b.classList.remove('active');
+            b.removeAttribute('aria-current');
+        });
+        tabPanes.forEach(t => t.classList.remove('active'));
+
+        match.classList.add('active');
+        match.setAttribute('aria-current', 'page');
+        const targetPane = document.getElementById(tabId);
+        if (targetPane) targetPane.classList.add('active');
+        return true;
+    }
+
     navButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-            // Remove active state from all tool buttons
-            navButtons.forEach(b => {
-                b.classList.remove('active');
-                b.removeAttribute('aria-current');
-            });
-            tabPanes.forEach(t => t.classList.remove('active'));
-
-            // Add active class to clicked button
-            btn.classList.add('active');
-            btn.setAttribute('aria-current', 'page');
-
-            // Show corresponding tab pane
-            const targetId = btn.getAttribute('data-tab');
-            const targetPane = document.getElementById(targetId);
-            if (targetPane) {
-                targetPane.classList.add('active');
-            }
+            showTool(btn.getAttribute('data-tab'));
         });
     });
+
+    // Deep links: ?tool=<id> or #<id>
+    const params = new URLSearchParams(window.location.search);
+    const deepLink = params.get('tool') || (window.location.hash ? window.location.hash.slice(1) : '');
+    if (deepLink) showTool(deepLink);
 
     // ===== Category submenus (expand/collapse, persisted) =====
     document.querySelectorAll('.nav-cat-btn').forEach(catBtn => {

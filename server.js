@@ -352,10 +352,11 @@ function handleTlsCert(res, url) {
         }
 
         try {
+            const isIpLiteral = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(targetHost) || targetHost.includes(':');
             socket = tls.connect({
                 host: targetHost,
                 port: targetPort,
-                servername: targetHost,
+                servername: isIpLiteral ? undefined : targetHost,
                 rejectUnauthorized: false,
                 timeout: 8000
             }, () => {
@@ -545,5 +546,11 @@ module.exports = {
     fetchText,
     extractLinks,
     isPrivateAddress,
-    assertPublicUrl
+    assertPublicUrl,
+    sendJson,
+    pemFromDer,
+    handleCrawl,
+    handleFetch,
+    handleTlsCert,
+    handleRedirectChain
 };

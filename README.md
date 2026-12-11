@@ -137,6 +137,15 @@ The server serves the site and exposes:
 
 The frontend detects these endpoints automatically, so **Crawl** and **Import** work for any site. Deploy it to Render, Railway, Fly.io, a VPS, or any Node host; set `PORT` if needed.
 
+### Vercel (static site + serverless API)
+Import the repository at <https://vercel.com/new> (or run `npx vercel`) with **no build command and no dependencies**. Vercel serves the static files and turns `api/*.js` into serverless functions, so the same endpoints work:
+
+- `/api/crawl`, `/api/fetch`, `/api/tls-cert`, `/api/redirect-chain`
+
+The functions run on the Node.js runtime with `maxDuration: 30` (see `vercel.json`); outbound TLS and HTTP are allowed, so the TLS and Redirect tools work on the Vercel URL. Set `ALLOW_PRIVATE=1` only if you intentionally want to allow private/internal hosts (not recommended on a public deployment).
+
+---
+
 ### Docker
 
 ```bash
