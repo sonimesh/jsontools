@@ -146,6 +146,22 @@ The functions run on the Node.js runtime with `maxDuration: 30` (see `vercel.jso
 
 ---
 
+### Auto-deploy from this repo to a different Vercel account
+
+If Vercel is connected to a different GitHub account than this repository (for example, you forked it), the included workflow **`.github/workflows/deploy-vercel.yml`** deploys every push to `main` to your Vercel project — no fork syncing required.
+
+1. Create a token: Vercel → **Account Settings → Tokens → Create**, scoped to the team that owns the project.
+2. Collect the IDs: project **Settings → General → Project ID**, and **Team Settings → General → Team ID** (or run `vercel link` and read `.vercel/project.json`).
+3. In GitHub: **Settings → Secrets and variables → Actions → New repository secret** and add:
+   - `VERCEL_TOKEN`
+   - `VERCEL_ORG_ID`
+   - `VERCEL_PROJECT_ID`
+4. Push to `main` (or run the workflow manually under **Actions**). The deployment URL is printed in the run summary.
+
+The token lives only in repository secrets. Vercel Hobby is free for personal/non-commercial projects; commercial use requires Vercel Pro.
+
+---
+
 ### Docker
 
 ```bash
@@ -243,6 +259,11 @@ jsontools/
 ├── protocolInspector.js # Tool 65: protocol frame inspector
 ├── redirectChain.js    # Tool 66: redirect chain visualizer
 ├── server.js           # Optional crawl/fetch/TLS/redirect API + static file server (Node 18+)
+├── lib/api.js          # Shared CORS/OPTIONS wrapper for serverless functions
+├── api/                # Vercel serverless endpoints (crawl, fetch, tls-cert, redirect-chain)
+├── vercel.json         # Vercel function configuration (maxDuration)
+├── diagnostics.html    # Deployment self-check page
+├── .github/workflows/deploy-vercel.yml # Optional cross-account Vercel deploy
 ├── package.json        # npm start script, no dependencies
 ├── Dockerfile          # Optional container image for hosting
 └── README.md           # This file
