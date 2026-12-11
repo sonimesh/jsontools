@@ -147,7 +147,7 @@ Eight tools were added in total, consolidating related requests into shared engi
 ### Phase 2 acceptance checklist
 - [x] DNS DoH client + propagation/diff/SPF/DKIM/DMARC tools implemented & unit-tested (44 engine + 35 E2E).
 - [x] TLS cert/expiry/chain tools implemented (paste-offline + server proxy) (17 engine + 35 E2E; `/api/tls-cert`).
-- [x] HTTP/2 + HTTP/3 + WebSocket inspector implemented (20 engine + 47 E2E).
+- [x] HTTP/2 + HTTP/3 + WebSocket inspector implemented (20 engine + 49 E2E).
 - [x] Redirect Chain Visualizer implemented (server `/api/redirect-chain` + paste fallback; 43 server tests).
 - [ ] Bcrypt added (deferred — needs pure-JS Blowfish; add on request).
 - [x] Full gate suite re-run green (unit + E2E + audit + nav).
@@ -155,7 +155,7 @@ Eight tools were added in total, consolidating related requests into shared engi
 
 ### Phase 2 test totals
 - Engines: `test-dns` 44, `test-x509` 17, `test-protocol` 20.
-- E2E (jsdom): `test-dns-tools` 35, `test-tls-tools` 35, `test-protocol-tools` 47.
+- E2E (jsdom): `test-dns-tools` 35, `test-tls-tools` 35, `test-protocol-tools` 49.
 - Gates: `test-nav` 83, `audit` 76, `check-refs` clean, `test-server` 43.
 - Regression suites: json 158, crypto 386, codec 123, newtools 47, extra 117, builder 30, jwt 26, jwt-creator 21, json-schema 72, sitemap 63, currency 11, project all passed.
 
@@ -176,7 +176,7 @@ node /tmp/opencode/test-json-tools.js   # 158
 node /tmp/opencode/test-nav.js          # 83 (18 cats / 66 tools)
 node /tmp/opencode/audit.js             # 76 deep audit
 node /tmp/opencode/test-protocol.js     # 20 HTTP/2/3 + WebSocket
-node /tmp/opencode/test-protocol-tools.js # 47 E2E
+node /tmp/opencode/test-protocol-tools.js # 49 E2E
 node /tmp/opencode/test-dns.js / test-dns-tools.js
 node /tmp/opencode/test-x509.js / test-tls-tools.js
 node /tmp/opencode/check-refs.js        # id/class gate

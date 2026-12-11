@@ -156,25 +156,26 @@ document.addEventListener('DOMContentLoaded', () => {
     async function follow() {
         const target = String(urlEl.value || '').trim();
         if (!isHttp(target)) { setStatus('Enter an http(s) URL', 'invalid'); return; }
-        const base = String((serverEl && serverEl.value) || '').trim().replace(/\/+$/, '');
-        if (!base) {
-            setStatus('Set the server URL first', 'invalid');
-            output.innerHTML = '<div class="result-item is-warn">Browsers cannot read cross-origin redirect responses. Start server.js (node server.js) and enter its base URL, or paste a capture below.</div>';
-            return;
-        }
+        let base = String((serverEl && serverEl.value) || '').trim().replace(/\/+$/, '');
+        if (base && !isHttp(base)) { setStatus('Server URL must be http(s)', 'invalid'); return; }
         if (typeof fetch !== 'function') { setStatus('fetch() is unavailable', 'invalid'); return; }
         if (followBtn) followBtn.disabled = true;
         setStatus('Following redirects…');
         try {
             const res = await fetch(base + '/api/redirect-chain?url=' + encodeURIComponent(target));
-            const data = await res.json();
+            let data;
+            try { data = await res.json(); }
+            catch (parseErr) {
+                throw new Error('Redirect API not found (HTTP ' + res.status + '). Serve this page with node server.js, or set a running Server URL.');
+            }
             if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
             const chain = Array.isArray(data.chain) ? data.chain.map(normalizeItem) : [];
             if (!chain.length) throw new Error('Server returned an empty chain');
             render(chain, 'live · ' + target);
         } catch (e) {
             setStatus('Follow failed', 'invalid');
-            output.innerHTML = '<div class="result-item is-error">' + esc(e.message) + '</div>';
+            output.innerHTML = '<div class="result-item is-error">' + esc(e.message) + '</div>' +
+                '<div class="cert-hint muted">Live following needs the zero-dependency Node server: run <code>node server.js</code> and open the page it serves (same-origin works with an empty Server URL), or paste a capture below.</div>';
         } finally {
             if (followBtn) followBtn.disabled = false;
         }
