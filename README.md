@@ -491,6 +491,15 @@ Since this is a pure client-side app, testing is done manually in the browser:
 
 ---
 
+## 🩺 Deployment Diagnostics
+
+Open **`diagnostics.html`** next to the app (for example `https://sonimesh.github.io/jsontools/diagnostics.html` or `http://localhost:8000/diagnostics.html`). It checks the served tool count, every Phase 2 script, Web Crypto, DNS-over-HTTPS reachability and the `/api` backend, then offers a copyable report.
+
+- **TLS Handshake**, **live Redirect-follow** and any `/api/*` feature need the bundled server (`node server.js`); they cannot run on GitHub Pages.
+- **DNS Lookup**, **Email Auth**, **Certificate Inspector**, **Certificate Chain** and **Protocol Inspector** work fully client-side (DNS needs network access to a public DoH resolver).
+
+---
+
 ## 📋 Browser Compatibility
 
 | Browser | Status |

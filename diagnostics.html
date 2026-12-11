@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevTools Pro - Diagnostics</title>
+<style>
+  :root { color-scheme: dark; --bg:#0f172a; --panel:#1e293b; --line:#334155; --text:#e2e8f0; --muted:#94a3b8; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b; --blue:#38bdf8; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:20px; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  h1 { font-size:1.35rem; margin:0 0 4px; }
+  p.sub { margin:0 0 18px; color:var(--muted); font-size:.85rem; line-height:1.5; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  button { font:inherit; font-size:.82rem; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#243047; color:var(--text); cursor:pointer; }
+  button.primary { background:#2563eb; border-color:#2563eb; }
+  .summary { border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:14px; background:var(--panel); font-size:.85rem; }
+  .grid { display:flex; flex-direction:column; gap:8px; }
+  .row { display:grid; grid-template-columns: 26px 1fr auto; gap:10px; align-items:start; border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--panel); }
+  .icon { font-weight:800; font-size:.9rem; line-height:1.3; }
+  .icon.ok { color:var(--ok); } .icon.bad { color:var(--bad); } .icon.warn { color:var(--warn); } .icon.run { color:var(--blue); }
+  .name { font-size:.86rem; font-weight:600; }
+  .detail { font-size:.76rem; color:var(--muted); margin-top:3px; overflow-wrap:anywhere; font-family:ui-monospace,monospace; }
+  .badge { font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
+  .badge.ok { color:var(--ok); border-color:rgba(34,197,94,.4); }
+  .badge.bad { color:var(--bad); border-color:rgba(239,68,68,.4); }
+  .badge.warn { color:var(--warn); border-color:rgba(245,158,11,.4); }
+  textarea { width:100%; min-height:180px; margin-top:14px; padding:12px; border-radius:10px; border:1px solid var(--line); background:#0b1220; color:var(--text); font-family:ui-monospace,monospace; font-size:.75rem; }
+  .hint { margin-top:14px; font-size:.8rem; color:var(--muted); line-height:1.6; }
+  .hint code { background:#243047; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<h1>DevTools Pro diagnostics</h1>
+<p class="sub">Runs read-only checks in your browser. Tap <strong>Copy report</strong> and share the result. No account or data leaves the page except the DNS test query.</p>
+<div class="bar">
+  <button id="rerun" class="primary">Run checks again</button>
+  <button id="copy">Copy report</button>
+  <button id="openapp">Open DevTools Pro</button>
+</div>
+<div class="summary" id="summary">Running…</div>
+<div class="grid" id="checks"></div>
+<textarea id="report" readonly aria-label="Diagnostics report"></textarea>
+<div class="hint">
+  <strong>What each failure means:</strong><br>
+  <code>HTTP 404</code> on a script or the tool count &lt; 66 → the deployed files are stale or missing; hard-refresh or redeploy.<br>
+  <code>DNS failed</code> → your network blocks dns.google / cloudflare-dns.com.<br>
+  <code>API returned 404</code> → expected on GitHub Pages; TLS/Redirect live features need <code>node server.js</code>.<br>
+  <code>Web Crypto missing</code> → the page is not a secure context (use https:// or localhost).
+</div>
+<script>
+(function () {
+  'use strict';
+  var SCRIPT_FILES = ['dnsEngine.js','dnsLookup.js','dnsDiff.js','emailAuth.js','x509Engine.js','certView.js','certInspector.js','certChain.js','tlsHandshake.js','protocolEngine.js','protocolInspector.js','redirectChain.js'];
+  var rows = [];
+  var checksEl = document.getElementById('checks');
+  var summaryEl = document.getElementById('summary');
+  var reportEl = document.getElementById('report');
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c]; }); }
+  function add(id, name, status, detail) {
+    rows.push({ id: id, name: name, status: status, detail: String(detail == null ? '' : detail) });
+    render();
+  }
+  function render() {
+    checksEl.innerHTML = rows.map(function (r) {
+      var icon = r.status === 'ok' ? '✓' : (r.status === 'bad' ? '✕' : (r.status === 'warn' ? '!' : '…'));
+      return '<div class="row"><span class="icon ' + r.status + '">' + icon + '</span>' +
+        '<div><div class="name">' + esc(r.name) + '</div><div class="detail">' + esc(r.detail) + '</div></div>' +
+        '<span class="badge ' + r.status + '">' + r.status + '</span></div>';
+    }).join('');
+    var ok = rows.filter(function (r) { return r.status === 'ok'; }).length;
+    var bad = rows.filter(function (r) { return r.status === 'bad'; }).length;
+    var warn = rows.filter(function (r) { return r.status === 'warn'; }).length;
+    summaryEl.innerHTML = '<strong>' + ok + ' passed</strong> · ' + warn + ' warning(s) · ' + bad + ' failed';
+    summaryEl.style.borderColor = bad ? 'rgba(239,68,68,.5)' : 'rgba(34,197,94,.4)';
+    reportEl.value = buildReport();
+  }
+  function buildReport() {
+    var head = [
+      'DevTools Pro diagnostics',
+      'URL: ' + location.href,
+      'Time: ' + new Date().toISOString(),
+      'UA: ' + navigator.userAgent,
+      ''
+    ];
+    return head.concat(rows.map(function (r) { return '[' + r.status.toUpperCase() + '] ' + r.name + ' :: ' + r.detail; })).join('\n');
+  }
+  function fetchStatus(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      return res.text().then(function (text) {
+        return { status: res.status, type: res.headers.get('content-type') || '', bytes: text.length, text: text };
+      });
+    });
+  }
+  function fileUrl(path) { return new URL(path + '?diag=' + Date.now(), location.href).href; }
+
+  async function run() {
+    rows = [];
+    render();
+    add('context', 'Page context', 'ok', 'protocol=' + location.protocol + ' · secure=' + (window.isSecureContext ? 'yes' : 'no') + ' · online=' + (navigator.onLine ? 'yes' : 'no'));
+    add('crypto', 'Web Crypto (crypto.subtle)', (window.crypto && window.crypto.subtle) ? 'ok' : 'bad', (window.crypto && window.crypto.subtle) ? 'available' : 'missing (need https:// or localhost)');
+
+    // Tool count in the served index
+    try {
+      var idx = await fetchStatus(fileUrl('index.html'));
+      var count = (idx.text.match(/data-tab="/g) || []).length;
+      var hasNew = /protocol-inspector/.test(idx.text) && /redirect-chain/.test(idx.text);
+      add('tools', 'Served index.html tools', (idx.status === 200 && count >= 66 && hasNew) ? 'ok' : 'bad',
+        'HTTP ' + idx.status + ' · ' + count + ' nav buttons · phase-2 nav ' + (hasNew ? 'present' : 'MISSING'));
+    } catch (e) {
+      add('tools', 'Served index.html tools', 'bad', 'fetch failed: ' + e.message);
+    }
+
+    // Script availability
+    var missing = [];
+    var statuses = [];
+    for (var i = 0; i < SCRIPT_FILES.length; i++) {
+      var f = SCRIPT_FILES[i];
+      try {
+        var r = await fetchStatus(fileUrl(f));
+        statuses.push(f + '=' + r.status);
+        if (r.status !== 200 || r.bytes < 100) missing.push(f + ' (HTTP ' + r.status + ', ' + r.bytes + 'B)');
+      } catch (e) {
+        missing.push(f + ' (' + e.message + ')');
+      }
+    }
+    add('scripts', 'Phase 2 script files', missing.length ? 'bad' : 'ok', missing.length ? 'Missing: ' + missing.join(', ') : statuses.join(' · '));
+
+    // Engine globals loaded by the main page? (diagnostics page does not load them)
+    add('engines', 'Engine globals on this page', 'warn', 'Not loaded here by design — open the main app to use tools');
+
+    // DNS over HTTPS
+    try {
+      var dns = await fetch('https://dns.google/resolve?name=example.com&type=A', { cache: 'no-store' });
+      var dnsJson = await dns.json();
+      add('dns', 'DNS-over-HTTPS (Google)', (dns.ok && dnsJson && dnsJson.Status === 0) ? 'ok' : 'bad',
+        'HTTP ' + dns.status + ' · Status=' + (dnsJson ? dnsJson.Status : 'n/a') + ' · answers=' + (dnsJson && dnsJson.Answer ? dnsJson.Answer.length : 0));
+    } catch (e) {
+      add('dns', 'DNS-over-HTTPS (Google)', 'bad', 'network/CORS error: ' + e.message);
+    }
+
+    // Same-origin backend API
+    try {
+      var api = await fetchStatus(new URL('api/tls-cert?host=example.com&port=443', location.href).href);
+      var isJson = /json/.test(api.type);
+      add('api', 'Same-origin /api backend', isJson && api.status === 200 ? 'ok' : 'warn',
+        'HTTP ' + api.status + ' · ' + (api.type || 'no content-type') + (isJson ? '' : ' (static host: run node server.js for TLS/redirect)'));
+    } catch (e) {
+      add('api', 'Same-origin /api backend', 'warn', 'not reachable: ' + e.message);
+    }
+
+    // Cache busting check vs cache
+    add('cache', 'Service worker interference', ('serviceWorker' in navigator && navigator.serviceWorker.controller) ? 'warn' : 'ok',
+      ('serviceWorker' in navigator && navigator.serviceWorker.controller) ? 'a service worker is controlling this page (can cache stale files)' : 'no controlling service worker');
+  }
+
+  document.getElementById('rerun').addEventListener('click', function () { run().catch(function (e) { add('fatal', 'Diagnostics crashed', 'bad', e.message); }); });
+  document.getElementById('copy').addEventListener('click', function () {
+    reportEl.value = buildReport();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(reportEl.value).then(function () { summaryEl.innerHTML = '<strong>Report copied.</strong> Paste it into the chat.'; },
+        function () { reportEl.select(); document.execCommand('copy'); });
+    } else {
+      reportEl.select();
+      document.execCommand('copy');
+    }
+  });
+  document.getElementById('openapp').addEventListener('click', function () {
+    location.href = new URL('index.html', location.href).href;
+  });
+
+  run().catch(function (e) { add('fatal', 'Diagnostics crashed', 'bad', e.message); });
+})();
+</script>
+</body>
+</html>
