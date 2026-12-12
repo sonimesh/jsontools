@@ -20,6 +20,14 @@ document.addEventListener('DOMContentLoaded', () => {
         match.setAttribute('aria-current', 'page');
         const targetPane = document.getElementById(tabId);
         if (targetPane) targetPane.classList.add('active');
+
+        // Reset shared scroll containers so a shorter tool never opens at a
+        // stale scroll offset (which looks like a blank page on mobile).
+        const main = document.querySelector('.main-content');
+        if (main) main.scrollTop = 0;
+        [document.scrollingElement, document.documentElement, document.body].forEach((el) => {
+            if (el) el.scrollTop = 0;
+        });
         return true;
     }
 
