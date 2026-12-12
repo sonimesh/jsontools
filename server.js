@@ -24,6 +24,7 @@ const MAX_PAGES_LIMIT = 500;
 const MAX_LINKS = 5000;
 const MAX_BODY_BYTES = 2 * 1024 * 1024;
 const REQUEST_TIMEOUT_MS = 12000;
+const CRAWL_BUDGET_MS = Math.max(1000, Number(process.env.CRAWL_BUDGET_MS) || 45000);
 const MAX_REDIRECTS = 5;
 const CONCURRENCY = 4;
 
@@ -212,8 +213,14 @@ async function crawlSite(startUrl, maxPages) {
     const urls = [start.href];
     let crawled = 0;
     let failed = 0;
+    let timedOut = false;
+    const deadline = Date.now() + CRAWL_BUDGET_MS;
 
     while (queue.length > 0 && crawled < maxPages) {
+        if (Date.now() > deadline) {
+            timedOut = true;
+            break;
+        }
         const batch = queue.splice(0, CONCURRENCY);
         const results = await Promise.all(batch.map(async (pageUrl) => {
             try {
@@ -245,7 +252,7 @@ async function crawlSite(startUrl, maxPages) {
         }
     }
 
-    return { start: start.href, urls, crawled, failed };
+    return { start: start.href, urls, crawled, failed, timedOut };
 }
 
 function sendJson(res, status, payload) {

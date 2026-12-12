@@ -62,7 +62,7 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 66 specia
 | 52 | **Security Headers Checker** | Grades CSP, HSTS, frame options, referrer, permissions and cross-origin headers, with optional live fetch |
 | 53 | **CSP Builder & Analyzer** | Builds a recommended Content-Security-Policy, flags unsafe/wildcard sources, and summarizes violation reports |
 | 54 | **CORS Toolkit** | Checks Access-Control-* headers and simulates whether a cross-origin preflight would succeed |
-| 55 | **Hash & Checksum** | Computes MD5, SHA-1, SHA-256/384/512, SHA-3, HMAC and CRC32 for text or files entirely in-browser |
+| 55 | **Hash & Checksum** | Computes MD5, SHA-1, SHA-256/384/512, SHA-3, Bcrypt (hash/verify), HMAC and CRC32 for text or files entirely in-browser |
 | 56 | **Password Toolkit** | Generates strong passwords with configurable character sets and estimates entropy, crack time and weaknesses |
 | 57 | **UUID / ULID Generator** | Generates random UUID v4 and time-sortable ULIDs, and validates existing identifiers |
 | 58 | **Encoder / Decoder** | Converts between text and Base64, Base32, URL, HTML entities, Unicode, ASCII, Hex, Binary, Decimal and UTF-16 |
@@ -130,7 +130,7 @@ node server.js          # or: npm start
 
 The server serves the site and exposes:
 
-- `GET /api/crawl?url=https://example.com&max=100` → `{ start, urls, crawled, failed }`
+- `GET /api/crawl?url=https://example.com&max=100` → `{ start, urls, crawled, failed, timedOut }`
 - `GET /api/fetch?url=https://example.com/sitemap.xml` → raw XML/text
 - `GET /api/tls-cert?host=example.com&port=443` → `{ host, port, protocol, cipher, authorized, certificates: [pem…] }`
 - `GET /api/redirect-chain?url=https://example.com` → `{ chain: [{ url, status, location, elapsedMs }], finalUrl, redirects }`
@@ -142,7 +142,7 @@ Import the repository at <https://vercel.com/new> (or run `npx vercel`) with **n
 
 - `/api/crawl`, `/api/fetch`, `/api/tls-cert`, `/api/redirect-chain`
 
-The functions run on the Node.js runtime with `maxDuration: 30` (see `vercel.json`); outbound TLS and HTTP are allowed, so the TLS and Redirect tools work on the Vercel URL. Set `ALLOW_PRIVATE=1` only if you intentionally want to allow private/internal hosts (not recommended on a public deployment).
+The functions run on the Node.js runtime with `maxDuration: 60` (see `vercel.json`); crawls stop at a 45s budget and return partial results with `timedOut: true`. Outbound TLS and HTTP are allowed, so the TLS and Redirect tools work on the Vercel URL. Set `ALLOW_PRIVATE=1` only if you intentionally want to allow private/internal hosts (not recommended on a public deployment).
 
 ---
 
@@ -383,6 +383,13 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 - Rates are cached per base currency; the rate note shows the unit rate and last update date
 - **Offline fallback**: if the network is unavailable, ~95 built-in currencies with approximate rates keep the tool usable, clearly labelled "Offline estimate"
 
+### Hash & Checksum (with Bcrypt)
+- MD5, SHA-1, SHA-256/384/512, SHA-3-256/384/512, HMAC and CRC32 for text or files, all in-browser
+- **Bcrypt** mode hashes passwords with a configurable cost (4–15) or a supplied 22-character salt, and can verify an existing `$2a$`/`$2b$`/`$2y$` hash
+- Optional salt/hash input accepts a raw 22-character bcrypt salt or a full `$2b$10$…` salt prefix; verification reports Match/No match with the cost
+- Passwords longer than 72 UTF-8 bytes are flagged because Bcrypt truncates them
+- Engine: vendored `bcrypt.js` UMD build (BSD-3-Clause, license header retained), no CDN or network calls
+
 ### JWT Decoder
 - Decodes the base64url **header** and **payload** of any JSON Web Token into pretty-printed JSON
 - Inspects time-based claims (`iat`, `nbf`, `exp`) and shows a clear status: **Valid**, **Expired**, **Not Yet Valid**, or **No expiry**, plus the time remaining/elapsed
@@ -473,10 +480,11 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | JSON ⇄ XML | `{"name":"Alice","age":30}` | `<root><name>Alice</name><age>30</age></root>` |
 | JWT Decoder | A JWT with `exp` in the future | Decoded header/payload, claim status "Valid" |
 | JWT Creator | Header/payload JSON + a secret | A signed JWT that verifies in the decoder |
+| Hash & Checksum | Algorithm Bcrypt, `abc`, cost 6 | A 60-character `$2b$06$…` hash; Verify reports "Match" |
 | JSON Schema | Schema with `required`/`type` + data | "Valid" or a list of errors with paths |
 | Sitemap Generator | `https://example.com/` + `example.com/about` | `sitemap.xml` with two `<loc>` entries and status "2 URLs" |
 | Sitemap Import | A `sitemap.xml` URL, uploaded file, or pasted XML | Page URLs loaded into the list and status "N URLs imported" |
-| Sitemap Crawl | A site URL + Max pages | Same-origin links discovered and status "N links · X pages crawled" |
+| Sitemap Crawl | A site URL (or a sitemap URL, which maps to the site root) + Max pages | Same-origin links discovered and status "N links · X pages crawled" |
 | Invisible Detector | `Hello\u200Bworld` | Status "1 found" with ZWSP name |
 | Zero-Width Remover | Text containing ZWSP/BOM/RLO | Cleaned output and "Removed N" |
 | Confusable Detector | `pаypal` (Cyrillic `а`) | Mixed-script warning and skeleton `paypal` |
@@ -547,3 +555,5 @@ Open **`diagnostics.html`** next to the app (for example `https://sonimesh.githu
 ## 📄 License
 
 MIT License — free for personal and commercial use.
+
+`bcryptEngine.js` is the vendored UMD build of [bcrypt.js](https://github.com/dcodeIO/bcrypt.js) and remains under its BSD-3-Clause license; the copyright and license text are retained in the file header.

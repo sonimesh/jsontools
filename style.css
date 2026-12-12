@@ -954,6 +954,13 @@ body.menu-open {
     cursor: pointer;
 }
 
+.sitemap-hint {
+    margin: 0;
+    padding: 8px 16px 0;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
 .sitemap-paste {
     padding: 0 16px 12px;
     border-bottom: 1px solid var(--border-color);
@@ -1979,6 +1986,15 @@ div.json-tree-node:hover {
 .tool-controls .tool-field {
     flex: 1 1 150px;
     min-width: 130px;
+}
+
+.tool-controls .hash-bcrypt-field {
+    flex: 1 1 150px;
+    min-width: 130px;
+}
+
+.tool-controls .hash-bcrypt-salt {
+    flex: 2 1 260px;
 }
 .tool-controls .tool-field .builder-input,
 .tool-controls .tool-field .select-input {

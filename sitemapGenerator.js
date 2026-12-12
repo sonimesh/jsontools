@@ -183,6 +183,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (response && response.ok) {
                 const text = await response.text();
                 if (/<urlset[\s>]|<sitemapindex[\s>]/i.test(text)) return text;
+                const err = new Error('Not a sitemap');
+                err.code = 'NOT_SITEMAP';
+                throw err;
             }
         } catch (err) {
             // Backend unavailable; fall back to a direct browser fetch.
@@ -192,14 +195,24 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!response || !response.ok) {
             throw new Error('HTTP ' + (response ? response.status : 'error'));
         }
-        return response.text();
+        const text = await response.text();
+        if (!/<urlset[\s>]|<sitemapindex[\s>]/i.test(text)) {
+            const err = new Error('Not a sitemap');
+            err.code = 'NOT_SITEMAP';
+            throw err;
+        }
+        return text;
     }
 
     async function crawlViaBackend(start, maxPages) {
         try {
             const endpoint = '/api/crawl?url=' + encodeURIComponent(start) + '&max=' + maxPages;
             const response = await fetchFn(endpoint, { headers: { Accept: 'application/json' } });
-            if (!response || !response.ok) return null;
+            if (!response) return null;
+            if (response.status >= 500) {
+                return { __error: 'Crawl service HTTP ' + response.status };
+            }
+            if (!response.ok) return null;
             const data = await response.json();
             if (!data || !Array.isArray(data.urls) || data.urls.length === 0) return null;
             return data;
@@ -268,6 +281,10 @@ document.addEventListener('DOMContentLoaded', () => {
             await collectFromSitemap(source, 0, new Set(), acc);
             applyImported(acc);
         } catch (err) {
+            if (err && err.code === 'NOT_SITEMAP') {
+                setStatus('That URL is a web page — use Crawl', 'invalid');
+                return;
+            }
             if (pasteEl) pasteEl.open = true;
             if (xmlEl) xmlEl.focus();
             setStatus('Fetch blocked — paste XML or Upload .xml', 'invalid');
@@ -342,7 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const start = normalizeUrl(source);
+        let start = normalizeUrl(source);
         if (!start) {
             setStatus('Enter a valid site URL', 'invalid');
             return;
@@ -350,7 +367,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let origin;
         try {
-            origin = new UrlCtor(start).origin;
+            const parsedStart = new UrlCtor(start);
+            origin = parsedStart.origin;
+            if (/sitemap[^/]*\.xml$/i.test(parsedStart.pathname) || /\/sitemaps?\//i.test(parsedStart.pathname)) start = origin + '/';
         } catch (err) {
             setStatus('Enter a valid site URL', 'invalid');
             return;
@@ -363,9 +382,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const viaBackend = await crawlViaBackend(start, maxPages);
+            if (viaBackend && viaBackend.__error) {
+                setStatus('Crawl service failed — retry or Import sitemap', 'invalid');
+                return;
+            }
             if (viaBackend) {
+                if (!viaBackend.crawled && viaBackend.failed) {
+                    setStatus('Crawl could not read the site — try Import sitemap', 'invalid');
+                    return;
+                }
                 applyImported(viaBackend.urls);
-                setStatus(viaBackend.urls.length + ' links · ' + (viaBackend.crawled || 0) + ' pages crawled', 'valid');
+                const note = viaBackend.timedOut ? ' (time limit)' : '';
+                setStatus(viaBackend.urls.length + ' links · ' + (viaBackend.crawled || 0) + ' pages crawled' + note, 'valid');
                 return;
             }
 
@@ -418,7 +446,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (fetched > 0 && failed >= fetched) {
-                setStatus('Crawl blocked by CORS — use a sitemap', 'invalid');
+                setStatus('Crawl needs the server API — use Vercel or Import sitemap', 'invalid');
                 return;
             }
 

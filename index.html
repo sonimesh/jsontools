@@ -1297,12 +1297,13 @@
                             </div>
                         </div>
                         <div class="sitemap-import">
-                            <input id="sitemap-source" class="builder-input" type="url" spellcheck="false" placeholder="https://example.com/sitemap.xml" title="Fetch an existing sitemap.xml (the site must allow CORS)">
-                            <button id="btn-sitemap-import" class="btn btn-secondary" title="Fetch the sitemap and load its page URLs">Import</button>
-                            <button id="btn-sitemap-crawl" class="btn btn-secondary" title="Crawl the site to discover page links (CORS permitting)">Crawl</button>
+                            <input id="sitemap-source" class="builder-input" type="url" spellcheck="false" placeholder="https://example.com — site for Crawl, sitemap.xml for Import" title="Site URL for Crawl, or a sitemap.xml URL for Import">
+                            <button id="btn-sitemap-import" class="btn btn-secondary" title="Fetch an existing sitemap.xml and load its page URLs">Import</button>
+                            <button id="btn-sitemap-crawl" class="btn btn-secondary" title="Crawl the site to discover page links">Crawl</button>
                             <label class="btn btn-secondary" for="sitemap-file" title="Load a downloaded sitemap.xml file">Upload .xml</label>
                             <input id="sitemap-file" type="file" accept=".xml,application/xml,text/xml" hidden>
                         </div>
+                        <p class="sitemap-hint">Crawl discovers pages from a site URL via the server API; Import reads an existing sitemap.xml.</p>
                         <details id="sitemap-paste" class="sitemap-paste">
                             <summary>Can't fetch it? Paste sitemap XML</summary>
                             <textarea id="sitemap-xml" class="code-editor" spellcheck="false" placeholder="Open your sitemap.xml, copy all the XML, and paste it here…"></textarea>
@@ -2772,7 +2773,7 @@
             <section id="hash-toolkit" class="tab-pane fade-in">
                 <header class="tool-header">
                     <h1>Hash &amp; Checksum</h1>
-                    <p>Compute MD5, SHA-1, SHA-256/384/512, SHA-3, HMAC and CRC32 for text or a file — entirely in your browser.</p>
+                    <p>Compute MD5, SHA-1, SHA-256/384/512, SHA-3, Bcrypt, HMAC and CRC32 for text or a file — entirely in your browser.</p>
                 </header>
                 <div class="tool-layout">
                     <div class="tool-panel">
@@ -2796,6 +2797,7 @@
                                     <option value="sha3-256">SHA-3 256</option>
                                     <option value="sha3-384">SHA-3 384</option>
                                     <option value="sha3-512">SHA-3 512</option>
+                                    <option value="bcrypt">Bcrypt</option>
                                     <option value="crc32">CRC32</option>
                                 </select>
                             </label>
@@ -2806,6 +2808,21 @@
                             <label class="tool-field">
                                 <span>File (optional)</span>
                                 <input id="hash-file" class="builder-input" type="file">
+                            </label>
+                            <label class="tool-field hash-bcrypt-field hidden">
+                                <span>Bcrypt mode</span>
+                                <select id="hash-bcrypt-mode" class="select-input">
+                                    <option value="hash">Hash</option>
+                                    <option value="verify">Verify</option>
+                                </select>
+                            </label>
+                            <label id="hash-bcrypt-cost-field" class="tool-field hash-bcrypt-field hidden">
+                                <span>Cost (log₂)</span>
+                                <input id="hash-bcrypt-cost" class="builder-input" type="number" min="4" max="15" step="1" value="10">
+                            </label>
+                            <label id="hash-bcrypt-salt-field" class="tool-field hash-bcrypt-field hash-bcrypt-salt hidden">
+                                <span id="hash-bcrypt-salt-label">Salt (optional)</span>
+                                <input id="hash-bcrypt-salt" class="builder-input" type="text" spellcheck="false" placeholder="Auto (random) or $2b$10$…">
                             </label>
                         </div>
                         <textarea id="hash-input" class="code-editor" spellcheck="false" placeholder="Type or paste text to hash…"></textarea>
@@ -3386,6 +3403,7 @@
     <script src="jsonSchemaMigration.js"></script>
     <script src="jsonReferenceResolver.js"></script>
     <script src="cryptoHash.js"></script>
+    <script src="bcryptEngine.js"></script>
     <script src="codecEngine.js"></script>
     <script src="harAnalyzer.js"></script>
     <script src="harRedactor.js"></script>

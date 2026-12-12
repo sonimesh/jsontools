@@ -4,7 +4,7 @@
 **Branch:** `main`  
 **Committed:** `c323e91` "Add HAR, web-security, hashing and encoding tools (58 total)"  
 **GitHub Pages:** `https://sonimesh.github.io/jsontools/` (built, all files HTTP 200)  
-**Status:** Phase 1 **and Phase 2** complete — 66 tools across 18 categories; no uncommitted changes; all suites green.
+**Status:** Phase 1 **and Phase 2** complete — 66 tools across 18 categories; Bcrypt added; all suites green.
 
 ---
 
@@ -44,7 +44,7 @@ Tools grew **48 → 58** across **12 → 15 categories**. Per your direction, ov
 - Live CORS preflight via fetch with CORS-limited headers.
 
 ### Deliberate exclusions (flagged, not bugs)
-- **Bcrypt** — needs a heavy pure-JS Blowfish; not in WebCrypto. Add on request.
+- **Bcrypt** — originally deferred; now implemented in Hash & Checksum via the vendored BSD-3-Clause `bcrypt.js` UMD engine (hash + verify, cost 4–15, raw/prefix salt).
 - Live network tools won't work on static GitHub Pages; they work client-side via public CORS APIs where available, or self-hosted `server.js`.
 
 ---
@@ -141,7 +141,7 @@ Eight tools were added in total, consolidating related requests into shared engi
 - `redirect-chain` — live fetch with `redirect: 'manual'` (CORS limits apply); server `/api/follow-redirects?url=` proxy fallback when self-hosted; paste HAR/network-log fallback offline.
 
 ### 5e. Remaining pure-client polish
-- `bcrypt` option in Hash & Checksum / Password Toolkit (if requested).
+- [x] `bcrypt` option in Hash & Checksum (hash + verify, cost 4–15, raw/prefix salt).
 - Keyboard shortcuts, dark-theme polish for new panels, mobile layout tweaks for wide tables.
 
 ### Phase 2 acceptance checklist
@@ -149,8 +149,8 @@ Eight tools were added in total, consolidating related requests into shared engi
 - [x] TLS cert/expiry/chain tools implemented (paste-offline + server proxy) (17 engine + 35 E2E; `/api/tls-cert`).
 - [x] HTTP/2 + HTTP/3 + WebSocket inspector implemented (20 engine + 49 E2E).
 - [x] Redirect Chain Visualizer implemented (server `/api/redirect-chain` + paste fallback; 43 server tests).
-- [ ] Bcrypt added (deferred — needs pure-JS Blowfish; add on request).
-- [x] Full gate suite re-run green (unit + E2E + audit + nav).
+- [x] Bcrypt added (hash + verify, cost 4–15, raw/prefix salt; engine + E2E tests).
+- [x] Full gate suite re-run green (unit + E2E + audit + nav + bcrypt).
 - [x] Commit, push, Pages build verified, live files HTTP 200 (commit `91bfa35`).
 
 ### Phase 2 test totals
@@ -188,4 +188,4 @@ Run `node --check *.js` for syntax on all repo JS files.
 
 ---
 
-Phase 2 is complete and live at <https://sonimesh.github.io/jsontools/> (66 tools, 18 categories). The only deferred item is an optional Bcrypt implementation; everything else from the original request that was not already covered by Phase 1 has shipped.
+Phase 2 is complete (66 tools, 18 categories). Every checklist item, including Bcrypt, is now implemented; the live deployment is verified after each push.
