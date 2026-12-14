@@ -321,6 +321,11 @@ The app supports **Dark Mode** (default) and **Light Mode**, toggled via the moo
 - **All `<details>` sections start closed** and remember their state for the session.
 - **Non-blocking heavy work**: Bcrypt, hashing, and JSON format/minify/repair run in a Web Worker when the browser allows it (with an automatic main-thread fallback), so big inputs and high Bcrypt costs don't freeze the UI.
 
+### Offline support
+
+- A **service worker** (`sw.js`) caches the app shell after your first visit: navigations are network-first with a cache fallback, static assets are cache-first with background refresh, and `/api/*` and cross-origin requests are never cached — the API stays fresh and dynamic.
+- The **Sitemap Generator workspace** (URL list, generated XML, source, proxy, max pages) is persisted in **IndexedDB** and restored on your next visit; **Clear** removes it. Writes are debounced and silently no-op where IndexedDB is unavailable (jsdom, private mode).
+
 ### CSS Variables
 
 All colors are defined as CSS custom properties in `:root` (dark) and `:root.light-theme` (light):

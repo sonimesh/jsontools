@@ -224,6 +224,11 @@ function initApp() {
         document.addEventListener('touchend', finishPull, { passive: true });
         document.addEventListener('touchcancel', finishPull, { passive: true });
     }
+
+    // ===== Service worker (offline app shell) =====
+    if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+        navigator.serviceWorker.register('sw.js').catch(function () { /* restricted context */ });
+    }
 }
 
 if (document.readyState === 'loading' && !document.getElementById('sidebar')) {

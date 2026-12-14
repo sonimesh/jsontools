@@ -82,6 +82,7 @@ for (const src of scripts) {
     bundleJs += '\n;\n// ==== ' + src + ' ====\n' + code.replace(/\s+$/, '') + '\n';
 }
 syntaxCheck(bundleJs, 'bundle.js');
+syntaxCheck(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), 'sw.js');
 
 const cssPath = path.join(ROOT, 'style.css');
 const css = fs.readFileSync(cssPath, 'utf8');

@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const clearBtn = document.getElementById('btn-sitemap-clear');
     const copyBtn = document.getElementById('btn-sitemap-copy');
     const downloadBtn = document.getElementById('btn-sitemap-download');
+    const store = (typeof StateStore !== 'undefined' && StateStore) ? StateStore : null;
 
     if (!input || !output || !statusEl || !generateBtn) return;
 
@@ -55,6 +56,45 @@ document.addEventListener('DOMContentLoaded', () => {
         if (type === 'valid') statusEl.classList.add('status-valid');
         else if (type === 'invalid') statusEl.classList.add('status-invalid');
         else if (type === 'repaired') statusEl.classList.add('status-repaired');
+        scheduleSave();
+    }
+
+    // --- Workspace persistence (IndexedDB via StateStore, no-op without it) ---
+    let saveTimer = null;
+
+    function saveWorkspace() {
+        if (!store) return;
+        const state = {
+            input: input.value,
+            output: output.textContent === EMPTY ? '' : output.textContent,
+            source: sourceEl ? sourceEl.value : '',
+            proxy: proxyEl ? proxyEl.value : '',
+            max: maxPagesEl ? maxPagesEl.value : ''
+        };
+        if (!state.input && !state.output) {
+            store.del('sitemap');
+            return;
+        }
+        store.set('sitemap', state);
+    }
+
+    function scheduleSave() {
+        if (!store) return;
+        if (saveTimer) clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveWorkspace, 600);
+    }
+
+    function restoreWorkspace() {
+        if (!store) return;
+        store.get('sitemap').then(function (saved) {
+            if (!saved || typeof saved !== 'object') return;
+            if (saved.input) input.value = saved.input;
+            if (saved.output) output.textContent = saved.output;
+            if (saved.source && sourceEl) sourceEl.value = saved.source;
+            if (saved.proxy && proxyEl) proxyEl.value = saved.proxy;
+            if (saved.max && maxPagesEl) maxPagesEl.value = saved.max;
+            if (saved.input || saved.output) setStatus('Restored from last session', 'repaired');
+        }).catch(function () { /* ignore */ });
     }
 
     function escapeXml(value) {
@@ -847,4 +887,9 @@ document.addEventListener('DOMContentLoaded', () => {
             generate();
         }
     });
+    input.addEventListener('input', scheduleSave);
+    if (sourceEl) sourceEl.addEventListener('change', scheduleSave);
+    if (proxyEl) proxyEl.addEventListener('input', scheduleSave);
+
+    restoreWorkspace();
 });
