@@ -1,7 +1,15 @@
 // Tab Navigation Logic
-document.addEventListener('DOMContentLoaded', () => {
+let appInitialized = false;
+
+function initApp() {
+    if (appInitialized) return;
+    appInitialized = true;
     const navButtons = document.querySelectorAll('.nav-btn[data-tab]');
     const tabPanes = document.querySelectorAll('.tab-pane');
+
+    document.querySelectorAll('details').forEach((details) => {
+        details.open = false;
+    });
 
     function showTool(tabId) {
         let match = null;
@@ -47,7 +55,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const submenu = document.getElementById(catBtn.getAttribute('aria-controls'));
         if (!submenu) return;
         const storageKey = 'cat-' + catBtn.getAttribute('data-category');
-        if (localStorage.getItem(storageKey) === 'collapsed') {
+        if (localStorage.getItem(storageKey) === 'expanded') {
+            submenu.classList.remove('is-collapsed');
+            catBtn.setAttribute('aria-expanded', 'true');
+        } else {
             submenu.classList.add('is-collapsed');
             catBtn.setAttribute('aria-expanded', 'false');
         }
@@ -58,9 +69,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Ensure the category containing the active tool is expanded (on load)
+    // Deep links reveal their category; normal loads keep every category closed.
     const activeBtn = document.querySelector('.nav-btn[data-tab].active');
-    if (activeBtn) {
+    if (deepLink && activeBtn) {
         const parentSub = activeBtn.closest('.nav-submenu');
         if (parentSub && parentSub.classList.contains('is-collapsed')) {
             parentSub.classList.remove('is-collapsed');
@@ -147,7 +158,79 @@ document.addEventListener('DOMContentLoaded', () => {
             btnCollapseRail.setAttribute('aria-label', 'Expand sidebar');
         }
     }
-});
+
+    // ===== Pull-to-refresh (touch devices) =====
+    if ('ontouchstart' in window && window.fetch) {
+        const main = document.querySelector('.main-content');
+        const indicator = document.createElement('div');
+        indicator.className = 'pull-refresh';
+        indicator.textContent = 'Pull to refresh';
+        document.body.appendChild(indicator);
+
+        const REFRESH_AT = 55;
+        let startY = null;
+        let distance = 0;
+
+        function atTop() {
+            return (window.scrollY || 0) <= 0 && (!main || main.scrollTop <= 0);
+        }
+
+        document.addEventListener('touchstart', (event) => {
+            if (!atTop() || event.touches.length !== 1) {
+                startY = null;
+                return;
+            }
+            const target = event.target;
+            if (target && target.closest && target.closest('input,textarea,select,button,summary')) {
+                startY = null;
+                return;
+            }
+            startY = event.touches[0].clientY;
+            distance = 0;
+            indicator.classList.remove('visible');
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (event) => {
+            if (startY === null) return;
+            const dy = event.touches[0].clientY - startY;
+            if (dy <= 0 || !atTop()) {
+                distance = 0;
+                indicator.classList.remove('visible');
+                if (dy < 0) startY = null;
+                return;
+            }
+            distance = Math.min(90, dy * 0.5);
+            indicator.textContent = distance >= REFRESH_AT ? 'Release to refresh' : 'Pull to refresh';
+            indicator.style.transform = 'translate(-50%, ' + (distance - 56) + 'px)';
+            indicator.classList.toggle('visible', distance > 8);
+            if (distance > 8) event.preventDefault();
+        }, { passive: false });
+
+        function finishPull() {
+            if (startY === null) return;
+            const shouldRefresh = distance >= REFRESH_AT;
+            startY = null;
+            distance = 0;
+            indicator.classList.remove('visible');
+            indicator.style.transform = '';
+            if (shouldRefresh) {
+                indicator.textContent = 'Refreshing…';
+                indicator.style.transform = 'translate(-50%, 8px)';
+                indicator.classList.add('visible');
+                window.location.reload();
+            }
+        }
+
+        document.addEventListener('touchend', finishPull, { passive: true });
+        document.addEventListener('touchcancel', finishPull, { passive: true });
+    }
+}
+
+if (document.readyState === 'loading' && !document.getElementById('sidebar')) {
+    document.addEventListener('DOMContentLoaded', initApp, { once: true });
+} else {
+    initApp();
+}
 
 // Common UI Utilities
 const UIUtils = {

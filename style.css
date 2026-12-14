@@ -926,6 +926,32 @@ body.menu-open {
     font-style: italic;
 }
 
+/* ===== PULL TO REFRESH ===== */
+.pull-refresh {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -56px);
+    z-index: 9999;
+    padding: 7px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.pull-refresh.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
 /* ===== SITEMAP GENERATOR ===== */
 .sitemap-import {
     display: flex;
@@ -952,6 +978,12 @@ body.menu-open {
     justify-content: center;
     white-space: nowrap;
     cursor: pointer;
+}
+
+.sitemap-import .sitemap-proxy-input {
+    flex: 1 1 100%;
+    min-width: 100%;
+    font-size: 0.78rem;
 }
 
 .sitemap-hint {

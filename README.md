@@ -113,12 +113,21 @@ A powerful, zero-dependency, browser-based developer toolkit featuring 66 specia
 
 That's it! No `npm install`, no build step.
 
+### Production bundle (optional)
+
+```bash
+node build.js    # or: npm run build
+# writes dist/ with bundle.<hash>.js + style.<hash>.css
+```
+
+The build is zero-dependency (Node built-ins only), syntax-checks every script, and fails loudly on errors. Vercel runs it automatically on every deploy; other hosts can serve `dist/` directly.
+
 ---
 
 ## 🌐 Hosting
 
 ### Static hosting (GitHub Pages, Netlify, S3…)
-All tools work client-side. In the Sitemap Generator, **Crawl** and **Import** are limited by CORS on static hosts, so use **Paste sitemap XML** or **Upload .xml** for other sites.
+All tools work client-side. GitHub Pages serves the repository as-is (77 individual scripts); run `node build.js` and host `dist/` on any static host to get the single-bundle version instead. In the Sitemap Generator, **Auto-discover**, **Crawl** and **Import** are limited by CORS on static hosts. Either paste a **CORS proxy template** in the optional proxy field (for example `https://api.allorigins.win/raw?url={url}`), or use **Paste sitemap XML** / **Upload .xml**, which always work.
 
 ### With the bundled server (enables crawling any site)
 Requires Node.js 18+ (uses the built-in `fetch`). No dependencies.
@@ -130,7 +139,7 @@ node server.js          # or: npm start
 
 The server serves the site and exposes:
 
-- `GET /api/crawl?url=https://example.com&max=100` → `{ start, urls, crawled, failed, timedOut }`
+- `GET /api/crawl?url=https://example.com&max=100` → `{ start, urls, crawled, failed, timedOut }` (max 1000 pages / 10000 links)
 - `GET /api/fetch?url=https://example.com/sitemap.xml` → raw XML/text
 - `GET /api/tls-cert?host=example.com&port=443` → `{ host, port, protocol, cipher, authorized, certificates: [pem…] }`
 - `GET /api/redirect-chain?url=https://example.com` → `{ chain: [{ url, status, location, elapsedMs }], finalUrl, redirects }`
@@ -138,11 +147,11 @@ The server serves the site and exposes:
 The frontend detects these endpoints automatically, so **Crawl** and **Import** work for any site. Deploy it to Render, Railway, Fly.io, a VPS, or any Node host; set `PORT` if needed.
 
 ### Vercel (static site + serverless API)
-Import the repository at <https://vercel.com/new> (or run `npx vercel`) with **no build command and no dependencies**. Vercel serves the static files and turns `api/*.js` into serverless functions, so the same endpoints work:
+Import the repository at <https://vercel.com/new> (or run `npx vercel`). Vercel runs the zero-dependency build (`buildCommand: node build.js`, see `vercel.json`), which concatenates all 77 tool scripts into one content-hashed `bundle.<hash>.js` and `style.css` into `style.<hash>.css` inside `dist/`, then serves `dist/` as static files and turns `api/*.js` into serverless functions, so the same endpoints work:
 
 - `/api/crawl`, `/api/fetch`, `/api/tls-cert`, `/api/redirect-chain`
 
-The functions run on the Node.js runtime with `maxDuration: 60` (see `vercel.json`); crawls stop at a 45s budget and return partial results with `timedOut: true`. Outbound TLS and HTTP are allowed, so the TLS and Redirect tools work on the Vercel URL. Set `ALLOW_PRIVATE=1` only if you intentionally want to allow private/internal hosts (not recommended on a public deployment).
+The build syntax-checks every script with `vm.Script` before writing, so a broken tool fails the deploy instead of shipping, and the single bundle removes the 77-request loading race that could leave tools uninitialized on slow connections. Hashed assets are served with `Cache-Control: public, max-age=31536000, immutable` (only the HTML revalidates). The functions run on the Node.js runtime with `maxDuration: 60` (see `vercel.json`); crawls stop at a 45s budget and return partial results with `timedOut: true`. Outbound TLS and HTTP are allowed, so the TLS and Redirect tools work on the Vercel URL. Set `ALLOW_PRIVATE=1` only if you intentionally want to allow private/internal hosts (not recommended on a public deployment).
 
 ---
 
@@ -258,6 +267,7 @@ jsontools/
 ├── protocolEngine.js   # Shared HTTP/2, HTTP/3 and WebSocket frame decoders
 ├── protocolInspector.js # Tool 65: protocol frame inspector
 ├── redirectChain.js    # Tool 66: redirect chain visualizer
+├── build.js            # Zero-dep production build: bundles all scripts into dist/bundle.<hash>.js
 ├── server.js           # Optional crawl/fetch/TLS/redirect API + static file server (Node 18+)
 ├── lib/api.js          # Shared CORS/OPTIONS wrapper for serverless functions
 ├── api/                # Vercel serverless endpoints (crawl, fetch, tls-cert, redirect-chain)
@@ -304,6 +314,12 @@ jsontools/
 
 The app supports **Dark Mode** (default) and **Light Mode**, toggled via the moon/sun icons at the bottom of the sidebar. The selected theme persists across sessions via `localStorage`.
 
+### Mobile UX
+
+- **Pull to refresh**: on touch devices, pull down at the top of any tool page to reload the app (a "Release to refresh" pill appears).
+- **Collapsed sidebar by default**: every tool category starts closed; click a category to expand it. Your expanded/collapsed choices persist per category in `localStorage`.
+- **All `<details>` sections start closed** and remember their state for the session.
+
 ### CSS Variables
 
 All colors are defined as CSS custom properties in `:root` (dark) and `:root.light-theme` (light):
@@ -342,9 +358,11 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 
 ### Sitemap Generator
 - Builds a standards-compliant `sitemap.xml` (`urlset` 0.9 namespace) from one URL per line; all generation is local
+- **Auto-discover sitemaps**: enter any site URL and click **Auto-discover** — it reads `robots.txt` for `Sitemap:` entries, follows `<link rel="sitemap">` hints in the site's HTML, then tries the common paths (`/sitemap.xml`, `/sitemap_index.xml`, `/wp-sitemap.xml`, …). Sitemap indexes are fetched in parallel (4 at a time), gzipped `.xml.gz` sitemaps are decompressed automatically, and transient 429/5xx responses are retried once. When the site blocks CORS it reports that instead of silently failing.
 - **Imports existing sitemaps**: fetch a `sitemap.xml` URL, upload a downloaded `.xml` file, or paste the XML directly — it pulls out every page URL, including child sitemaps from a `sitemapindex` (up to 5 levels)
-- **Crawl a site**: give a site URL and click **Crawl**; it follows same-origin `<a href>` links breadth-first (up to **Max pages**, default 50), skipping external links, fragments, and common asset files
-- Browsers block cross-origin fetches without CORS, so on a static host **Import** and **Crawl** only work same-origin or when the site sends CORS headers. When Import is blocked the tool opens the **Paste sitemap XML** box automatically; **Upload .xml** and paste always work. Host with the bundled `server.js` to make Import/Crawl work for any site.
+- **Crawl a site**: give a site URL and click **Crawl**; it follows same-origin `<a href>` links breadth-first (up to **Max pages**, default 50, hard cap 1000), skipping external links, fragments, and common asset files. Live progress shows pages and links found, and **Cancel** stops a running crawl at any time.
+- **Optional CORS proxy**: paste a proxy template in the proxy field (for example `https://api.allorigins.win/raw?url={url}`, or a base like `https://corsproxy.io/?url=`). `{url}` is replaced with the percent-encoded target and `{rawurl}` with the raw target. Auto-discover, Import and Crawl all route through it, so cross-site crawling works on any static host with no server. The proxy sees every requested URL, so use one you trust or your own.
+- Browsers block cross-origin fetches without CORS, so on a static host **Import** and **Crawl** only work same-origin or when the site sends CORS headers — unless a CORS proxy is set. When Import is blocked the tool opens the **Paste sitemap XML** box automatically; **Upload .xml** and paste always work. Host with the bundled `server.js` to make Import/Crawl work for any site.
 - Accepts full URLs or bare domains (auto-prefixed with `https://`); rejects non-HTTP(S) schemes and malformed lines
 - Deduplicates URLs, strips fragments, ignores `#` comment lines, and reports how many lines were skipped
 - Per-sitemap options: `changefreq`, `priority` (clamped to 0–1), and optional `lastmod` date
@@ -484,6 +502,7 @@ Since this is a pure client-side app, testing is done manually in the browser:
 | JSON Schema | Schema with `required`/`type` + data | "Valid" or a list of errors with paths |
 | Sitemap Generator | `https://example.com/` + `example.com/about` | `sitemap.xml` with two `<loc>` entries and status "2 URLs" |
 | Sitemap Import | A `sitemap.xml` URL, uploaded file, or pasted XML | Page URLs loaded into the list and status "N URLs imported" |
+| Sitemap Auto-discover | `https://example.com/` (site with robots.txt or /sitemap.xml) | Page URLs loaded and status "N URLs from sitemap" |
 | Sitemap Crawl | A site URL (or a sitemap URL, which maps to the site root) + Max pages | Same-origin links discovered and status "N links · X pages crawled" |
 | Invisible Detector | `Hello\u200Bworld` | Status "1 found" with ZWSP name |
 | Zero-Width Remover | Text containing ZWSP/BOM/RLO | Cleaned output and "Removed N" |

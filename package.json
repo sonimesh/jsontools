@@ -4,7 +4,8 @@
   "private": true,
   "description": "Zero-dependency, browser-based developer toolkit with an optional crawl server",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "node build.js"
   },
   "engines": {
     "node": ">=18"
