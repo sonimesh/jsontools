@@ -806,8 +806,13 @@ document.addEventListener('DOMContentLoaded', () => {
         setStatus('Checking for built-in API…', '');
         let sameOrigin = false;
         try {
-            const res = await timedFetch('/api/fetch?url=' + encodeURIComponent('https://example.com/robots.txt'), { headers: { Accept: 'text/plain' } });
-            sameOrigin = !!(res && res.ok);
+            // Probe a URL guaranteed to be 200 upstream; a JSON error body still
+            // proves the host runs our API (a host without it returns HTML 404).
+            const probe = await timedFetch('/api/fetch?url=' + encodeURIComponent('https://example.com/'), { headers: { Accept: 'text/html' } });
+            const probeCt = probe && probe.headers && typeof probe.headers.get === 'function'
+                ? String(probe.headers.get('content-type') || '')
+                : '';
+            sameOrigin = !!(probe && (probe.ok || /json/.test(probeCt)));
         } catch (err) {
             sameOrigin = false;
         }
