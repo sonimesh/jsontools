@@ -319,6 +319,7 @@ The app supports **Dark Mode** (default) and **Light Mode**, toggled via the moo
 - **Pull to refresh**: on touch devices, pull down at the top of any tool page to reload the app (a "Release to refresh" pill appears).
 - **Collapsed sidebar by default**: every tool category starts closed; click a category to expand it. Your expanded/collapsed choices persist per category in `localStorage`.
 - **All `<details>` sections start closed** and remember their state for the session.
+- **Non-blocking heavy work**: Bcrypt, hashing, and JSON format/minify/repair run in a Web Worker when the browser allows it (with an automatic main-thread fallback), so big inputs and high Bcrypt costs don't freeze the UI.
 
 ### CSS Variables
 
@@ -371,6 +372,7 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 
 ### JSON Formatter
 - Indentation options: 2 spaces, 4 spaces, tabs
+- Parsing and pretty-printing run through a Web Worker (main-thread fallback) so multi-MB payloads don't freeze the tab
 - Syntax highlighting with color-coded keys, strings, numbers, booleans, nulls
 - Large payload bypass (>100KB) skips highlighting for performance
 
@@ -404,6 +406,7 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 ### Hash & Checksum (with Bcrypt)
 - MD5, SHA-1, SHA-256/384/512, SHA-3-256/384/512, HMAC and CRC32 for text or files, all in-browser
 - **Bcrypt** mode hashes passwords with a configurable cost (4–15) or a supplied 22-character salt, and can verify an existing `$2a$`/`$2b$`/`$2y$` hash
+- Hashing and Bcrypt run in a Web Worker (main-thread fallback), keeping the UI responsive on large inputs and high costs
 - Optional salt/hash input accepts a raw 22-character bcrypt salt or a full `$2b$10$…` salt prefix; verification reports Match/No match with the cost
 - Passwords longer than 72 UTF-8 bytes are flagged because Bcrypt truncates them
 - Engine: vendored `bcrypt.js` UMD build (BSD-3-Clause, license header retained), no CDN or network calls

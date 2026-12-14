@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setBusy(true);
             setStatus('Verifying…', '');
             try {
-                const match = await bcryptLib.compare(password, hash);
+                const match = await WorkerRunner.run('bcrypt', { op: 'compare', password: password, hash: hash });
                 if (seq !== runSeq) return;
                 const rounds = bcryptLib.getRounds(hash);
                 output.value = match ? 'Match' : 'No match';
@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setBusy(true);
         setStatus('Hashing… cost ' + cost, '');
         try {
-            const hash = await bcryptLib.hash(password, salt);
+            const hash = await WorkerRunner.run('bcrypt', { op: 'hash', password: password, salt: salt });
             if (seq !== runSeq) return;
             output.value = hash;
             const rounds = bcryptLib.getRounds(hash);
@@ -154,29 +154,30 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function run() {
+    async function run() {
         const alg = algSel ? algSel.value : 'sha256';
         if (alg === 'bcrypt') {
             runBcrypt();
             return;
         }
-        runSeq++;
+        const seq = ++runSeq;
         setBusy(false);
         const bytes = sourceBytes();
         const key = keyInput ? keyInput.value : '';
         try {
             let text;
             if (alg === 'crc32') {
-                const num = CryptoHash.crc32(bytes);
-                text = '0x' + num.toString(16).toUpperCase().padStart(8, '0') + '  (' + num + ')';
+                text = await WorkerRunner.run('hash', { op: 'crc32', bytes: bytes });
             } else if (key) {
-                text = CryptoHash.bytesToHex(CryptoHash.hmac(alg, key, bytes));
+                text = await WorkerRunner.run('hash', { op: 'hmac', alg: alg, key: key, bytes: bytes });
             } else {
-                text = CryptoHash.bytesToHex(CryptoHash.hash(alg, bytes));
+                text = await WorkerRunner.run('hash', { op: 'hash', alg: alg, bytes: bytes });
             }
+            if (seq !== runSeq) return;
             output.value = text;
             setStatus(alg.toUpperCase() + (key && alg !== 'crc32' ? ' HMAC' : '') + ' · ' + describeBytes(), 'valid');
         } catch (e) {
+            if (seq !== runSeq) return;
             output.value = '';
             setStatus(e.message, 'invalid');
         }

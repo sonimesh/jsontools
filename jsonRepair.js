@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return fixed;
     }
 
-    function validateAndRepair() {
+    async function validateAndRepair() {
         const rawJson = inputArea.value.trim();
         if (!rawJson) {
             UIUtils.hideError('repair-error-container');
@@ -39,17 +39,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             // First, check if it's already perfectly valid JSON
-            const parsed = JSON.parse(rawJson);
-            outputArea.value = JSON.stringify(parsed, null, 2);
+            outputArea.value = await WorkerRunner.run('json', { op: 'format', text: rawJson, space: 2 });
             UIUtils.hideError('repair-error-container');
             UIUtils.updateStatus('repair-status', 'Valid JSON', 'valid');
         } catch (e) {
             // If it failed, try to repair
             try {
                 const repairedString = attemptRepair(rawJson);
-                const parsedRepaired = JSON.parse(repairedString);
                 // It worked!
-                outputArea.value = JSON.stringify(parsedRepaired, null, 2);
+                outputArea.value = await WorkerRunner.run('json', { op: 'format', text: repairedString, space: 2 });
                 UIUtils.hideError('repair-error-container');
                 UIUtils.updateStatus('repair-status', 'JSON Repaired', 'repaired');
             } catch (err2) {
