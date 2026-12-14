@@ -1304,6 +1304,7 @@
                             <button id="btn-sitemap-cancel" class="btn btn-secondary hidden" title="Stop the running crawl">Cancel</button>
                             <label class="btn btn-secondary" for="sitemap-file" title="Load a downloaded sitemap.xml file">Upload .xml</label>
                             <input id="sitemap-file" type="file" accept=".xml,application/xml,text/xml" hidden>
+                            <button id="btn-sitemap-builtin-proxy" class="btn btn-secondary" title="Use this project's own hosted API (Vercel) as the CORS proxy — no third-party needed">Built-in</button>
                             <input id="sitemap-proxy" class="builder-input sitemap-proxy-input" type="text" inputmode="url" spellcheck="false" autocomplete="off" placeholder="Optional CORS proxy: https://proxy.example/?url={url}" title="Optional proxy used when a site blocks browser requests. Supports {url} (encoded) or {rawurl}.">
                         </div>
                         <p class="sitemap-hint">Auto-discover reads robots.txt, HTML sitemap links and common sitemap paths (including .xml.gz); Crawl follows links. If the site blocks CORS, set a CORS proxy (it will see requested URLs).</p>

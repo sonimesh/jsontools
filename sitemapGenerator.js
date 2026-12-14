@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const crawlBtn = document.getElementById('btn-sitemap-crawl');
     const cancelBtn = document.getElementById('btn-sitemap-cancel');
     const discoverBtn = document.getElementById('btn-sitemap-discover');
+    const builtinProxyBtn = document.getElementById('btn-sitemap-builtin-proxy');
     const extractBtn = document.getElementById('btn-sitemap-extract');
     const clearBtn = document.getElementById('btn-sitemap-clear');
     const copyBtn = document.getElementById('btn-sitemap-copy');
@@ -29,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const COMMON_SITEMAP_PATHS = ['/sitemap.xml', '/sitemap_index.xml', '/sitemap-index.xml', '/wp-sitemap.xml', '/sitemap/sitemap.xml', '/sitemap1.xml'];
     const SITEMAP_RE = /<urlset[\s>]|<sitemapindex[\s>]/i;
     const FETCH_TIMEOUT_MS = 15000;
+    const BUILTIN_PROXY = 'https://devtools-gamma.vercel.app/api/fetch?url={url}';
     let crawlCancelled = false;
     let crawlController = null;
     const ASSET_RE = /\.(?:jpe?g|png|gif|svg|webp|avif|bmp|ico|css|js|mjs|json|xml|rss|atom|pdf|zip|gz|tgz|rar|7z|mp4|webm|mov|avi|mp3|wav|ogg|woff2?|ttf|otf|eot)$/i;
@@ -792,6 +794,31 @@ document.addEventListener('DOMContentLoaded', () => {
         crawlCancelled = true;
         if (crawlController) crawlController.abort();
         setStatus('Cancelling…', '');
+    });
+    if (builtinProxyBtn) builtinProxyBtn.addEventListener('click', async () => {
+        const current = proxyEl ? proxyEl.value.trim() : '';
+        if (current === BUILTIN_PROXY) {
+            if (proxyEl) proxyEl.value = '';
+            setStatus('Proxy cleared', 'valid');
+            return;
+        }
+        builtinProxyBtn.disabled = true;
+        setStatus('Checking for built-in API…', '');
+        let sameOrigin = false;
+        try {
+            const res = await timedFetch('/api/fetch?url=' + encodeURIComponent('https://example.com/robots.txt'), { headers: { Accept: 'text/plain' } });
+            sameOrigin = !!(res && res.ok);
+        } catch (err) {
+            sameOrigin = false;
+        }
+        builtinProxyBtn.disabled = false;
+        if (sameOrigin) {
+            if (proxyEl) proxyEl.value = '';
+            setStatus('This host already has the built-in API — no proxy needed', 'valid');
+            return;
+        }
+        if (proxyEl) proxyEl.value = BUILTIN_PROXY;
+        setStatus('Built-in proxy set — cross-site fetches use this project\'s API', 'valid');
     });
     if (discoverBtn) discoverBtn.addEventListener('click', discoverSitemap);
     if (importBtn) importBtn.addEventListener('click', importSitemap);
