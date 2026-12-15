@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const esc = (s) => UIUtils.escapeHtml(String(s == null ? '' : s));
     const isHttp = (u) => /^https?:\/\//i.test(String(u || '').trim());
+    const HOSTED_API = 'https://devtools-gamma.vercel.app';
 
     function setStatus(message, type) {
         if (!statusEl) return;
@@ -161,21 +162,37 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof fetch !== 'function') { setStatus('fetch() is unavailable', 'invalid'); return; }
         if (followBtn) followBtn.disabled = true;
         setStatus('Following redirects…');
-        try {
-            const res = await fetch(base + '/api/redirect-chain?url=' + encodeURIComponent(target));
-            let data;
-            try { data = await res.json(); }
-            catch (parseErr) {
-                throw new Error('Redirect API not found (HTTP ' + res.status + '). Serve this page with node server.js, or set a running Server URL.');
+        const query = '/api/redirect-chain?url=' + encodeURIComponent(target);
+        const attempts = [base + query];
+        if ((HOSTED_API + query) !== attempts[0]) attempts.push(HOSTED_API + query);
+        let lastError = null;
+        let data = null;
+        for (let i = 0; i < attempts.length && !data; i++) {
+            try {
+                const res = await fetch(attempts[i]);
+                let parsed;
+                try { parsed = await res.json(); }
+                catch (parseErr) {
+                    throw new Error('Redirect API not found (HTTP ' + res.status + ') on ' + attempts[i]);
+                }
+                if (!res.ok) throw new Error(parsed.error || ('HTTP ' + res.status));
+                data = parsed;
+            } catch (e) {
+                lastError = e;
             }
-            if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
-            const chain = Array.isArray(data.chain) ? data.chain.map(normalizeItem) : [];
-            if (!chain.length) throw new Error('Server returned an empty chain');
-            render(chain, 'live · ' + target);
+        }
+        try {
+            if (data) {
+                const chain = Array.isArray(data.chain) ? data.chain.map(normalizeItem) : [];
+                if (!chain.length) throw new Error('Server returned an empty chain');
+                render(chain, 'live · ' + target);
+            } else {
+                throw lastError || new Error('Redirect API not found');
+            }
         } catch (e) {
             setStatus('Follow failed', 'invalid');
             output.innerHTML = '<div class="result-item is-error">' + esc(e.message) + '</div>' +
-                '<div class="cert-hint muted">Live following needs the zero-dependency Node server: run <code>node server.js</code> and open the page it serves (same-origin works with an empty Server URL), or paste a capture below.</div>';
+                '<div class="cert-hint muted">Live following tries your Server URL first, then the hosted API on <code>devtools-gamma.vercel.app</code>. Run <code>node server.js</code> for local same-origin use, or paste a capture below.</div>';
         } finally {
             if (followBtn) followBtn.disabled = false;
         }

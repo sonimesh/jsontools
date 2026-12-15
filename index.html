@@ -3339,7 +3339,7 @@
                         <div class="proto-input-wrap">
                             <span class="field-label">Paste a capture (fallback)</span>
                             <textarea id="rc-paste" class="code-editor" spellcheck="false" placeholder="301 https://a.test/old -> https://a.test/new&#10;302 /relative -> https://b.test/landing&#10;or JSON: [{&quot;url&quot;:&quot;...&quot;,&quot;status&quot;:301,&quot;location&quot;:&quot;...&quot;}]"></textarea>
-                            <div class="proto-hint muted">Browsers cannot read cross-origin redirect locations. Run <code>node server.js</code> and fill the server URL, or paste a <code>curl -I -L</code> style capture.</div>
+                            <div class="proto-hint muted">Browsers cannot read cross-origin redirect locations, so following runs through your Server URL first and then automatically via the hosted API on <code>devtools-gamma.vercel.app</code> — no server required. Or paste a <code>curl -I -L</code> style capture.</div>
                             <div class="rc-paste-actions"><button id="btn-rc-analyze" class="btn btn-secondary">Analyze paste</button></div>
                         </div>
                     </div>

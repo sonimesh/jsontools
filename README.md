@@ -561,7 +561,7 @@ Since this is a pure client-side app, testing is done manually in the browser:
 
 Open **`diagnostics.html`** next to the app (for example `https://sonimesh.github.io/jsontools/diagnostics.html` or `http://localhost:8000/diagnostics.html`). It checks the served tool count, every Phase 2 script, Web Crypto, DNS-over-HTTPS reachability and the `/api` backend, then offers a copyable report.
 
-- **TLS Handshake** works on any host: it tries your Server URL, falls back to the hosted API (`devtools-gamma.vercel.app`), and finally shows the last cached handshake when no backend exists — genuine connection errors are always surfaced. **Live Redirect-follow** and other `/api/*` features need the bundled server (`node server.js`); they cannot run on GitHub Pages.
+- **TLS Handshake** works on any host: it tries your Server URL, falls back to the hosted API (`devtools-gamma.vercel.app`), and finally shows the last cached handshake when no backend exists — genuine connection errors are always surfaced. **Redirect-follow** also works anywhere (Server URL first, then the hosted API fallback). The remaining `/api/*` features such as crawling need the bundled server (`node server.js`); they cannot run on GitHub Pages.
 - **DNS Lookup**, **Email Auth**, **Certificate Inspector**, **Certificate Chain** and **Protocol Inspector** work fully client-side (DNS needs network access to a public DoH resolver). DNS Lookup retries the other resolver automatically when the selected one fails and caches responses for 60 seconds.
 
 ---
