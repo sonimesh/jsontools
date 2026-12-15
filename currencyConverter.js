@@ -208,15 +208,28 @@ document.addEventListener('DOMContentLoaded', () => {
         let entry;
         if (data && data[fromCode]) {
             entry = { rates: data[fromCode], date: data.date || '', source: 'live' };
-        } else if (FALLBACK_TABLE[fromCode]) {
-            const base = FALLBACK_TABLE[fromCode][1];
-            const rates = {};
-            for (const [code, [, usdRate]] of Object.entries(FALLBACK_TABLE)) {
-                rates[code] = usdRate / base;
+            if (typeof StateStore !== 'undefined' && StateStore) {
+                StateStore.set('currency:' + fromCode, { rates: entry.rates, date: entry.date, savedAt: Date.now() });
             }
-            entry = { rates, date: '', source: 'offline' };
         } else {
-            entry = { rates: null, date: '', source: 'unavailable' };
+            // Live fetch failed: prefer rates persisted by a previous visit (<24h),
+            // then the static offline estimate table.
+            let persisted = null;
+            if (typeof StateStore !== 'undefined' && StateStore) {
+                persisted = await StateStore.get('currency:' + fromCode);
+            }
+            if (persisted && persisted.rates && Date.now() - (persisted.savedAt || 0) < 24 * 3600 * 1000) {
+                entry = { rates: persisted.rates, date: persisted.date || '', source: 'cached' };
+            } else if (FALLBACK_TABLE[fromCode]) {
+                const base = FALLBACK_TABLE[fromCode][1];
+                const rates = {};
+                for (const [code, [, usdRate]] of Object.entries(FALLBACK_TABLE)) {
+                    rates[code] = usdRate / base;
+                }
+                entry = { rates: rates, date: '', source: 'offline' };
+            } else {
+                entry = { rates: null, date: '', source: 'unavailable' };
+            }
         }
         ratesCache.set(fromCode, entry);
         return entry;
@@ -251,10 +264,12 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        const rateStatus = entry.source === 'live' ? 'Live Rates' : entry.source === 'cached' ? 'Cached Rates' : 'Offline Rates';
+
         if (from === to) {
             resultEl.textContent = formatNumber(amount);
             rateNote.textContent = 'Same currency selected — no conversion applied.';
-            UIUtils.updateStatus('currency-status', entry.source === 'live' ? 'Live Rates' : 'Offline Rates', entry.source === 'live' ? 'valid' : 'repaired');
+            UIUtils.updateStatus('currency-status', rateStatus, entry.source === 'live' ? 'valid' : 'repaired');
             return;
         }
 
@@ -268,9 +283,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         resultEl.textContent = formatNumber(amount * rate);
         const stamp = entry.date ? ` · Updated ${entry.date}` : '';
-        const sourceLabel = entry.source === 'live' ? 'Live rates' : 'Offline estimate';
+        const sourceLabel = entry.source === 'live' ? 'Live rates' : entry.source === 'cached' ? 'Cached rates' : 'Offline estimate';
         rateNote.textContent = `1 ${from.toUpperCase()} = ${formatNumber(rate)} ${to.toUpperCase()}${stamp} · ${sourceLabel}`;
-        UIUtils.updateStatus('currency-status', entry.source === 'live' ? 'Live Rates' : 'Offline Rates', entry.source === 'live' ? 'valid' : 'repaired');
+        UIUtils.updateStatus('currency-status', rateStatus, entry.source === 'live' ? 'valid' : 'repaired');
     }
 
     async function refreshFrom() {

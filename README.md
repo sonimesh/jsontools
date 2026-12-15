@@ -405,8 +405,8 @@ All colors are defined as CSS custom properties in `:root` (dark) and `:root.lig
 - Options listed in `CODE — Name` format (e.g. `USD — United States Dollar`), with keyboard navigation (↑/↓, Enter, Esc)
 - Live rates fetched from the free [fawazahmed0 currency-api](https://github.com/fawazahmed0/exchange-api) (jsDelivr, with a Pages.dev mirror)
 - Swap button exchanges the from/to currencies and recalculates instantly
-- Rates are cached per base currency; the rate note shows the unit rate and last update date
-- **Offline fallback**: if the network is unavailable, ~95 built-in currencies with approximate rates keep the tool usable, clearly labelled "Offline estimate"
+- Rates are cached per base currency, persisted to IndexedDB for 24 hours (shown as **Cached rates** on the next visit), and the rate note shows the unit rate and last update date
+- **Offline fallback**: if the network is unavailable and nothing is cached, ~95 built-in currencies with approximate rates keep the tool usable, clearly labelled "Offline estimate"
 
 ### Hash & Checksum (with Bcrypt)
 - MD5, SHA-1, SHA-256/384/512, SHA-3-256/384/512, HMAC and CRC32 for text or files, all in-browser
@@ -560,8 +560,8 @@ Since this is a pure client-side app, testing is done manually in the browser:
 
 Open **`diagnostics.html`** next to the app (for example `https://sonimesh.github.io/jsontools/diagnostics.html` or `http://localhost:8000/diagnostics.html`). It checks the served tool count, every Phase 2 script, Web Crypto, DNS-over-HTTPS reachability and the `/api` backend, then offers a copyable report.
 
-- **TLS Handshake**, **live Redirect-follow** and any `/api/*` feature need the bundled server (`node server.js`); they cannot run on GitHub Pages.
-- **DNS Lookup**, **Email Auth**, **Certificate Inspector**, **Certificate Chain** and **Protocol Inspector** work fully client-side (DNS needs network access to a public DoH resolver).
+- **TLS Handshake** works on any host: it tries your Server URL, falls back to the hosted API (`devtools-gamma.vercel.app`), and finally shows the last cached handshake when no backend exists — genuine connection errors are always surfaced. **Live Redirect-follow** and other `/api/*` features need the bundled server (`node server.js`); they cannot run on GitHub Pages.
+- **DNS Lookup**, **Email Auth**, **Certificate Inspector**, **Certificate Chain** and **Protocol Inspector** work fully client-side (DNS needs network access to a public DoH resolver). DNS Lookup retries the other resolver automatically when the selected one fails and caches responses for 60 seconds.
 
 ---
 

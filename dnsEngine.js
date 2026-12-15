@@ -412,6 +412,28 @@
     return { priority: null, value: d };
   }
 
+  // Short-lived response cache (60s) so repeat lookups skip the DoH providers.
+  const CACHE_TTL_MS = 60000;
+  const responseCache = new Map();
+
+  function cacheGet(key) {
+    const hit = responseCache.get(key);
+    if (!hit) return null;
+    if (Date.now() - hit.at > CACHE_TTL_MS) {
+      responseCache.delete(key);
+      return null;
+    }
+    return hit.value;
+  }
+
+  function cacheSet(key, value) {
+    responseCache.set(key, { at: Date.now(), value: value });
+  }
+
+  function clearCache() {
+    responseCache.clear();
+  }
+
   const api = {
     TYPES: TYPES,
     TYPE_NAMES: TYPE_NAMES,
@@ -428,6 +450,9 @@
     dkimKeyBits: dkimKeyBits,
     diffRecords: diffRecords,
     displayRecord: displayRecord,
+    cacheGet: cacheGet,
+    cacheSet: cacheSet,
+    clearCache: clearCache,
     buildUrl: function (provider, name, type) {
       const p = PROVIDERS[provider] || PROVIDERS.google;
       return p.url(name, type);

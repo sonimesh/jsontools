@@ -25,6 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function query(provider, name, type) {
+        const key = name + '|' + type + '|' + provider;
+        const cached = DNSEngine.cacheGet(key);
+        if (cached) return { response: cached, cached: true };
         if (typeof fetch !== 'function') throw new Error('fetch() is unavailable');
         const url = DNSEngine.buildUrl(provider, name, type);
         const opts = {};
@@ -33,7 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const res = await fetch(url, opts);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
-        return DNSEngine.normalize(json, DNSEngine.PROVIDERS[provider].name);
+        const response = DNSEngine.normalize(json, DNSEngine.PROVIDERS[provider].name);
+        DNSEngine.cacheSet(key, response);
+        return { response: response, cached: false };
     }
 
     function recordRows(answer) {
@@ -65,9 +70,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         esc(res.statusText) + ' — no ' + esc(type) + ' records</div>';
                     return;
                 }
-                html += '<div class="dns-provider"><span class="dns-provider-name">' + esc(res.provider) + '</span>' +
+                html += '<div class="dns-provider"><span class="dns-provider-name">' + esc(res.provider) +
+                    (entry.fallbackFrom ? ' <span class="muted">(fallback from ' + esc(DNSEngine.PROVIDERS[entry.fallbackFrom].name) + ')</span>' : '') + '</span>' +
                     '<span class="dns-rcode">' + esc(res.statusText) + '</span>' +
                     '<span class="muted">' + res.answer.length + ' record(s)' +
+                    (entry.cached ? ' · cached' : '') +
                     (res.authenticated ? ' • DNSSEC validated' : '') + '</span></div>';
                 html += '<div class="dns-table">' + recordRows(res.answer) + '</div>';
             });
@@ -106,13 +113,23 @@ document.addEventListener('DOMContentLoaded', () => {
         setStatus('Querying ' + providers.length + ' resolver(s)…');
 
         const results = [];
+        const singleFallback = { google: 'cloudflare', cloudflare: 'google' };
         try {
             for (const type of typeList) {
                 for (const provider of providers) {
                     try {
-                        const response = await query(provider, name, type);
-                        results.push({ type: type, provider: provider, response: response });
+                        const q = await query(provider, name, type);
+                        results.push({ type: type, provider: provider, response: q.response, cached: q.cached });
                     } catch (e) {
+                        // Single-resolver mode: retry once with the other resolver.
+                        const alt = providers.length === 1 ? singleFallback[provider] : null;
+                        if (alt) {
+                            try {
+                                const q = await query(alt, name, type);
+                                results.push({ type: type, provider: alt, response: q.response, cached: q.cached, fallbackFrom: provider });
+                                continue;
+                            } catch (e2) { /* both resolvers failed */ }
+                        }
                         results.push({ type: type, provider: provider, error: e.message });
                     }
                 }
@@ -144,6 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clearBtn.addEventListener('click', () => {
             nameEl.value = '';
             output.innerHTML = '<p class="table-empty">Enter a domain name to query.</p>';
+            DNSEngine.clearCache();
             setStatus('Ready');
         });
     }

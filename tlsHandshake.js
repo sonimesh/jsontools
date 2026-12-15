@@ -75,6 +75,9 @@ document.addEventListener('DOMContentLoaded', () => {
         else setStatus(certs.length + ' cert(s) parsed', 'valid');
     }
 
+    const HOSTED_API = 'https://devtools-gamma.vercel.app';
+    const store = (typeof StateStore !== 'undefined' && StateStore) ? StateStore : null;
+
     async function fetchCert() {
         const host = String(hostEl.value || '').trim();
         const port = String(portEl.value || '443').trim() || '443';
@@ -82,20 +85,50 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!/^\d+$/.test(port)) { setStatus('Port must be numeric', 'invalid'); return; }
         if (typeof fetch !== 'function') { setStatus('fetch() is unavailable', 'invalid'); return; }
         const base = String(serverEl.value || '').trim().replace(/\/+$/, '');
-        const url = base + '/api/tls-cert?host=' + encodeURIComponent(host) + '&port=' + encodeURIComponent(port);
+        const query = '/api/tls-cert?host=' + encodeURIComponent(host) + '&port=' + encodeURIComponent(port);
+        const attempts = [base + query];
+        if ((HOSTED_API + query) !== attempts[0]) attempts.push(HOSTED_API + query);
         if (fetchBtn) fetchBtn.disabled = true;
         setStatus('Connecting to ' + host + ':' + port + '…');
-        try {
-            const res = await fetch(url);
-            const text = await res.text();
-            let data;
-            try { data = JSON.parse(text); }
-            catch (e) {
-                throw new Error('Endpoint did not return JSON (is server.js running?). HTTP ' + res.status);
+
+        let lastError = null;
+        let data = null;
+        for (let i = 0; i < attempts.length && !data; i++) {
+            try {
+                const res = await fetch(attempts[i]);
+                const text = await res.text();
+                let parsed;
+                try { parsed = JSON.parse(text); }
+                catch (e) {
+                    throw new Error('Endpoint did not return JSON (is server.js running?). HTTP ' + res.status);
+                }
+                if (!res.ok) throw new Error(parsed.error || ('HTTP ' + res.status));
+                data = parsed;
+            } catch (e) {
+                lastError = e;
             }
-            if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
-            await render(data);
-            setStatus('Handshake captured', 'valid');
+        }
+
+        try {
+            if (data) {
+                await render(data);
+                setStatus('Handshake captured', 'valid');
+                if (store) store.set('tls:' + host + ':' + port, { data: data, savedAt: Date.now() });
+                return;
+            }
+            // Backend missing entirely (static hosting / API removed): fall back
+            // to the last cached handshake. Genuine connection errors are shown
+            // as-is so a down host is never masked by a stale certificate.
+            const noBackend = lastError && /did not return JSON|HTTP 404/.test(lastError.message);
+            if (noBackend && store) {
+                const cached = await store.get('tls:' + host + ':' + port);
+                if (cached && cached.data) {
+                    await render(cached.data);
+                    setStatus('Cached handshake (may be stale)', 'repaired');
+                    return;
+                }
+            }
+            throw lastError || new Error('Fetch failed');
         } catch (e) {
             output.innerHTML = '<div class="result-item is-error">' + esc(e.message) + '</div>' +
                 '<div class="cert-hint muted">Live TLS needs the optional Node server: run <code>node server.js</code> and serve this page from it, ' +
