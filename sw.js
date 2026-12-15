@@ -8,7 +8,7 @@
      are dynamic; CORS proxy traffic must stay fresh). */
 'use strict';
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const STATIC_CACHE = 'devtools-static-' + VERSION;
 const NAV_CACHE = 'devtools-nav-' + VERSION;
 
@@ -19,8 +19,9 @@ self.addEventListener('install', function () {
 self.addEventListener('activate', function (event) {
     event.waitUntil(
         caches.keys().then(function (keys) {
+            const keep = [STATIC_CACHE, NAV_CACHE];
             return Promise.all(keys
-                .filter(function (key) { return key.indexOf('devtools-') !== 0; })
+                .filter(function (key) { return keep.indexOf(key) === -1; })
                 .map(function (key) { return caches.delete(key); }));
         }).then(function () { return self.clients.claim(); })
     );
@@ -67,7 +68,15 @@ self.addEventListener('fetch', function (event) {
                     caches.open(STATIC_CACHE).then(function (cache) { return cache.put(request, copy); });
                 }
                 return response;
-            }).catch(function () { return cached; });
+            }).catch(function () {
+                return fetch(request).then(function (response) {
+                    if (response && response.ok) {
+                        const copy = response.clone();
+                        caches.open(STATIC_CACHE).then(function (cache) { return cache.put(request, copy); });
+                    }
+                    return response;
+                }).catch(function () { return cached; });
+            });
             return cached || network;
         })
     );

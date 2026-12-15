@@ -1,6 +1,14 @@
 // Tab Navigation Logic
 let appInitialized = false;
 
+function storageGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
+function storageSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* storage blocked */ }
+}
+
 function initApp() {
     if (appInitialized) return;
     appInitialized = true;
@@ -55,7 +63,7 @@ function initApp() {
         const submenu = document.getElementById(catBtn.getAttribute('aria-controls'));
         if (!submenu) return;
         const storageKey = 'cat-' + catBtn.getAttribute('data-category');
-        if (localStorage.getItem(storageKey) === 'expanded') {
+        if (storageGet(storageKey) === 'expanded') {
             submenu.classList.remove('is-collapsed');
             catBtn.setAttribute('aria-expanded', 'true');
         } else {
@@ -65,7 +73,7 @@ function initApp() {
         catBtn.addEventListener('click', () => {
             const collapsed = submenu.classList.toggle('is-collapsed');
             catBtn.setAttribute('aria-expanded', String(!collapsed));
-            localStorage.setItem(storageKey, collapsed ? 'collapsed' : 'expanded');
+            storageSet(storageKey, collapsed ? 'collapsed' : 'expanded');
         });
     });
 
@@ -85,17 +93,17 @@ function initApp() {
     const themeBtnLight = document.getElementById('btn-theme-light');
     if (themeBtnDark && themeBtnLight) {
         const rootBase = document.documentElement;
-        let isLight = localStorage.getItem('theme') === 'light';
+        let isLight = storageGet('theme') === 'light';
 
         if (isLight) rootBase.classList.add('light-theme');
 
         themeBtnDark.addEventListener('click', () => {
             rootBase.classList.remove('light-theme');
-            localStorage.setItem('theme', 'dark');
+            storageSet('theme', 'dark');
         });
         themeBtnLight.addEventListener('click', () => {
             rootBase.classList.add('light-theme');
-            localStorage.setItem('theme', 'light');
+            storageSet('theme', 'light');
         });
     }
 
@@ -141,14 +149,14 @@ function initApp() {
     });
 
     // --- Desktop: collapse to icon rail (persisted) ---
-    if (sidebar && localStorage.getItem('sidebar-collapsed') === 'true') {
+    if (sidebar && storageGet('sidebar-collapsed') === 'true') {
         sidebar.classList.add('sidebar-collapsed');
     }
     if (btnCollapseRail && sidebar) {
         btnCollapseRail.addEventListener('click', () => {
             sidebar.classList.toggle('sidebar-collapsed');
             const collapsed = sidebar.classList.contains('sidebar-collapsed');
-            localStorage.setItem('sidebar-collapsed', collapsed);
+            storageSet('sidebar-collapsed', collapsed);
             btnCollapseRail.title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
             btnCollapseRail.setAttribute('aria-label', btnCollapseRail.title);
         });
@@ -228,6 +236,12 @@ function initApp() {
     // ===== Service worker (offline app shell) =====
     if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
         navigator.serviceWorker.register('sw.js').catch(function () { /* restricted context */ });
+    }
+
+    // ===== Never leave the main area empty =====
+    if (!document.querySelector('.tab-pane.active')) {
+        const first = document.querySelector('.nav-btn[data-tab]');
+        if (first) showTool(first.getAttribute('data-tab'));
     }
 }
 

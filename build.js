@@ -111,6 +111,15 @@ fs.writeFileSync(path.join(DIST, 'bundle.' + jsHash + '.js'), bundleJs);
 fs.writeFileSync(path.join(DIST, 'style.' + cssHash + '.css'), css);
 fs.writeFileSync(path.join(DIST, 'index.html'), outHtml);
 
+// debug.html keeps its per-script tags (that isolation is the diagnostic);
+// only the stylesheet reference needs the hashed name in dist/.
+const debugSrc = path.join(ROOT, 'debug.html');
+if (fs.existsSync(debugSrc)) {
+    const debugHtml = fs.readFileSync(debugSrc, 'utf8');
+    if (debugHtml.indexOf(cssTag) === -1) fail('style.css <link> not found in debug.html');
+    fs.writeFileSync(path.join(DIST, 'debug.html'), debugHtml.replace(cssTag, '<link rel="stylesheet" href="style.' + cssHash + '.css">'));
+}
+
 let fileCount = 0;
 let byteCount = 0;
 (function walk(dir) {
