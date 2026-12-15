@@ -16,6 +16,7 @@ const fs = require('fs');
 const path = require('path');
 const dns = require('dns').promises;
 const tls = require('tls');
+const { rateCheck } = require('./lib/api');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 8080;
@@ -516,6 +517,7 @@ const server = http.createServer((req, res) => {
             sendJson(res, 405, { error: 'Method not allowed' });
             return;
         }
+        if (!rateCheck(req, res)) return;
         if (url.pathname === '/api/crawl') handleCrawl(res, url);
         else if (url.pathname === '/api/fetch') handleFetch(res, url);
         else if (url.pathname === '/api/tls-cert') handleTlsCert(res, url);

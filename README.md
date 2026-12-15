@@ -181,6 +181,7 @@ docker run -p 8080:8080 devtools-pro
 ### Server security
 - Only `http(s)` URLs; blocks loopback, private, link-local, and cloud-metadata addresses (SSRF guard)
 - Revalidates every redirect, 12s timeout, 2 MB response cap, 4-way crawl concurrency
+- **API rate limiting**: 120 requests/minute per IP (`API_RATE_LIMIT` / `API_RATE_WINDOW_MS` env overrides), answered with `429` + `Retry-After`; preflight `OPTIONS` and `405` are never counted. The counter is in-memory, so on serverless hosting it is per warm instance — fully effective on the bundled `node server.js`
 - `ALLOW_PRIVATE=1` disables the private-IP guard for local testing only
 
 ---
