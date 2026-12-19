@@ -37,6 +37,14 @@ function initApp() {
         const targetPane = document.getElementById(tabId);
         if (targetPane) targetPane.classList.add('active');
 
+        // Remember the active tool in the URL so a reload (pull-to-refresh,
+        // browser gesture) returns to the same tool instead of the first one.
+        try {
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', '#' + tabId);
+            }
+        } catch (e) { /* restricted context */ }
+
         // Reset shared scroll containers so a shorter tool never opens at a
         // stale scroll offset (which looks like a blank page on mobile).
         const main = document.querySelector('.main-content');
