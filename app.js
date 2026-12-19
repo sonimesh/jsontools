@@ -9,6 +9,30 @@ function storageSet(key, value) {
     try { localStorage.setItem(key, value); } catch (e) { /* storage blocked */ }
 }
 
+// Visible error reporter — shows JS errors on screen so mobile users
+// can see what went wrong instead of a blank page.
+let errorEl = null;
+function showError(message) {
+    if (!errorEl) {
+        errorEl = document.createElement('div');
+        errorEl.id = '__dbg-error';
+        errorEl.style.cssText = 'position:fixed;inset:10px;z-index:99999;background:#ef4444;color:#fff;padding:12px;font-family:monospace;font-size:13px;line-height:1.5;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.35);max-height:50vh;overflow:auto;white-space:pre-wrap';
+        document.body.appendChild(errorEl);
+    }
+    errorEl.textContent = message;
+    errorEl.style.display = 'block';
+}
+
+window.onerror = function (message, source, lineno, colno, error) {
+    var stack = error && error.stack ? error.stack.split('\n').slice(0, 4).join('\n') : '';
+    showError('JS Error: ' + message + '\n' + (source || '') + ':' + (lineno || '') + ':' + (colno || '') + '\n' + stack);
+    return false;
+};
+window.addEventListener('unhandledrejection', function (e) {
+    showError('Unhandled rejection: ' + (e.reason && (e.reason.stack || e.reason.message) || String(e.reason)));
+    return false;
+});
+
 function initApp() {
     if (appInitialized) return;
     appInitialized = true;
